@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CigX Collection Unit — Print Stickers v1</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #E8E4DC;
+    font-family: 'DM Sans', sans-serif;
+    color: #2A2A2A;
+    padding: 48px 40px 100px;
+  }
+  .doc-header {
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #C8C4BC;
+  }
+  .doc-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #1B4D2E;
+    margin-bottom: 8px;
+  }
+  .doc-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1A1A1A;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+  }
+  .doc-meta {
+    font-size: 12px;
+    color: #888;
+    line-height: 1.7;
+    max-width: 640px;
+  }
+  .section-hd {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #999;
+    margin: 48px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #C8C4BC;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .section-hd span {
+    color: #CCC;
+    font-size: 9px;
+  }
+  .sticker-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #AAA;
+    margin-bottom: 8px;
+  }
+  .sticker-block { margin-bottom: 40px; }
+  .lid-row { display: flex; gap: 48px; flex-wrap: wrap; align-items: flex-start; }
+  .lid-item { flex-shrink: 0; }
+  .spec-wrap {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid #C8C4BC;
+  }
+  .spec-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 16px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 820px;
+  }
+  .spec-card {
+    background: #FFF;
+    border-radius: 8px;
+    border: 1px solid #DDD;
+    padding: 18px 20px;
+  }
+  .spec-card-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #1B4D2E;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #EEE;
+  }
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    padding: 4px 0;
+    border-bottom: 1px solid #F5F5F5;
+  }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-key { color: #888; }
+  .spec-val { font-family: 'DM Mono', monospace; color: #333; font-weight: 500; }
+  .note-box {
+    background: #FFFBF0;
+    border-left: 3px solid #C4923A;
+    border-radius: 4px;
+    padding: 14px 18px;
+    font-size: 12px;
+    color: #555;
+    line-height: 1.75;
+    margin-top: 16px;
+    max-width: 820px;
+  }
+  .note-box strong { color: #1B4D2E; }
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+  <div class="doc-eyebrow">Rebuttal · CigX Division · Print Assets</div>
+  <div class="doc-title">Collection Unit Stickers — Mockup v1.0</div>
+  <div class="doc-meta">
+    Body wrap (frustum label) + Lid sticker · Dark Forest Green &amp; Steel Grey colorways<br>
+    Actual print dimensions: Body wrap 779×180mm frustum net · Lid ⌀260mm circular · 300 DPI minimum
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     BODY WRAP — GREEN
+══════════════════════════════════════════ -->
+<div class="section-hd">01 — Body Wrap <span>Dark Forest Green · #1B4D2E</span></div>
+<div class="sticker-block">
+  <div class="sticker-label">Display scale approx 1:1.15 · Print: top edge 779mm, bottom edge 653mm, height 180mm</div>
+
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 200" width="900" height="200" style="display:block;border-radius:3px;box-shadow:0 4px 24px rgba(0,0,0,0.18)">
+    <defs>
+      <!-- Subtle grain texture -->
+      <filter id="noiseG">
+        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="noise"/>
+        <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+        <feBlend in="SourceGraphic" in2="grayNoise" mode="overlay" result="blend"/>
+        <feComposite in="blend" in2="SourceGraphic" operator="in"/>
+      </filter>
+    </defs>
+
+    <!-- ── BACKGROUND ── -->
+    <rect width="900" height="200" fill="#1B4D2E"/>
+    <!-- Subtle vignette -->
+    <rect width="900" height="200" fill="url(#vigG)" opacity="0.12"/>
+    <defs>
+      <radialGradient id="vigG" cx="50%" cy="50%" r="70%">
+        <stop offset="0%" stop-color="#2E7A50"/>
+        <stop offset="100%" stop-color="#0F2E1C"/>
+      </radialGradient>
+    </defs>
+
+    <!-- Outer border frame -->
+    <rect x="5" y="5" width="890" height="190" rx="3" fill="none" stroke="#EDE8D0" stroke-width="1.2" stroke-opacity="0.3"/>
+
+    <!-- ════════════════════════════════
+         LEFT PANEL — User Disposal Instructions
+    ════════════════════════════════ -->
+    <!-- Panel bg (cream — legible for writing) -->
+    <rect x="18" y="14" width="214" height="172" rx="4" fill="#EDE8D0"/>
+    <!-- Top title bar -->
+    <rect x="18" y="14" width="214" height="20" rx="4" fill="#163E24"/>
+    <rect x="18" y="26" width="214" height="8" fill="#163E24"/>
+    <text x="125" y="28" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="8" fill="#EDE8D0" letter-spacing="0.5">USER DISPOSAL INSTRUCTIONS</text>
+
+    <!-- Thin rule -->
+    <line x1="26" y1="39" x2="224" y2="39" stroke="#1B4D2E" stroke-width="0.5" stroke-opacity="0.25"/>
+
+    <!-- Instruction items -->
+    <text x="27" y="52" font-family="'DM Sans',sans-serif" font-size="8" fill="#182818" font-weight="500">1.  Fully extinguish cigarette before depositing.</text>
+    <text x="27" y="63" font-family="'DM Sans',sans-serif" font-size="8" fill="#182818">2.  Do not deposit lit cigarettes — fire hazard.</text>
+    <text x="27" y="74" font-family="'DM Sans',sans-serif" font-size="8" fill="#182818">3.  Insert butt through the slot on the lid only.</text>
+    <text x="27" y="85" font-family="'DM Sans',sans-serif" font-size="8" fill="#182818">4.  This unit accepts cigarette butts only.</text>
+    <text x="27" y="96" font-family="'DM Sans',sans-serif" font-size="8" fill="#182818">5.  No liquids, food waste, or sharp objects.</text>
+    <text x="27" y="107" font-family="'DM Sans',sans-serif" font-size="8" fill="#182818">6.  For collection service &amp; queries, contact:</text>
+
+    <!-- Blank fill-in lines (slightly indented) -->
+    <line x1="27" y1="121" x2="224" y2="121" stroke="#1B4D2E" stroke-width="0.8" stroke-opacity="0.4"/>
+    <line x1="27" y1="135" x2="224" y2="135" stroke="#1B4D2E" stroke-width="0.8" stroke-opacity="0.4"/>
+
+    <!-- Thin rule before icons -->
+    <line x1="26" y1="148" x2="224" y2="148" stroke="#1B4D2E" stroke-width="0.5" stroke-opacity="0.18"/>
+
+    <!-- Bottom icons row -->
+    <text x="26" y="161" font-family="'DM Sans',sans-serif" font-size="7" fill="#1B4D2E" opacity="0.65" letter-spacing="0.2">⊗  HAZARDOUS WASTE</text>
+    <text x="26" y="173" font-family="'DM Sans',sans-serif" font-size="7" fill="#1B4D2E" opacity="0.65" letter-spacing="0.2">♻  CELLULOSE ACETATE FILTER WASTE</text>
+    <text x="26" y="181" font-family="'DM Mono',sans-serif" font-size="6.5" fill="#1B4D2E" opacity="0.4">SWM RULES 2016 COMPLIANT</text>
+
+
+    <!-- ════════════════════════════════
+         CENTER PANEL — CigX Logo
+    ════════════════════════════════ -->
+
+    <!-- Logo group, centered at (450, 96) -->
+    <g transform="translate(450, 96)">
+
+      <!-- Cigarette + text, rotated along diagonal axis (-42°) -->
+      <g transform="rotate(-42)">
+        <!-- Cigarette body (white paper) -->
+        <rect x="-7" y="-92" width="14" height="76" rx="3.5" fill="#EDE8D0"/>
+        <!-- Filter band (orange) -->
+        <rect x="-7" y="-16" width="14" height="20" rx="2" fill="#E8630A"/>
+        <!-- CigX brand text along the diagonal -->
+        <text x="0" y="48" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="48" fill="#EDE8D0" letter-spacing="-2">cig</text>
+        <text x="1" y="97" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="56" fill="#EDE8D0">X</text>
+
+        <!-- Ash pile (grounded, at base of X) -->
+        <g transform="translate(0,118)" opacity="0.72">
+          <ellipse cx="-17" cy="5" rx="13" ry="4" fill="#909090" transform="rotate(12,-17,5)"/>
+          <ellipse cx="13" cy="7" rx="9" ry="3" fill="#707070" transform="rotate(-9,13,7)"/>
+          <ellipse cx="-3" cy="11" rx="12" ry="3" fill="#888"/>
+          <rect x="-11" y="-1" width="6" height="3" rx="1" fill="#555" transform="rotate(28,-11,-1)"/>
+          <rect x="7" y="1" width="5" height="2.5" rx="1" fill="#666" transform="rotate(-18,7,1)"/>
+          <rect x="-3" y="6" width="4" height="2" rx="1" fill="#777" transform="rotate(8,-3,6)"/>
+          <ellipse cx="0" cy="16" rx="7" ry="2" fill="#777" opacity="0.5"/>
+        </g>
+      </g>
+
+      <!-- Flame: X is at approx (66, 72) in outer group coords after rotation -->
+      <!-- Positioned to emerge from the burning end of the X -->
+      <g transform="translate(69, 40)">
+        <path d="M0,0 Q-10,-9 -3,-24 Q1,-11 4,-17 Q9,-6 5,-1 Q11,-11 5,0 Z" fill="#CC3300"/>
+        <path d="M0,0 Q-6,-7 1,-18 Q3,-8 6,-13 Q9,-3 3,0 Z" fill="#FF6600"/>
+        <path d="M0,0 Q-3,-5 1,-12 Q3,-6 5,-9 Q6,-2 2,0 Z" fill="#FFB300"/>
+      </g>
+    </g>
+
+    <!-- "10 LITERS" -->
+    <text x="450" y="192" text-anchor="middle" font-family="'DM Mono',sans-serif" font-size="9" fill="#EDE8D0" opacity="0.5" letter-spacing="3.5">10 LITERS</text>
+
+    <!-- QR code placeholder (bottom right of center) -->
+    <rect x="618" y="160" width="34" height="34" rx="3" fill="none" stroke="#EDE8D0" stroke-width="1" stroke-opacity="0.35" stroke-dasharray="3,2"/>
+    <text x="635" y="174" text-anchor="middle" font-family="'DM Mono',sans-serif" font-size="6" fill="#EDE8D0" opacity="0.35">QR</text>
+    <text x="635" y="183" text-anchor="middle" font-family="'DM Mono',sans-serif" font-size="5" fill="#EDE8D0" opacity="0.28">CODE</text>
+
+    <!-- A Rebuttal Initiative (bottom center) -->
+    <text x="450" y="194" text-anchor="middle" font-family="'DM Mono',sans-serif" font-size="6.5" fill="#EDE8D0" opacity="0.38" letter-spacing="2.5">A REBUTTAL INITIATIVE</text>
+
+
+    <!-- ════════════════════════════════
+         RIGHT PANEL — Regulatory & Safety Rules
+    ════════════════════════════════ -->
+    <rect x="668" y="14" width="214" height="172" rx="4" fill="#EDE8D0"/>
+    <!-- Top title bar -->
+    <rect x="668" y="14" width="214" height="20" rx="4" fill="#163E24"/>
+    <rect x="668" y="26" width="214" height="8" fill="#163E24"/>
+    <text x="775" y="28" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="8" fill="#EDE8D0" letter-spacing="0.5">REGULATORY &amp; SAFETY RULES</text>
+
+    <!-- Thin rule -->
+    <line x1="676" y1="39" x2="874" y2="39" stroke="#1B4D2E" stroke-width="0.5" stroke-opacity="0.25"/>
+
+    <!-- Intro italic -->
+    <text x="676" y="51" font-family="'DM Sans',sans-serif" font-size="7.5" fill="#1A2A1A" font-style="italic">Operated under TSPCB authorisation for</text>
+    <text x="676" y="61" font-family="'DM Sans',sans-serif" font-size="7.5" fill="#1A2A1A" font-style="italic">cellulose acetate (CA) filter waste collection.</text>
+
+    <!-- Bullets -->
+    <text x="676" y="74" font-family="'DM Sans',sans-serif" font-size="7.5" fill="#1A2A1A">•  SWM Rules 2016 &amp; Amendment 2024</text>
+    <text x="676" y="84" font-family="'DM Sans',sans-serif" font-size="7.5" fill="#1A2A1A">•  Tampering / unauthorised emptying prohibited</text>
+    <text x="676" y="94" font-family="'DM Sans',sans-serif" font-size="7.5" fill="#1A2A1A">•  Contents: CA plastic — non-biodegradable</text>
+    <text x="676" y="104" font-family="'DM Sans',sans-serif" font-size="7.5" fill="#1A2A1A">•  Operator: CigX / Rebuttal Pvt Ltd</text>
+
+    <!-- Fill-in fields with labels + lines -->
+    <text x="676" y="117" font-family="'DM Mono',sans-serif" font-size="6" fill="#1B4D2E" opacity="0.55" letter-spacing="0.5">COLLECTION FREQUENCY</text>
+    <line x1="676" y1="127" x2="874" y2="127" stroke="#1B4D2E" stroke-width="0.8" stroke-opacity="0.4"/>
+
+    <text x="676" y="140" font-family="'DM Mono',sans-serif" font-size="6" fill="#1B4D2E" opacity="0.55" letter-spacing="0.5">TSPCB AUTH NO.</text>
+    <line x1="676" y1="150" x2="874" y2="150" stroke="#1B4D2E" stroke-width="0.8" stroke-opacity="0.4"/>
+
+    <text x="676" y="163" font-family="'DM Mono',sans-serif" font-size="6" fill="#1B4D2E" opacity="0.55" letter-spacing="0.5">CONTACT / EMERGENCY</text>
+    <line x1="676" y1="173" x2="874" y2="173" stroke="#1B4D2E" stroke-width="0.8" stroke-opacity="0.4"/>
+
+    <text x="676" y="182" font-family="'DM Mono',sans-serif" font-size="6" fill="#1B4D2E" opacity="0.4" letter-spacing="0.5">GRIEVANCE</text>
+
+  </svg>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     BODY WRAP — GREY
+══════════════════════════════════════════ -->
+<div class="section-hd">02 — Body Wrap <span>Steel Grey · #5A6668</span></div>
+<div class="sticker-block">
+  <div class="sticker-label">Display scale approx 1:1.15 · Same dimensions as above — alternate colorway</div>
+
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 200" width="900" height="200" style="display:block;border-radius:3px;box-shadow:0 4px 24px rgba(0,0,0,0.15)">
+    <defs>
+      <radialGradient id="vigGr" cx="50%" cy="50%" r="70%">
+        <stop offset="0%" stop-color="#6A787A"/>
+        <stop offset="100%" stop-color="#3E4A4C"/>
+      </radialGradient>
+    </defs>
+
+    <!-- Background -->
+    <rect width="900" height="200" fill="#5A6668"/>
+    <rect width="900" height="200" fill="url(#vigGr)" opacity="0.3"/>
+
+    <!-- Outer border frame -->
+    <rect x="5" y="5" width="890" height="190" rx="3" fill="none" stroke="#1A2325" stroke-width="1.2" stroke-opacity="0.4"/>
+
+    <!-- ════ LEFT PANEL ════ -->
+    <rect x="18" y="14" width="214" height="172" rx="4" fill="#E2DDD4"/>
+    <rect x="18" y="14" width="214" height="20" rx="4" fill="#3A4446"/>
+    <rect x="18" y="26" width="214" height="8" fill="#3A4446"/>
+    <text x="125" y="28" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="8" fill="#E2DDD4" letter-spacing="0.5">USER DISPOSAL INSTRUCTIONS</text>
+
+    <line x1="26" y1="39" x2="224" y2="39" stroke="#3A4446" stroke-width="0.5" stroke-opacity="0.3"/>
+
+    <text x="27" y="52" font-family="'DM Sans',sans-serif" font-size="8" fill="#1A1A1A" font-weight="500">1.  Fully extinguish cigarette before depositing.</text>
+    <text x="27" y="63" font-family="'DM Sans',sans-serif" font-size="8" fill="#1A1A1A">2.  Do not deposit lit cigarettes — fire hazard.</text>
+    <text x="27" y="74" font-family="'DM Sans',sans-serif" font-size="8" fill="#1A1A1A">3.  Insert butt through the slot on the lid only.</text>
+    <text x="27" y="85" font-family="'DM Sans',sans-serif" font-size="8" fill="#1A1A1A">4.  This unit accepts cigarette butts only.</text>
+    <text x="27" y="96" font-family="'DM Sans',sans-serif" font-size="8" fill="#1A1A1A">5.  No liquids, food waste, or sharp objects.</text>
+    <text x="27" y="107" font-family="'DM Sans',sans-serif" font-size="8" fill="#1A1A1A">6.  For collection service &amp; queries, contact:</text>
+
+    <line x1="27" y1="121" x2="224" y2="121" stroke="#3A4446" stroke-width="0.8" stroke-opacity="0.4"/>
+    <line x1="27" y1="135" x2="224" y2="135" stroke="#3A4446" stroke-width="0.8" stroke-opacity="0.4"/>
+
+    <line x1="26" y1="148" x2="224" y2="148" stroke="#3A4446" stroke-width="0.5" stroke-opacity="0.18"/>
+    <text x="26" y="161" font-family="'DM Sans',sans-serif" font-size="7" fill="#3A4446" opacity="0.65">⊗  HAZARDOUS WASTE</text>
+    <text x="26" y="173" font-family="'DM Sans',sans-serif" font-size="7" fill="#3A4446" opacity="0.65">♻  CELLULOSE ACETATE FILTER WASTE</text>
+    <text x="26" y="181" font-family="'DM Mono',sans-serif" font-size="6.5" fill="#3A4446" opacity="0.4">SWM RULES 2016 COMPLIANT</text>
+
+    <!-- ════ CENTER — CigX Logo (dark on grey) ════ -->
+    <g transform="translate(450, 96)">
+      <g transform="rotate(-42)">
+        <rect x="-7" y="-92" width="14" height="76" rx="3.5" fill="#E8E4DC"/>
+        <rect x="-7" y="-16" width="14" height="20" rx="2" fill="#E8630A"/>
+        <text x="0" y="48" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="48" fill="#1A2325" letter-spacing="-2">cig</text>
+        <text x="1" y="97" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="56" fill="#1A2325">X</text>
+        <g transform="translate(0,118)" opacity="0.6">
+          <ellipse cx="-17" cy="5" rx="13" ry="4" fill="#444" transform="rotate(12,-17,5)"/>
+          <ellipse cx="13" cy="7" rx="9" ry="3" fill="#333" transform="rotate(-9,13,7)"/>
+          <ellipse cx="-3" cy="11" rx="12" ry="3" fill="#3A3A3A"/>
+          <rect x="-11" y="-1" width="6" height="3" rx="1" fill="#2A2A2A" transform="rotate(28,-11,-1)"/>
+          <rect x="7" y="1" width="5" height="2.5" rx="1" fill="#333" transform="rotate(-18,7,1)"/>
+        </g>
+      </g>
+      <!-- Flame -->
+      <g transform="translate(69, 40)">
+        <path d="M0,0 Q-10,-9 -3,-24 Q1,-11 4,-17 Q9,-6 5,-1 Q11,-11 5,0 Z" fill="#CC3300"/>
+        <path d="M0,0 Q-6,-7 1,-18 Q3,-8 6,-13 Q9,-3 3,0 Z" fill="#FF6600"/>
+        <path d="M0,0 Q-3,-5 1,-12 Q3,-6 5,-9 Q6,-2 2,0 Z" fill="#FFB300"/>
+      </g>
+    </g>
+
+    <text x="450" y="192" text-anchor="middle" font-family="'DM Mono',sans-serif" font-size="9" fill="#1A2325" opacity="0.45" letter-spacing="3.5">10 LITERS</text>
+
+    <!-- QR placeholder -->
+    <rect x="618" y="160" width="34" height="34" rx="3" fill="none" stroke="#1A2325" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="3,2"/>
+    <text x="635" y="174" text-anchor="middle" font-family="'DM Mono',sans-serif" font-size="6" fill="#1A2325" opacity="0.3">QR</text>
+    <text x="635" y="183" text-anchor="middle" font-family="'DM Mono',sans-serif" font-size="5" fill="#1A2325" opacity="0.25">CODE</text>
+
+    <text x="450" y="194" text-anchor="middle" font-family="'DM Mono',sans-serif" font-size="6.5" fill="#1A2325" opacity="0.35" letter-spacing="2.5">A REBUTTAL INITIATIVE</text>
+
+    <!-- ════ RIGHT PANEL ════ -->
+    <rect x="668" y="14" width="214" height="172" rx="4" fill="#E2DDD4"/>
+    <rect x="668" y="14" width="214" height="20" rx="4" fill="#3A4446"/>
+    <rect x="668" y="26" width="214" height="8" fill="#3A4446"/>
+    <text x="775" y="28" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="8" fill="#E2DDD4" letter-spacing="0.5">REGULATORY &amp; SAFETY RULES</text>
+
+    <line x1="676" y1="39" x2="874" y2="39" stroke="#3A4446" stroke-width="0.5" stroke-opacity="0.3"/>
+
+    <text x="676" y="51" font-family="'DM Sans',sans-serif" font-size="7.5" fill="#1A1A1A" font-style="italic">Operated under TSPCB authorisation for</text>
+    <text x="676" y="61" font-family="'DM Sans',sans-serif" font-size="7.5" fill="#1A1A1A" font-style="italic">cellulose acetate (CA) filter waste collection.</text>
+
+    <text x="676" y="74" font-family="'DM Sans',sans-serif" font-size="7.5" fill="#1A1A1A">•  SWM Rules 2016 &amp; Amendment 2024</text>
+    <text x="676" y="84" font-family="'DM Sans',sans-serif" font-size="7.5" fill="#1A1A1A">•  Tampering / unauthorised emptying prohibited</text>
+    <text x="676" y="94" font-family="'DM Sans',sans-serif" font-size="7.5" fill="#1A1A1A">•  Contents: CA plastic — non-biodegradable</text>
+    <text x="676" y="104" font-family="'DM Sans',sans-serif" font-size="7.5" fill="#1A1A1A">•  Operator: CigX / Rebuttal Pvt Ltd</text>
+
+    <text x="676" y="117" font-family="'DM Mono',sans-serif" font-size="6" fill="#3A4446" opacity="0.55" letter-spacing="0.5">COLLECTION FREQUENCY</text>
+    <line x1="676" y1="127" x2="874" y2="127" stroke="#3A4446" stroke-width="0.8" stroke-opacity="0.4"/>
+
+    <text x="676" y="140" font-family="'DM Mono',sans-serif" font-size="6" fill="#3A4446" opacity="0.55" letter-spacing="0.5">TSPCB AUTH NO.</text>
+    <line x1="676" y1="150" x2="874" y2="150" stroke="#3A4446" stroke-width="0.8" stroke-opacity="0.4"/>
+
+    <text x="676" y="163" font-family="'DM Mono',sans-serif" font-size="6" fill="#3A4446" opacity="0.55" letter-spacing="0.5">CONTACT / EMERGENCY</text>
+    <line x1="676" y1="173" x2="874" y2="173" stroke="#3A4446" stroke-width="0.8" stroke-opacity="0.4"/>
+
+    <text x="676" y="182" font-family="'DM Mono',sans-serif" font-size="6" fill="#3A4446" opacity="0.4" letter-spacing="0.5">GRIEVANCE</text>
+
+  </svg>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     LID STICKERS
+══════════════════════════════════════════ -->
+<div class="section-hd">03 — Lid Sticker ⌀260mm <span>Both colorways · Deposit slot cutout indicated by dashed circle</span></div>
+
+<div class="lid-row">
+
+  <!-- ── LID: GREEN ── -->
+  <div class="lid-item">
+    <div class="sticker-label" style="margin-bottom:10px">Green · ⌀260mm</div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="300" height="300" style="display:block;border-radius:50%;box-shadow:0 4px 24px rgba(0,0,0,0.2)">
+      <defs>
+        <clipPath id="lidCircleG">
+          <circle cx="130" cy="130" r="129"/>
+        </clipPath>
+        <radialGradient id="lidVigG" cx="50%" cy="50%" r="60%">
+          <stop offset="0%" stop-color="#2E7A50"/>
+          <stop offset="100%" stop-color="#122E1C"/>
+        </radialGradient>
+        <!-- Full circle path for textPath (starts at top, clockwise) -->
+        <path id="outerTextG" d="M 130,14 A 116,116 0 1 1 129.99,14"/>
+        <!-- Crown ring path -->
+        <path id="crownRingG" d="M 130,36 A 94,94 0 1 1 129.99,36"/>
+      </defs>
+
+      <!-- Background circle -->
+      <circle cx="130" cy="130" r="130" fill="#1B4D2E"/>
+      <circle cx="130" cy="130" r="130" fill="url(#lidVigG)" opacity="0.4"/>
+
+      <!-- Outer ring border -->
+      <circle cx="130" cy="130" r="126" fill="none" stroke="#EDE8D0" stroke-width="1.5" stroke-opacity="0.35"/>
+
+      <!-- ── OUTER CURVED TEXT ── -->
+      <text font-family="'Black Ops One',sans-serif" font-size="11" fill="#EDE8D0" letter-spacing="3.8" text-anchor="middle">
+        <textPath href="#outerTextG" startOffset="0%">✦ TRASH YOUR CIGARETTE BUDS HERE ✦</textPath>
+      </text>
+
+      <!-- Divider ring between outer text and crown -->
+      <circle cx="130" cy="130" r="108" fill="none" stroke="#EDE8D0" stroke-width="0.8" stroke-opacity="0.25"/>
+
+      <!-- ── CROWN MARKS (8 small CigX marks around ring) ── -->
+      <!-- Position at radius 94, angles 0°, 45°, 90°, 135°, 180°, 225°, 270°, 315° -->
+      <!-- Each mark: small diagonal "X" with tiny flame, rotated to face outward -->
+
+      <!-- 0° — top -->
+      <g transform="translate(130,36) rotate(0)">
+        <text y="0" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="10" fill="#EDE8D0" opacity="0.8">X</text>
+        <path d="M4,-1 Q6,-4 5,-8 Q4,-3 3,-5 Q5,-1 4,-1 Z" fill="#E8630A" opacity="0.9"/>
+      </g>
+      <!-- 45° -->
+      <g transform="translate(196.5,63.5) rotate(45)">
+        <text y="0" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="10" fill="#EDE8D0" opacity="0.8">X</text>
+        <path d="M4,-1 Q6,-4 5,-8 Q4,-3 3,-5 Q5,-1 4,-1 Z" fill="#E8630A" opacity="0.9"/>
+      </g>
+      <!-- 90° — right -->
+      <g transform="translate(224,130) rotate(90)">
+        <text y="0" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="10" fill="#EDE8D0" opacity="0.8">X</text>
+        <path d="M4,-1 Q6,-4 5,-8 Q4,-3 3,-5 Q5,-1 4,-1 Z" fill="#E8630A" opacity="0.9"/>
+      </g>
+      <!-- 135° -->
+      <g transform="translate(196.5,196.5) rotate(135)">
+        <text y="0" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="10" fill="#EDE8D0" opacity="0.8">X</text>
+        <path d="M4,-1 Q6,-4 5,-8 Q4,-3 3,-5 Q5,-1 4,-1 Z" fill="#E8630A" opacity="0.9"/>
+      </g>
+      <!-- 180° — bottom -->
+      <g transform="translate(130,224) rotate(180)">
+        <text y="0" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="10" fill="#EDE8D0" opacity="0.8">X</text>
+        <path d="M4,-1 Q6,-4 5,-8 Q4,-3 3,-5 Q5,-1 4,-1 Z" fill="#E8630A" opacity="0.9"/>
+      </g>
+      <!-- 225° -->
+      <g transform="translate(63.5,196.5) rotate(225)">
+        <text y="0" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="10" fill="#EDE8D0" opacity="0.8">X</text>
+        <path d="M4,-1 Q6,-4 5,-8 Q4,-3 3,-5 Q5,-1 4,-1 Z" fill="#E8630A" opacity="0.9"/>
+      </g>
+      <!-- 270° — left -->
+      <g transform="translate(36,130) rotate(270)">
+        <text y="0" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="10" fill="#EDE8D0" opacity="0.8">X</text>
+        <path d="M4,-1 Q6,-4 5,-8 Q4,-3 3,-5 Q5,-1 4,-1 Z" fill="#E8630A" opacity="0.9"/>
+      </g>
+      <!-- 315° -->
+      <g transform="translate(63.5,63.5) rotate(315)">
+        <text y="0" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="10" fill="#EDE8D0" opacity="0.8">X</text>
+        <path d="M4,-1 Q6,-4 5,-8 Q4,-3 3,-5 Q5,-1 4,-1 Z" fill="#E8630A" opacity="0.9"/>
+      </g>
+
+      <!-- Inner divider ring -->
+      <circle cx="130" cy="130" r="80" fill="none" stroke="#EDE8D0" stroke-width="0.8" stroke-opacity="0.2"/>
+
+      <!-- ── CENTER LOGO AREA ── -->
+
+      <!-- Main CigX logo (simplified for circular format) -->
+      <g transform="translate(130,118)">
+        <g transform="rotate(-42)">
+          <!-- Cigarette stick -->
+          <rect x="-4.5" y="-52" width="9" height="44" rx="2.5" fill="#EDE8D0"/>
+          <!-- Filter -->
+          <rect x="-4.5" y="-8" width="9" height="13" rx="1.5" fill="#E8630A"/>
+          <!-- cig text -->
+          <text x="0" y="28" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="29" fill="#EDE8D0" letter-spacing="-1.5">cig</text>
+          <!-- X text -->
+          <text x="0" y="58" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="33" fill="#EDE8D0">X</text>
+        </g>
+        <!-- Flame -->
+        <g transform="translate(41,24)">
+          <path d="M0,0 Q-6,-5 -2,-14 Q1,-6 2,-10 Q5,-4 3,-1 Q6,-7 3,0 Z" fill="#CC3300"/>
+          <path d="M0,0 Q-4,-4 1,-10 Q2,-5 4,-8 Q5,-2 2,0 Z" fill="#FF6600"/>
+          <path d="M0,0 Q-2,-3 1,-7 Q2,-4 3,-6 Q4,-1 1,0 Z" fill="#FFB300"/>
+        </g>
+      </g>
+
+      <!-- Tagline -->
+      <text x="130" y="176" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="9.5" fill="#EDE8D0" font-style="italic" opacity="0.85">Butt in here to Butt it out</text>
+
+      <!-- "A Rebuttal Initiative" -->
+      <text x="130" y="190" text-anchor="middle" font-family="'DM Mono',sans-serif" font-size="6" fill="#EDE8D0" letter-spacing="1.5" opacity="0.45">A REBUTTAL INITIATIVE</text>
+
+      <!-- ── DEPOSIT SLOT CUTOUT INDICATOR ── -->
+      <!-- Dotted circle showing where to cut the deposit slot -->
+      <ellipse cx="130" cy="92" rx="22" ry="12" fill="none" stroke="#EDE8D0" stroke-width="1.2" stroke-dasharray="4,3" stroke-opacity="0.55"/>
+      <text x="130" y="89" text-anchor="middle" font-family="'DM Mono',sans-serif" font-size="5.5" fill="#EDE8D0" opacity="0.45">SLOT</text>
+      <text x="130" y="97" text-anchor="middle" font-family="'DM Mono',sans-serif" font-size="5.5" fill="#EDE8D0" opacity="0.45">CUTOUT</text>
+
+    </svg>
+  </div>
+
+
+  <!-- ── LID: GREY ── -->
+  <div class="lid-item">
+    <div class="sticker-label" style="margin-bottom:10px">Steel Grey · ⌀260mm</div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="300" height="300" style="display:block;border-radius:50%;box-shadow:0 4px 24px rgba(0,0,0,0.18)">
+      <defs>
+        <radialGradient id="lidVigGr" cx="50%" cy="50%" r="60%">
+          <stop offset="0%" stop-color="#6A787A"/>
+          <stop offset="100%" stop-color="#343E40"/>
+        </radialGradient>
+        <path id="outerTextGr" d="M 130,14 A 116,116 0 1 1 129.99,14"/>
+      </defs>
+
+      <circle cx="130" cy="130" r="130" fill="#5A6668"/>
+      <circle cx="130" cy="130" r="130" fill="url(#lidVigGr)" opacity="0.5"/>
+      <circle cx="130" cy="130" r="126" fill="none" stroke="#1A2325" stroke-width="1.5" stroke-opacity="0.5"/>
+
+      <!-- Outer curved text -->
+      <text font-family="'Black Ops One',sans-serif" font-size="11" fill="#1A2325" letter-spacing="3.8" text-anchor="middle">
+        <textPath href="#outerTextGr" startOffset="0%">✦ TRASH YOUR CIGARETTE BUDS HERE ✦</textPath>
+      </text>
+
+      <circle cx="130" cy="130" r="108" fill="none" stroke="#1A2325" stroke-width="0.8" stroke-opacity="0.3"/>
+
+      <!-- Crown marks (dark on grey) -->
+      <g transform="translate(130,36) rotate(0)">
+        <text y="0" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="10" fill="#1A2325" opacity="0.75">X</text>
+        <path d="M4,-1 Q6,-4 5,-8 Q4,-3 3,-5 Q5,-1 4,-1 Z" fill="#E8630A"/>
+      </g>
+      <g transform="translate(196.5,63.5) rotate(45)">
+        <text y="0" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="10" fill="#1A2325" opacity="0.75">X</text>
+        <path d="M4,-1 Q6,-4 5,-8 Q4,-3 3,-5 Q5,-1 4,-1 Z" fill="#E8630A"/>
+      </g>
+      <g transform="translate(224,130) rotate(90)">
+        <text y="0" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="10" fill="#1A2325" opacity="0.75">X</text>
+        <path d="M4,-1 Q6,-4 5,-8 Q4,-3 3,-5 Q5,-1 4,-1 Z" fill="#E8630A"/>
+      </g>
+      <g transform="translate(196.5,196.5) rotate(135)">
+        <text y="0" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="10" fill="#1A2325" opacity="0.75">X</text>
+        <path d="M4,-1 Q6,-4 5,-8 Q4,-3 3,-5 Q5,-1 4,-1 Z" fill="#E8630A"/>
+      </g>
+      <g transform="translate(130,224) rotate(180)">
+        <text y="0" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="10" fill="#1A2325" opacity="0.75">X</text>
+        <path d="M4,-1 Q6,-4 5,-8 Q4,-3 3,-5 Q5,-1 4,-1 Z" fill="#E8630A"/>
+      </g>
+      <g transform="translate(63.5,196.5) rotate(225)">
+        <text y="0" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="10" fill="#1A2325" opacity="0.75">X</text>
+        <path d="M4,-1 Q6,-4 5,-8 Q4,-3 3,-5 Q5,-1 4,-1 Z" fill="#E8630A"/>
+      </g>
+      <g transform="translate(36,130) rotate(270)">
+        <text y="0" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="10" fill="#1A2325" opacity="0.75">X</text>
+        <path d="M4,-1 Q6,-4 5,-8 Q4,-3 3,-5 Q5,-1 4,-1 Z" fill="#E8630A"/>
+      </g>
+      <g transform="translate(63.5,63.5) rotate(315)">
+        <text y="0" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="10" fill="#1A2325" opacity="0.75">X</text>
+        <path d="M4,-1 Q6,-4 5,-8 Q4,-3 3,-5 Q5,-1 4,-1 Z" fill="#E8630A"/>
+      </g>
+
+      <circle cx="130" cy="130" r="80" fill="none" stroke="#1A2325" stroke-width="0.8" stroke-opacity="0.25"/>
+
+      <!-- Center logo (dark on grey) -->
+      <g transform="translate(130,118)">
+        <g transform="rotate(-42)">
+          <rect x="-4.5" y="-52" width="9" height="44" rx="2.5" fill="#E2DDD4"/>
+          <rect x="-4.5" y="-8" width="9" height="13" rx="1.5" fill="#E8630A"/>
+          <text x="0" y="28" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="29" fill="#1A2325" letter-spacing="-1.5">cig</text>
+          <text x="0" y="58" text-anchor="middle" font-family="'Black Ops One',sans-serif" font-size="33" fill="#1A2325">X</text>
+        </g>
+        <g transform="translate(41,24)">
+          <path d="M0,0 Q-6,-5 -2,-14 Q1,-6 2,-10 Q5,-4 3,-1 Q6,-7 3,0 Z" fill="#CC3300"/>
+          <path d="M0,0 Q-4,-4 1,-10 Q2,-5 4,-8 Q5,-2 2,0 Z" fill="#FF6600"/>
+          <path d="M0,0 Q-2,-3 1,-7 Q2,-4 3,-6 Q4,-1 1,0 Z" fill="#FFB300"/>
+        </g>
+      </g>
+
+      <text x="130" y="176" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="9.5" fill="#1A2325" font-style="italic" opacity="0.8">Butt in here to Butt it out</text>
+      <text x="130" y="190" text-anchor="middle" font-family="'DM Mono',sans-serif" font-size="6" fill="#1A2325" letter-spacing="1.5" opacity="0.4">A REBUTTAL INITIATIVE</text>
+
+      <!-- Slot cutout indicator -->
+      <ellipse cx="130" cy="92" rx="22" ry="12" fill="none" stroke="#1A2325" stroke-width="1.2" stroke-dasharray="4,3" stroke-opacity="0.5"/>
+      <text x="130" y="89" text-anchor="middle" font-family="'DM Mono',sans-serif" font-size="5.5" fill="#1A2325" opacity="0.4">SLOT</text>
+      <text x="130" y="97" text-anchor="middle" font-family="'DM Mono',sans-serif" font-size="5.5" fill="#1A2325" opacity="0.4">CUTOUT</text>
+
+    </svg>
+  </div>
+
+</div><!-- /lid-row -->
+
+
+<!-- ══════════════════════════════════════════
+     PRINT SPECIFICATIONS
+══════════════════════════════════════════ -->
+<div class="spec-wrap">
+  <div class="spec-title">Print Specifications</div>
+
+  <div class="spec-grid">
+
+    <div class="spec-card">
+      <div class="spec-card-title">Body Wrap — Frustum Label</div>
+      <div class="spec-row"><span class="spec-key">Shape</span><span class="spec-val">Frustum net (trapezoid)</span></div>
+      <div class="spec-row"><span class="spec-key">Top edge width</span><span class="spec-val">779mm</span></div>
+      <div class="spec-row"><span class="spec-key">Bottom edge width</span><span class="spec-val">653mm</span></div>
+      <div class="spec-row"><span class="spec-key">Height</span><span class="spec-val">180mm</span></div>
+      <div class="spec-row"><span class="spec-key">Offset from lid</span><span class="spec-val">50mm</span></div>
+      <div class="spec-row"><span class="spec-key">Offset from base</span><span class="spec-val">20mm</span></div>
+      <div class="spec-row"><span class="spec-key">Material</span><span class="spec-val">Outdoor vinyl, 80–100µ</span></div>
+      <div class="spec-row"><span class="spec-key">Finish</span><span class="spec-val">Matte laminate (anti-glare)</span></div>
+      <div class="spec-row"><span class="spec-key">Min print DPI</span><span class="spec-val">300 DPI</span></div>
+      <div class="spec-row"><span class="spec-key">File format for printer</span><span class="spec-val">PDF/X-1a or SVG</span></div>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-card-title">Lid Sticker — Circular</div>
+      <div class="spec-row"><span class="spec-key">Shape</span><span class="spec-val">Circle</span></div>
+      <div class="spec-row"><span class="spec-key">Diameter</span><span class="spec-val">260mm (26cm lid)</span></div>
+      <div class="spec-row"><span class="spec-key">Bleed area</span><span class="spec-val">+3mm all around</span></div>
+      <div class="spec-row"><span class="spec-key">Deposit slot (cut)</span><span class="spec-val">45mm × 24mm oval — position to match cutout on lid</span></div>
+      <div class="spec-row"><span class="spec-key">Slot position</span><span class="spec-val">Centre, 38mm above centre</span></div>
+      <div class="spec-row"><span class="spec-key">Material</span><span class="spec-val">Outdoor vinyl, 80µ, UV-resistant</span></div>
+      <div class="spec-row"><span class="spec-key">Finish</span><span class="spec-val">Matte or semi-gloss</span></div>
+      <div class="spec-row"><span class="spec-key">Adhesive</span><span class="spec-val">Permanent, weather-resistant</span></div>
+      <div class="spec-row"><span class="spec-key">Min print DPI</span><span class="spec-val">300 DPI</span></div>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-card-title">Color References</div>
+      <div class="spec-row"><span class="spec-key">Green BG</span><span class="spec-val">#1B4D2E · Pantone 357 C</span></div>
+      <div class="spec-row"><span class="spec-key">Grey BG</span><span class="spec-val">#5A6668 · Pantone 431 C</span></div>
+      <div class="spec-row"><span class="spec-key">Cream text</span><span class="spec-val">#EDE8D0</span></div>
+      <div class="spec-row"><span class="spec-key">Panel fill (writing areas)</span><span class="spec-val">#EDE8D0 (green) / #E2DDD4 (grey)</span></div>
+      <div class="spec-row"><span class="spec-key">Flame orange</span><span class="spec-val">#E8630A · Pantone 1595 C</span></div>
+      <div class="spec-row"><span class="spec-key">Filter band</span><span class="spec-val">#E8630A (same as flame)</span></div>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-card-title">Printer Notes</div>
+      <div class="spec-row"><span class="spec-key">Body wrap shape</span><span class="spec-val">Request frustum label template from printer — arc edges not straight lines</span></div>
+      <div class="spec-row"><span class="spec-key">Application method</span><span class="spec-val">Wet application recommended for frustum wrap</span></div>
+      <div class="spec-row"><span class="spec-key">Writing areas</span><span class="spec-val">Cream panels must be matte — ballpoint legible</span></div>
+      <div class="spec-row"><span class="spec-key">Font embed</span><span class="spec-val">Black Ops One + DM Sans — outline all fonts before print export</span></div>
+      <div class="spec-row"><span class="spec-key">Lid slot</span><span class="spec-val">Print with slot outlined — cut separately using knife/die-cutter</span></div>
+    </div>
+
+  </div>
+
+  <div class="note-box">
+    <strong>Frustum net note:</strong> Because the container tapers from a 26cm lid to a 20cm base, a flat rectangular label will buckle. The wrap needs to be a <em>frustum label net</em> — essentially a curved trapezoid. Any label printer who does beverage cans or tapered tubs will know this format. Give them the container or its exact dimensions (H: 250mm, top Ø: 260mm, base Ø: 200mm) and ask for a frustum net template. The print dimensions above (779mm top, 653mm bottom, 180mm height) are the unwrapped flat measurements for that net.
+    <br><br>
+    <strong>Writing area test:</strong> Before printing a full run, print one copy and confirm that a standard ballpoint pen writes legibly on the cream panel areas. If the matte laminate resists ink, switch to a satin finish.
+  </div>
+
+</div><!-- /spec-wrap -->
+
+</body>
+</html>

@@ -1,0 +1,3723 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CigareX — A <strong>REBUTTAL</strong> initiative</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0D1A0F;
+      --forest: #0A3D2E;
+      --forest-mid: #155A42;
+      --forest-light: #1D7A5A;
+      --gold: #C4923A;
+      --gold-light: #E8B86D;
+      --cream: #F7F3EA;
+      --cream-dark: #EDE8DB;
+      --warm-white: #FDFAF4;
+      --muted: #6B7280;
+      --muted-light: #9CA3AF;
+      --border: #D9D0BB;
+      --border-light: #EDE8DB;
+      --danger: #8B2020;
+      --success: #0A3D2E;
+      --info: #1B4F8A;
+      --warn: #7A4A0A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--warm-white);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--forest);
+      border-bottom: 1px solid var(--forest-mid);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 56px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.3px;
+      text-decoration: none;
+    }
+
+    .nav-brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.7);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: all .15s;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff
+    }
+
+    .nav-btn.active {
+      background: var(--gold);
+      color: #fff
+    }
+
+    .nav-badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 99px;
+      background: rgba(196, 146, 58, 0.25);
+      color: var(--gold-light);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* PROJECT SUB-NAV */
+    .proj-nav {
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: none;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .proj-nav.show {
+      display: flex
+    }
+
+    .proj-tab {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 18px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .15s;
+      white-space: nowrap;
+    }
+
+    .proj-tab:hover {
+      color: var(--forest)
+    }
+
+    .proj-tab.active {
+      color: var(--forest);
+      border-bottom-color: var(--forest);
+      font-weight: 600
+    }
+
+    /* PAGES */
+    .page {
+      display: none
+    }
+
+    .page.active {
+      display: block
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--forest);
+      padding: 5rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 20%, rgba(196, 146, 58, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(29, 122, 90, 0.2) 0%, transparent 50%);
+    }
+
+    .hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title em {
+      color: var(--gold-light);
+      font-style: italic
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.7);
+      max-width: 580px;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.8);
+      letter-spacing: 0.05em;
+    }
+
+    .pill.gold {
+      background: rgba(196, 146, 58, 0.2);
+      border-color: rgba(196, 146, 58, 0.4);
+      color: var(--gold-light)
+    }
+
+    /* SECTION */
+    .section {
+      padding: 3.5rem 2rem
+    }
+
+    .section-inner {
+      max-width: 960px;
+      margin: 0 auto
+    }
+
+    .section.alt {
+      background: var(--cream)
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .5rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--forest);
+      letter-spacing: -0.02em;
+      margin-bottom: .5rem;
+      line-height: 1.25;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    /* METRIC CARDS */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 2.5rem
+    }
+
+    .metric-card {
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 1.25rem;
+      border-top: 3px solid var(--forest);
+    }
+
+    .metric-card.gold {
+      border-top-color: var(--gold)
+    }
+
+    .metric-card.info {
+      border-top-color: var(--info)
+    }
+
+    .metric-card.warn {
+      border-top-color: var(--warn)
+    }
+
+    .metric-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .metric-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0.02em
+    }
+
+    /* CARDS */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 2rem
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--forest);
+      margin-bottom: .5rem;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7
+    }
+
+    /* PHASE TIMELINE */
+    .phase-block {
+      border-left: 3px solid var(--forest);
+      padding: 0 0 2rem 1.5rem;
+      position: relative;
+      margin-bottom: .5rem;
+    }
+
+    .phase-block:last-child {
+      border-left-color: transparent
+    }
+
+    .phase-block::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 0;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--forest);
+      border: 3px solid var(--warm-white);
+      box-shadow: 0 0 0 2px var(--forest);
+    }
+
+    .phase-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-bottom: .5rem;
+    }
+
+    .phase-tag.p1 {
+      background: #D1FAE5;
+      color: #065F46
+    }
+
+    .phase-tag.p2 {
+      background: #DBEAFE;
+      color: #1E40AF
+    }
+
+    .phase-tag.p3 {
+      background: #FEF3C7;
+      color: #92400E
+    }
+
+    .phase-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: .35rem;
+    }
+
+    .phase-body {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7
+    }
+
+    .phase-meta {
+      display: flex;
+      gap: 16px;
+      margin-top: .75rem;
+      flex-wrap: wrap;
+    }
+
+    .phase-meta-item {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--forest);
+      background: var(--cream);
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    /* TABLE */
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 1.5rem
+    }
+
+    .report-table th {
+      background: var(--forest);
+      color: #fff;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-align: left;
+    }
+
+    .report-table td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--ink);
+    }
+
+    .report-table tr:last-child td {
+      border-bottom: none
+    }
+
+    .report-table tr:hover td {
+      background: var(--cream)
+    }
+
+    .report-table td.num {
+      font-family: 'DM Mono', monospace;
+      text-align: right;
+      font-size: 12px
+    }
+
+    .report-table th.num {
+      text-align: right
+    }
+
+    .report-table td.bold {
+      font-weight: 600;
+      color: var(--forest)
+    }
+
+    .report-table tr.total td {
+      background: var(--cream);
+      font-weight: 600;
+      color: var(--forest);
+      border-top: 2px solid var(--border);
+    }
+
+    /* VENDOR TABLE */
+    .vendor-block {
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .vendor-header {
+      background: var(--cream);
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vendor-header-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--forest);
+      letter-spacing: 0.03em
+    }
+
+    .vendor-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr 1fr;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-light);
+      align-items: center;
+    }
+
+    .vendor-row:last-child {
+      border-bottom: none
+    }
+
+    .vendor-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink)
+    }
+
+    .vendor-spec {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .vendor-price {
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--forest)
+    }
+
+    .vendor-note {
+      font-size: 11px;
+      color: var(--muted-light);
+      font-style: italic
+    }
+
+    /* REVENUE BAR */
+    .rev-bars {
+      margin-bottom: 2rem
+    }
+
+    .rev-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px
+    }
+
+    .rev-label {
+      font-size: 12px;
+      color: var(--muted);
+      width: 130px;
+      flex-shrink: 0
+    }
+
+    .rev-track {
+      flex: 1;
+      height: 10px;
+      background: var(--cream-dark);
+      border-radius: 5px;
+      overflow: hidden
+    }
+
+    .rev-fill {
+      height: 100%;
+      border-radius: 5px;
+      transition: width .5s ease
+    }
+
+    .rev-amt {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--forest);
+      width: 80px;
+      text-align: right;
+      flex-shrink: 0
+    }
+
+    /* RISK */
+    .risk-row {
+      display: flex;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-light)
+    }
+
+    .risk-row:last-child {
+      border-bottom: none
+    }
+
+    .risk-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      margin-top: 2px;
+      min-width: 52px;
+      text-align: center;
+    }
+
+    .sev-h {
+      background: #FECACA;
+      color: #7F1D1D
+    }
+
+    .sev-m {
+      background: #FEF3C7;
+      color: #78350F
+    }
+
+    .sev-l {
+      background: #D1FAE5;
+      color: #064E3B
+    }
+
+    .risk-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 3px
+    }
+
+    .risk-body {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6
+    }
+
+    /* PROCESS FLOW */
+    .flow-steps {
+      display: flex;
+      gap: 0;
+      flex-wrap: wrap;
+      margin-bottom: 2rem
+    }
+
+    .flow-step {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-box {
+      background: var(--forest);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .step-box.light {
+      background: var(--cream-dark);
+      color: var(--forest)
+    }
+
+    .step-arrow {
+      color: var(--forest-light);
+      font-size: 18px;
+      margin: 0 4px
+    }
+
+    /* PROJ REPORT HEADER */
+    .proj-report-hero {
+      background: linear-gradient(135deg, var(--forest) 0%, var(--forest-mid) 100%);
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proj-report-hero::after {
+      content: '';
+      position: absolute;
+      right: -2rem;
+      top: -2rem;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(196, 146, 58, 0.08);
+      border: 40px solid rgba(196, 146, 58, 0.06);
+    }
+
+    .proj-hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      position: relative
+    }
+
+    .proj-hero-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: .75rem;
+    }
+
+    .proj-hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.02em;
+      margin-bottom: .5rem;
+    }
+
+    .proj-hero-sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.65);
+      max-width: 520px;
+      line-height: 1.7
+    }
+
+    .proj-hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 1rem
+    }
+
+    .proj-pill {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      letter-spacing: 0.04em;
+    }
+
+    /* TWO COL */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 2rem
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 2rem
+    }
+
+    @media(max-width:680px) {
+
+      .two-col,
+      .three-col {
+        grid-template-columns: 1fr
+      }
+
+      .vendor-row {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .flow-steps {
+        flex-direction: column
+      }
+    }
+
+    /* INFO BOX */
+    .info-box {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--forest);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-box.gold {
+      border-left-color: var(--gold);
+      background: #FFFBF0
+    }
+
+    .info-box.danger {
+      border-left-color: var(--danger);
+      background: #FFF5F5
+    }
+
+    .info-box p {
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.7
+    }
+
+    .info-box strong {
+      color: var(--forest)
+    }
+
+    /* FINANCIAL NOTES */
+    .fin-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    /* DIVIDER */
+    .divider {
+      height: 1px;
+      background: var(--border-light);
+      margin: 2rem 0
+    }
+
+    /* FOOTER */
+    .site-footer {
+      background: var(--forest);
+      color: rgba(255, 255, 255, 0.6);
+      padding: 2rem;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .site-footer strong {
+      color: var(--gold-light)
+    }
+
+    /* SCROLL TARGET */
+    .scroll-top {
+      scroll-margin-top: 56px
+    }
+
+    /* TAGS */
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+      margin-right: 4px;
+    }
+
+    .tag-g {
+      background: #D1FAE5;
+      color: #065F46
+    }
+
+    .tag-b {
+      background: #DBEAFE;
+      color: #1E40AF
+    }
+
+    .tag-a {
+      background: #FEF3C7;
+      color: #92400E
+    }
+
+    .tag-r {
+      background: #FEE2E2;
+      color: #7F1D1D
+    }
+
+    .tag-p {
+      background: #EDE9FE;
+      color: #4C1D95
+    }
+
+    /* VALUE CHAIN */
+    .vchain {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 1.5rem
+    }
+
+    .vchain-node {
+      flex-shrink: 0;
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 14px 16px;
+      min-width: 160px;
+    }
+
+    .vchain-node+.vchain-node {
+      margin-left: -1px;
+      border-radius: 0 10px 10px 0
+    }
+
+    .vchain-node:first-child {
+      border-radius: 10px 0 0 10px
+    }
+
+    .vchain-node-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 4px
+    }
+
+    .vchain-node-price {
+      font-family: 'DM Mono', monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .vchain-node-body {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5
+    }
+
+    .vchain-arrow {
+      font-size: 20px;
+      color: var(--forest-light);
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      margin: 0 2px
+    }
+
+    /* ACCORDION */
+    details {
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      overflow: hidden
+    }
+
+    details summary {
+      padding: 12px 16px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--forest);
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      list-style: none;
+      user-select: none;
+    }
+
+    details summary::after {
+      content: '↓';
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--muted);
+      transition: transform .2s
+    }
+
+    details[open] summary::after {
+      transform: rotate(180deg)
+    }
+
+    details[open] summary {
+      border-bottom: 1px solid var(--border-light)
+    }
+
+    .details-body {
+      padding: 16px
+    }
+
+    /* HYBRID STREAM */
+    .stream-card {
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .stream-header {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .stream-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .stream-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink)
+    }
+
+    .stream-amount {
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--forest);
+      margin-left: auto
+    }
+
+    .stream-body {
+      padding: 12px 16px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7
+    }
+
+    /* HIGHLIGHT */
+    .highlight-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--forest);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="site-nav">
+    <a class="nav-brand" href="#">
+      <span class="nav-brand-dot"></span>CigareX
+      <span style="font-size:11px;font-weight:300;color:rgba(255,255,255,0.5);margin-left:6px">Business Plan</span>
+    </a>
+    <div class="nav-links">
+      <button class="nav-btn active" onclick="showPage('home',this)">Overview</button>
+      <button class="nav-btn" onclick="showPage('projects',this)">Projects <span class="nav-badge">3</span></button>
+      <button class="nav-btn" onclick="showPage('funding',this)">Funding</button>
+      <button class="nav-btn" onclick="showPage('risks',this)">Risk Register</button>
+    </div>
+  </nav>
+
+  <!-- ===== PROJECT SUB-NAV ===== -->
+  <div class="proj-nav" id="proj-nav">
+    <button class="proj-tab active" onclick="showProj('cb',this)">🚬 Cigarette Butt Pellets Unit</button>
+    <button class="proj-tab" onclick="showProj('pet',this)">♻️ PET Bottle Recycling Unit</button>
+    <button class="proj-tab" onclick="showProj('hybrid',this)">⚡ CigareX — Hybrid Plan</button>
+  </div>
+
+  <!-- ======================================================= -->
+  <!-- PAGE: HOME -->
+  <!-- ======================================================= -->
+  <div class="page active" id="page-home">
+
+    <div class="hero">
+      <div class="hero-inner">
+        <div class="hero-eyebrow">Hyderabad · Circular Economy Startup · 2025–2026</div>
+        <h1 class="hero-title">
+          From <em>Butts & Bottles</em><br>to Premium Materials
+        </h1>
+        <p class="hero-sub">
+          CigareX is building India's first vertically integrated cigarette butt and PET upcycling company — converting
+          the world's most littered item into premium 3D printing filament, rPET flakes, and ESG compliance data for
+          corporate India.
+        </p>
+        <div class="hero-pills">
+          <span class="pill gold">₹3L+/month target by Month 12</span>
+          <span class="pill">HITEC City, Hyderabad</span>
+          <span class="pill">3-Phase Rollout</span>
+          <span class="pill">EPR Certified</span>
+          <span class="pill">SWM Rules 2026 Compliant</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OVERVIEW METRICS -->
+    <div class="section">
+      <div class="section-inner">
+        <div class="section-label">At a Glance</div>
+        <h2 class="section-title">The Business in Numbers</h2>
+        <p class="section-sub">Updated May 2026. All figures reflect current market pricing and revised machinery quotes
+          from verified Indian vendors.</p>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-val">₹36L</div>
+            <div class="metric-lbl">Total Project Capex (Hybrid)</div>
+          </div>
+          <div class="metric-card gold">
+            <div class="metric-val">₹3.5L</div>
+            <div class="metric-lbl">Target Monthly Revenue (Mo. 12)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">3</div>
+            <div class="metric-lbl">Revenue Streams Active at Scale</div>
+          </div>
+          <div class="metric-card info">
+            <div class="metric-val">8.4%</div>
+            <div class="metric-lbl">India rPET Market CAGR (2026–33)</div>
+          </div>
+          <div class="metric-card warn">
+            <div class="metric-val">100B</div>
+            <div class="metric-lbl">Cigarette Butts in India/Year</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">60×</div>
+            <div class="metric-lbl">Value Uplift: Butt → Filament</div>
+          </div>
+          <div class="metric-card gold">
+            <div class="metric-val">26%</div>
+            <div class="metric-lbl">Break-Even Capacity (CB Unit)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">10</div>
+            <div class="metric-lbl">Total Employment (Both Units)</div>
+          </div>
+        </div>
+
+        <!-- WHAT WE DO -->
+        <div class="section-label" style="margin-top:1.5rem">What We Do</div>
+        <h2 class="section-title">Three Interlocked Business Lines</h2>
+        <div class="cards-grid">
+          <div class="card">
+            <h3>🚬 Cigarette Butt Collection & Processing</h3>
+            <p>We deploy smart collection bins (V-bins) at HITEC City corporate campuses via BWG contracts. Collected
+              butts are segregated, shredded, and treated to yield cellulose acetate fibre and plastic pellets. Paper &
+              tobacco → compost. Filters → value materials.</p>
+            <div style="margin-top:12px"><span class="tag tag-g">Phase 1</span><span class="tag tag-a">Months 1–4</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>♻️ PET Bottle Upcycling</h3>
+            <p>Corporate PET bottles are collected via the same logistics network, sorted, shredded, float-separated,
+              washed, and dried into food-grade rPET flakes. Sold to Banyan Nation and Jeedimetla traders with TSPCB
+              manifests — earning a ₹5–10/kg provenance premium.</p>
+            <div style="margin-top:12px"><span class="tag tag-b">Phase 2</span><span class="tag tag-a">Months 4–8</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>🧵 r-CA Composite 3D Printing Filament</h3>
+            <p>Recovered cellulose acetate (r-CA) from cigarette filters is purified via green acetone-dissolution
+              chemistry, compounded with a bio-compatible plasticiser, and extruded into premium 1.75mm filament —
+              targeting ₹3,000+/spool to the 3D printing market.</p>
+            <div style="margin-top:12px"><span class="tag tag-p">Phase 3</span><span class="tag tag-a">Months 8+
+                (conditional)</span></div>
+          </div>
+          <div class="card">
+            <h3>📊 WasteOS Compliance SaaS</h3>
+            <p>Every weigh-in auto-generates TSPCB manifests, CPCB EPR certificates, and SEBI BRSR audit-ready waste
+              diversion reports. This compliance data layer — impossible to replicate without a physical operation — is
+              sold as a SaaS subscription to corporate clients.</p>
+            <div style="margin-top:12px"><span class="tag tag-b">Phase 2+</span><span
+                class="tag tag-g">₹2K/client/month</span></div>
+          </div>
+        </div>
+
+        <!-- VALUE PROPOSITION -->
+        <div class="info-box gold" style="margin-top:.5rem">
+          <p><strong>The Structural Moat:</strong> CigareX's compliance data (TSPCB manifests) cannot be produced
+            without running a physical collection and processing operation. This means software-only competitors — and
+            informal recyclers — cannot compete for the corporate BWG contract + ESG reporting market. The physical
+            operation creates the data; the data creates the SaaS; the SaaS locks in the corporate client.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROADMAP -->
+    <div class="section alt">
+      <div class="section-inner">
+        <div class="section-label">Execution Plan</div>
+        <h2 class="section-title">12-Month Phase Roadmap</h2>
+        <p class="section-sub">Three sequential phases, each gated on previous phase profitability confirmation.</p>
+
+        <div class="phase-block">
+          <div class="phase-tag p1">Phase 1 · Months 1–4</div>
+          <div class="phase-title">Collection Infrastructure + CB Raw Processing</div>
+          <div class="phase-body">Deploy 50 V-bins across HITEC City campuses. Sign 10–15 BWG contracts. Begin cigarette
+            butt collection, segregation, and shredding. Sell raw CB-derived cellulose fibre and plastic pellets to
+            initial buyers. Apply for TSPCB authorisation and CPCB EPR registration. Target: ₹80K–1.2L/month revenue by
+            Month 4.</div>
+          <div class="phase-meta">
+            <span class="phase-meta-item">Capex: ₹8–10L</span>
+            <span class="phase-meta-item">Staff: 5 persons</span>
+            <span class="phase-meta-item">Break-even: Month 3</span>
+            <span class="phase-meta-item">Revenue gate: ₹80K/mo to unlock Phase 2</span>
+          </div>
+        </div>
+
+        <div class="phase-block">
+          <div class="phase-tag p2">Phase 2 · Months 4–8</div>
+          <div class="phase-title">PET Industrial Processing Line</div>
+          <div class="phase-body">Add shredder, float-separation tank, industrial washer, and centrifugal dryer for PET
+            line. Target 800 kg/week PET throughput. Sell food-grade rPET flakes to Banyan Nation at ₹50–65/kg (vs
+            ₹28–35 raw scrap exit gate). Begin WasteOS beta with 5 pilot corporate clients. EPR certificates sellable
+            from Month 5+.</div>
+          <div class="phase-meta">
+            <span class="phase-meta-item">Capex: ₹3.5–4.5L</span>
+            <span class="phase-meta-item">Additional Staff: 3</span>
+            <span class="phase-meta-item">Revenue target: ₹2L+/month</span>
+            <span class="phase-meta-item">Gate: 2 BWG contracts confirmed</span>
+          </div>
+        </div>
+
+        <div class="phase-block">
+          <div class="phase-tag p3">Phase 3 · Months 8–14 (Conditional)</div>
+          <div class="phase-title">r-CA Chemistry & Filament Production</div>
+          <div class="phase-body">Validate cellulose acetate extraction yield ≥12% on 3 independent runs at T-Works
+            Hyderabad. If validated, purchase Wellzoom Line II extruder (₹2.1–2.6L). Formulate r-CA + bio-plasticiser
+            composite. Target ₹3,000+/spool. Kill condition: &lt;8% yield on 2 of 3 pilot runs — Phases 1–2 remain
+            standalone profitable.</div>
+          <div class="phase-meta">
+            <span class="phase-meta-item">Capex: ₹2.5–3.5L</span>
+            <span class="phase-meta-item">Kill gate: yield &lt;8%</span>
+            <span class="phase-meta-item">Revenue target: ₹4,000+/spool</span>
+            <span class="phase-meta-item">Value uplift: ~60×</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MARKET CONTEXT -->
+    <div class="section">
+      <div class="section-inner">
+        <div class="section-label">Market Intelligence · Updated May 2026</div>
+        <h2 class="section-title">Why This, Why Now</h2>
+        <p class="section-sub">Current market data validates all three revenue streams. Key data points cross-referenced
+          from IndiaMart vendor quotes, IMARC commodity pricing (Q3 2025), and regulatory updates.</p>
+
+        <div class="two-col">
+          <div>
+            <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--forest);margin-bottom:1rem">
+              Cigarette Butt Problem — India</h3>
+            <div class="rev-bars">
+              <div class="rev-row">
+                <span class="rev-label">Butts/year (India)</span>
+                <div class="rev-track">
+                  <div class="rev-fill" style="width:90%;background:var(--forest)"></div>
+                </div>
+                <span class="rev-amt">~100 Bn</span>
+              </div>
+              <div class="rev-row">
+                <span class="rev-label">Formally collected</span>
+                <div class="rev-track">
+                  <div class="rev-fill" style="width:10%;background:var(--danger)"></div>
+                </div>
+                <span class="rev-amt">&lt;5%</span>
+              </div>
+              <div class="rev-row">
+                <span class="rev-label">CA content/filter</span>
+                <div class="rev-track">
+                  <div class="rev-fill" style="width:55%;background:var(--gold)"></div>
+                </div>
+                <span class="rev-amt">~55%</span>
+              </div>
+              <div class="rev-row">
+                <span class="rev-label">Time to degrade</span>
+                <div class="rev-track">
+                  <div class="rev-fill" style="width:80%;background:var(--warn)"></div>
+                </div>
+                <span class="rev-amt">&gt;10 yrs</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--forest);margin-bottom:1rem">rPET
+              Market — India 2025</h3>
+            <div class="rev-bars">
+              <div class="rev-row">
+                <span class="rev-label">Market revenue</span>
+                <div class="rev-track">
+                  <div class="rev-fill" style="width:75%;background:var(--forest)"></div>
+                </div>
+                <span class="rev-amt">$1.58 Bn</span>
+              </div>
+              <div class="rev-row">
+                <span class="rev-label">CAGR (2026–33)</span>
+                <div class="rev-track">
+                  <div class="rev-fill" style="width:50%;background:var(--gold)"></div>
+                </div>
+                <span class="rev-amt">8.4%</span>
+              </div>
+              <div class="rev-row">
+                <span class="rev-label">PET recycled in India</span>
+                <div class="rev-track">
+                  <div class="rev-fill" style="width:70%;background:var(--forest-light)"></div>
+                </div>
+                <span class="rev-amt">~70%</span>
+              </div>
+              <div class="rev-row">
+                <span class="rev-label">rPET price (India, Q3 25)</span>
+                <div class="rev-track">
+                  <div class="rev-fill" style="width:60%;background:var(--info)"></div>
+                </div>
+                <span class="rev-amt">$795/MT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CURRENT PRICE POINTS TABLE -->
+        <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--forest);margin-bottom:.75rem">Live
+          Commodity Price References — May 2026</h3>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Material</th>
+              <th>Buy Price (₹/kg)</th>
+              <th>Sell Price (₹/kg)</th>
+              <th>Margin Signal</th>
+              <th>Source / Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Raw PET scrap (post-consumer)</td>
+              <td class="num">14–20</td>
+              <td class="num">28–35</td>
+              <td><span class="tag tag-g">+80–150%</span></td>
+              <td>Kabadiwallah → Trader. TSPCB manifest adds ₹5–10 premium.</td>
+            </tr>
+            <tr>
+              <td>Food-grade rPET flakes (washed)</td>
+              <td class="num">—</td>
+              <td class="num">55–70</td>
+              <td><span class="tag tag-g">2.5–3× raw</span></td>
+              <td>Banyan Nation / premium buyers. ₹61/kg IndiaMart current ask. USD 795/MT (Q3 2025, IMARC).</td>
+            </tr>
+            <tr>
+              <td>Cigarette butts (collected)</td>
+              <td class="num">0–25</td>
+              <td class="num">—</td>
+              <td><span class="tag tag-g">Near-zero RM cost</span></td>
+              <td>BWG model: corporates PAY CigareX to collect. Informal: ₹20–25/kg to kabadiwallah.</td>
+            </tr>
+            <tr>
+              <td>Cellulose acetate fibre (from CB)</td>
+              <td class="num">—</td>
+              <td class="num">350–500</td>
+              <td><span class="tag tag-g">High value</span></td>
+              <td>Cushion fill, soft toys, composite. CigareX Year 1 target: ₹84L revenue at 50% cap.</td>
+            </tr>
+            <tr>
+              <td>CA pellets (from CB filter)</td>
+              <td class="num">—</td>
+              <td class="num">80–110</td>
+              <td><span class="tag tag-a">Moderate</span></td>
+              <td>Decking, piping, plastic furniture. Used for mixed HDPE/PP applications.</td>
+            </tr>
+            <tr>
+              <td class="bold">r-CA composite filament (Phase 3)</td>
+              <td class="num">—</td>
+              <td class="num bold">3,000+ /spool</td>
+              <td><span class="tag tag-g">60× raw input</span></td>
+              <td>1 kg spool. 3D printing market. T-Works validated batches required before launch.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- REGULATORY TAILWIND -->
+        <div class="info-box">
+          <p><strong>Regulatory Tailwind:</strong> SWM Rules 2026 now mandate corporate facilities to demonstrate
+            documented waste diversion. SEBI BRSR reporting (mandatory for top 1,000 listed companies from FY2023)
+            requires auditable waste data. CPCB EPR obligations create a paid market for plastic waste offset
+            certificates. All three create structural demand for CigareX's compliance-as-a-service offering.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- REVENUE MODEL -->
+    <div class="section alt">
+      <div class="section-inner">
+        <div class="section-label">Revenue Architecture</div>
+        <h2 class="section-title">8 Revenue Streams, 3 Phases</h2>
+        <p class="section-sub">Each stream is independently viable. The model is layered — each phase adds revenue
+          without cannibalising prior streams.</p>
+
+        <div class="stream-card">
+          <div class="stream-header">
+            <div class="stream-badge" style="background:var(--forest)">1</div>
+            <div class="stream-title">BWG Corporate Contracts (collection service fee)</div>
+            <div class="stream-amount">₹8–18K/client/month</div>
+          </div>
+          <div class="stream-body">Corporate campuses pay CigareX to collect, document, and divert cigarette butts.
+            Mandatory under SWM compliance. 10 clients = ₹80K–1.8L/month recurring.</div>
+        </div>
+
+        <div class="stream-card">
+          <div class="stream-header">
+            <div class="stream-badge" style="background:var(--forest-light)">2</div>
+            <div class="stream-title">Raw PET scrap sale (Exit Gate 1)</div>
+            <div class="stream-amount">₹28–35/kg</div>
+          </div>
+          <div class="stream-body">Pre-processing revenue. Sorted PET-1 sold to Jeedimetla traders with TSPCB manifest
+            for provenance premium. No processing capex required. Revenue from Month 1.</div>
+        </div>
+
+        <div class="stream-card">
+          <div class="stream-header">
+            <div class="stream-badge" style="background:var(--info)">3</div>
+            <div class="stream-title">Food-grade rPET flakes (Exit Gate 2)</div>
+            <div class="stream-amount">₹55–70/kg</div>
+          </div>
+          <div class="stream-body">Phase 2 premium output. 40–55% price uplift over raw scrap. Corporate provenance
+            commands ₹5–10/kg premium. Banyan Nation is the primary offtake partner.</div>
+        </div>
+
+        <div class="stream-card">
+          <div class="stream-header">
+            <div class="stream-badge" style="background:var(--warn)">4</div>
+            <div class="stream-title">Cellulose acetate fibre / pellets from CB</div>
+            <div class="stream-amount">₹350–500/kg (fibre) · ₹80–110/kg (pellets)</div>
+          </div>
+          <div class="stream-body">Processed cigarette filter output. Fibre: cushion fill, soft toys, composites.
+            Pellets: mixed-use plastic applications. Key revenue driver in Phase 1 standalone model.</div>
+        </div>
+
+        <div class="stream-card">
+          <div class="stream-header">
+            <div class="stream-badge" style="background:#7F77DD">5</div>
+            <div class="stream-title">EPR Certificates (CPCB registered)</div>
+            <div class="stream-amount">₹1–2/kg · ₹2–8K/month at scale</div>
+          </div>
+          <div class="stream-body">CPCB-registered recycling certificates per tonne of verified PET. Sellable to FMCG
+            brands with mandatory plastic waste obligations. Starts from Month 5+.</div>
+        </div>
+
+        <div class="stream-card">
+          <div class="stream-header">
+            <div class="stream-badge" style="background:#9D6A27">6</div>
+            <div class="stream-title">WasteOS SaaS — BRSR/ESG compliance</div>
+            <div class="stream-amount">₹2K/client/month</div>
+          </div>
+          <div class="stream-body">Quarterly waste diversion certificates auto-generated from TSPCB manifests. The only
+            physically-verified BRSR waste data in Hyderabad. SEBI-auditable. Not self-reported.</div>
+        </div>
+
+        <div class="stream-card">
+          <div class="stream-header">
+            <div class="stream-badge" style="background:var(--gold)">7</div>
+            <div class="stream-title">r-CA Composite Filament (Phase 3, conditional)</div>
+            <div class="stream-amount">₹3,000+/spool (1 kg)</div>
+          </div>
+          <div class="stream-body">Premium 3D printing filament from recovered cellulose acetate. ~60× value uplift vs
+            raw input. Target: Formnext India, Fab Lab network, engineering colleges, architecture studios.</div>
+        </div>
+
+        <div class="stream-card">
+          <div class="stream-header">
+            <div class="stream-badge" style="background:#0A5E45">8</div>
+            <div class="stream-title">By-product: Tobacco compost / fertiliser</div>
+            <div class="stream-amount">₹15–25/kg</div>
+          </div>
+          <div class="stream-body">Residual tobacco and paper from segregation composted and sold as organic fertiliser.
+            Low-margin but zero-waste: every part of the cigarette butt is monetised.</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /page-home -->
+
+
+  <!-- ======================================================= -->
+  <!-- PAGE: PROJECTS -->
+  <!-- ======================================================= -->
+  <div class="page" id="page-projects">
+
+    <!-- PROJECT 1: CIGARETTE BUTT PELLETS -->
+    <div id="proj-cb" class="proj-section">
+      <div class="proj-report-hero">
+        <div class="proj-hero-inner">
+          <div class="proj-hero-tag">Project Report 01 · Updated May 2026</div>
+          <h2 class="proj-hero-title">Cigarette Waste Plastic Pellets &amp; Cellulose Fibre Manufacturing Unit</h2>
+          <p class="proj-hero-sub">A pre-feasibility study for a standalone cigarette butt processing facility. Updated
+            machinery costs sourced from live IndiaMart vendor quotes. Financial projections revised for 2025–26 input
+            cost inflation (~18% on machinery, ~12% on labour).</p>
+          <div class="proj-hero-pills">
+            <span class="proj-pill">Project Cost: ₹19.50 Lakhs</span>
+            <span class="proj-pill">Break-Even: 38%</span>
+            <span class="proj-pill">Employees: 10</span>
+            <span class="proj-pill">DSCR: 3.92</span>
+            <span class="proj-pill">Term Loan: 11% p.a.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-inner">
+
+          <!-- INTRO -->
+          <div class="section-label">Introduction</div>
+          <h2 class="section-title">The Problem &amp; Opportunity</h2>
+          <p class="section-sub">Around 6.5 trillion cigarettes are purchased globally each year — 18 billion per day.
+            In India alone, approximately 100 billion cigarette butts enter landfills annually. Each filter is made of
+            cellulose acetate, a non-biodegradable plastic that takes over 10 years to degrade, leaching nicotine, heavy
+            metals (Pb, Cd, Zn), and microplastic fibres into soil and water. This unit converts that hazardous waste
+            into three recoverable products.</p>
+
+          <!-- PRODUCT DESCRIPTION -->
+          <div class="two-col">
+            <div>
+              <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--forest);margin-bottom:.75rem">
+                What Is Produced</h3>
+              <div class="card" style="margin-bottom:12px">
+                <h3>Cellulose Acetate Fibre</h3>
+                <p>Opened and carded fibre used in cushions, soft toys, mattresses, and composite materials. Selling
+                  price: ₹350–500/kg. Similar to polyester fibrefill but from waste.</p>
+              </div>
+              <div class="card" style="margin-bottom:12px">
+                <h3>Plastic Pellets (CA-based)</h3>
+                <p>Extruded pellets combined with polypropylene/polyethylene. Used for decking, piping, containers,
+                  ashtrays, shipping pallets. Selling price: ₹80–110/kg.</p>
+              </div>
+              <div class="card">
+                <h3>Organic Compost (By-product)</h3>
+                <p>Residual tobacco and paper degraded and composted. Sold as organic fertiliser at ₹15–25/kg. Ensures
+                  zero-waste processing.</p>
+              </div>
+            </div>
+            <div>
+              <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--forest);margin-bottom:.75rem">
+                Manufacturing Process</h3>
+              <div style="margin-bottom:1rem">
+                <div class="phase-block" style="padding-left:1rem">
+                  <div class="phase-tag p1">Step 1</div>
+                  <div class="phase-title">Raw Material Collection</div>
+                  <div class="phase-body">Collect cigarette butts from offices, streets, and hospitality venues via
+                    V-bins. Rate to collectors: ₹20–25/kg (informal) or via BWG contract (negative cost — client pays
+                    you).</div>
+                </div>
+                <div class="phase-block" style="padding-left:1rem">
+                  <div class="phase-tag p1">Step 2</div>
+                  <div class="phase-title">Segregation</div>
+                  <div class="phase-body">Manual separation with gloves, masks, thread cutters. Three streams: cellulose
+                    acetate filter, paper covering, residual tobacco.</div>
+                </div>
+                <div class="phase-block" style="padding-left:1rem">
+                  <div class="phase-tag p2">Step 3</div>
+                  <div class="phase-title">Shredding</div>
+                  <div class="phase-body">Industrial shredder reduces cellulose acetate to small fragments for
+                    treatment.</div>
+                </div>
+                <div class="phase-block" style="padding-left:1rem">
+                  <div class="phase-tag p2">Step 4</div>
+                  <div class="phase-title">Chemical Treatment (24–36 hrs)</div>
+                  <div class="phase-body">Biodegradable chemical composition neutralises contaminants (nicotine, PAHs,
+                    heavy metals). Centrifugal drying removes moisture.</div>
+                </div>
+                <div class="phase-block" style="padding-left:1rem">
+                  <div class="phase-tag p3">Step 5</div>
+                  <div class="phase-title">Fibre Opening OR Extrusion</div>
+                  <div class="phase-body"><strong>Fibre stream:</strong> Carding machine opens treated cellulose into
+                    soft, fluffy fill material. <strong>Pellets stream:</strong> Pelletizing extruder melts and forms
+                    composite pellets with virgin PP/PE blend.</div>
+                </div>
+                <div class="phase-block" style="padding-left:1rem">
+                  <div class="phase-tag p3">Step 6</div>
+                  <div class="phase-title">Quality Check &amp; Packaging</div>
+                  <div class="phase-body">Final QC, bagging, and dispatch. Fibre in bales; pellets in HDPE sacks (25–50
+                    kg).</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- MACHINERY -->
+          <div class="section-label">Machinery &amp; Equipment — Verified 2025 Vendor Quotes</div>
+          <h2 class="section-title">Plant &amp; Machinery</h2>
+          <p class="section-sub">Three vendor options sourced per machine category from IndiaMart, TradeIndia, and
+            direct manufacturer enquiries. All prices include GST (18%) and indicative freight to Hyderabad.</p>
+
+          <!-- SHREDDER -->
+          <div class="vendor-block">
+            <div class="vendor-header">
+              <div class="vendor-header-title">Machine 1: Industrial Shredder (Single Shaft, 100–200 kg/hr)</div>
+            </div>
+            <div class="vendor-row"
+              style="background:var(--cream);font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em">
+              <span>VENDOR</span><span>SPECIFICATION</span><span>PRICE (incl. GST)</span><span>NOTES</span>
+            </div>
+            <div class="vendor-row">
+              <div>
+                <div class="vendor-name">Ashoka Thermal, Sonipat</div>
+                <div class="vendor-note">IndiaMart verified, 9 yrs, ★4.3</div>
+              </div>
+              <div class="vendor-spec">Single shaft · 100 kg/hr · Mild Steel · Automatic · 20 HP · 8" blade</div>
+              <div class="vendor-price">₹1,90,000</div>
+              <div class="vendor-note">Best value entry; suitable for Phase 1 CB-only line</div>
+            </div>
+            <div class="vendor-row">
+              <div>
+                <div class="vendor-name">Shreeji Extrusion, Ahmedabad</div>
+                <div class="vendor-note">Direct manufacturer quote</div>
+              </div>
+              <div class="vendor-spec">Single shaft · 150 kg/hr · 7.5 HP · 80mm screen · Reverse switch</div>
+              <div class="vendor-price">₹2,23,000</div>
+              <div class="vendor-note">Mid-range; preferred for CB+PET dual use</div>
+            </div>
+            <div class="vendor-row">
+              <div>
+                <div class="vendor-name">H.R. Plastic Industries, Ahmedabad</div>
+                <div class="vendor-note">IndiaMart verified, 11 yrs, 90% response</div>
+              </div>
+              <div class="vendor-spec">Single shaft · 200 kg/hr · 25 HP · Custom blade · Auto-reverse · 1yr warranty
+              </div>
+              <div class="vendor-price">₹2,50,000</div>
+              <div class="vendor-note">Recommended if scaling to combined line</div>
+            </div>
+          </div>
+
+          <!-- CENTRIFUGAL DRYER -->
+          <div class="vendor-block">
+            <div class="vendor-header">
+              <div class="vendor-header-title">Machine 2: Centrifugal Dryer</div>
+            </div>
+            <div class="vendor-row"
+              style="background:var(--cream);font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em">
+              <span>VENDOR</span><span>SPECIFICATION</span><span>PRICE (incl. GST)</span><span>NOTES</span>
+            </div>
+            <div class="vendor-row">
+              <div>
+                <div class="vendor-name">Panchal Plastic Machinery, Ahmedabad</div>
+                <div class="vendor-note">IndiaMart verified manufacturer</div>
+              </div>
+              <div class="vendor-spec">24" drum · 3 HP · Removes water, oils, rinses · SS basket</div>
+              <div class="vendor-price">₹1,50,000</div>
+              <div class="vendor-note">Standard for CB fibre drying</div>
+            </div>
+            <div class="vendor-row">
+              <div>
+                <div class="vendor-name">Kaichen Industries, Gujarat</div>
+                <div class="vendor-note">TradeIndia verified</div>
+              </div>
+              <div class="vendor-spec">28" drum · 5 HP · SS inner basket · 150–250 kg/hr throughput</div>
+              <div class="vendor-price">₹1,80,000</div>
+              <div class="vendor-note">Better throughput; recommended for combined CB+PET</div>
+            </div>
+            <div class="vendor-row">
+              <div>
+                <div class="vendor-name">Sant Engineering, New Delhi</div>
+                <div class="vendor-note">Est. 1966 · Indiamart 93% response</div>
+              </div>
+              <div class="vendor-spec">32" drum · 7.5 HP · Fully automatic · PLC control · High RPM</div>
+              <div class="vendor-price">₹2,20,000</div>
+              <div class="vendor-note">Industrial grade; Phase 2+ recommended</div>
+            </div>
+          </div>
+
+          <!-- PELLETIZING EXTRUDER -->
+          <div class="vendor-block">
+            <div class="vendor-header">
+              <div class="vendor-header-title">Machine 3: Pelletizing Extruder (50–150 kg/hr)</div>
+            </div>
+            <div class="vendor-row"
+              style="background:var(--cream);font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em">
+              <span>VENDOR</span><span>SPECIFICATION</span><span>PRICE (incl. GST)</span><span>NOTES</span>
+            </div>
+            <div class="vendor-row">
+              <div>
+                <div class="vendor-name">Heaven Extrusions, Ahmedabad</div>
+                <div class="vendor-note">Indiamart, 19 yrs, 61% response</div>
+              </div>
+              <div class="vendor-spec">100 kg/hr · 100mm screw · PP/PE/CA compatible · 230V</div>
+              <div class="vendor-price">₹9,60,000</div>
+              <div class="vendor-note">Budget option; suitable for initial 55% capacity</div>
+            </div>
+            <div class="vendor-row">
+              <div>
+                <div class="vendor-name">Ocean Extrusions Pvt Ltd, Ahmedabad</div>
+                <div class="vendor-note">Est. 2006 · Indiamart verified exporter</div>
+              </div>
+              <div class="vendor-spec">100–300 kg/hr · 65 kW · Strand pelletizer · Regenerative design</div>
+              <div class="vendor-price">₹11,51,000</div>
+              <div class="vendor-note">Mid-tier; regenerative power saving</div>
+            </div>
+            <div class="vendor-row">
+              <div>
+                <div class="vendor-name">Sant Engineering Industries, New Delhi</div>
+                <div class="vendor-note">Est. 1966 · 93% response rate</div>
+              </div>
+              <div class="vendor-spec">100 kg/hr · Full recycling line incl. vented extruder, face cutter · All plastic
+                grades</div>
+              <div class="vendor-price">₹12,00,000</div>
+              <div class="vendor-note">Recommended for standalone pellets plant with full line</div>
+            </div>
+          </div>
+
+          <!-- FIBRE CARDING MACHINE -->
+          <div class="vendor-block">
+            <div class="vendor-header">
+              <div class="vendor-header-title">Machine 4: Fiber Opening / Carding Machine (Fibre stream only)</div>
+            </div>
+            <div class="vendor-row"
+              style="background:var(--cream);font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em">
+              <span>VENDOR</span><span>SPECIFICATION</span><span>PRICE (incl. GST)</span><span>NOTES</span>
+            </div>
+            <div class="vendor-row">
+              <div>
+                <div class="vendor-name">Lakshmi Machine Works, Coimbatore</div>
+                <div class="vendor-note">Leading Indian textile machinery manufacturer</div>
+              </div>
+              <div class="vendor-spec">Small carding machine · 3.47 Lakh base · 3–5 kg/hr fibre output</div>
+              <div class="vendor-price">₹3,47,000</div>
+              <div class="vendor-note">As-specified in original SAMADHAN report</div>
+            </div>
+            <div class="vendor-row">
+              <div>
+                <div class="vendor-name">Rieter India, Gujarat</div>
+                <div class="vendor-note">Swiss MNC · Indian manufacturing</div>
+              </div>
+              <div class="vendor-spec">C70 short staple carding · 10 kg/hr · High quality output · 3 phase</div>
+              <div class="vendor-price">₹4,50,000</div>
+              <div class="vendor-note">Premium; better fibre quality for soft toy market</div>
+            </div>
+            <div class="vendor-row">
+              <div>
+                <div class="vendor-name">Truetzschler, Mumbai representative</div>
+                <div class="vendor-note">German origin · India service network</div>
+              </div>
+              <div class="vendor-spec">TC15i · 15–20 kg/hr · Integrated quality monitoring · CE certified</div>
+              <div class="vendor-price">₹7,20,000</div>
+              <div class="vendor-note">Industrial scale; warranted for Phase 2+ volumes</div>
+            </div>
+          </div>
+
+          <!-- MACHINERY SUMMARY -->
+          <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--forest);margin-bottom:.75rem">
+            Selected Machinery — Project Cost Summary (2025)</h3>
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Equipment</th>
+                <th>Qty</th>
+                <th class="num">Unit Cost (₹)</th>
+                <th class="num">Total (₹)</th>
+                <th>Selected Vendor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Fiber Cleaning Machine</td>
+                <td>1</td>
+                <td class="num">1,20,000</td>
+                <td class="num">1,20,000</td>
+                <td>Local fabrication, Balanagar</td>
+              </tr>
+              <tr>
+                <td>Centrifugal Dryer (28")</td>
+                <td>1</td>
+                <td class="num">1,80,000</td>
+                <td class="num">1,80,000</td>
+                <td>Kaichen Industries, Gujarat</td>
+              </tr>
+              <tr>
+                <td>Industrial Shredder (150 kg/hr)</td>
+                <td>1</td>
+                <td class="num">2,23,000</td>
+                <td class="num">2,23,000</td>
+                <td>Shreeji Extrusion, Ahmedabad</td>
+              </tr>
+              <tr>
+                <td>Pelletizing Extruder (100 kg/hr)</td>
+                <td>1</td>
+                <td class="num">9,60,000</td>
+                <td class="num">9,60,000</td>
+                <td>Heaven Extrusions, Ahmedabad</td>
+              </tr>
+              <tr>
+                <td>Weighing Machine (300 kg platform)</td>
+                <td>1</td>
+                <td class="num">35,000</td>
+                <td class="num">35,000</td>
+                <td>Fairbanks/local certified scale</td>
+              </tr>
+              <tr>
+                <td>Conveyors (2× belt)</td>
+                <td>2</td>
+                <td class="num">40,000</td>
+                <td class="num">80,000</td>
+                <td>Local fabrication</td>
+              </tr>
+              <tr class="total">
+                <td class="bold">Total Machinery</td>
+                <td></td>
+                <td></td>
+                <td class="num bold">₹15,98,000</td>
+                <td>+GST/transport included in unit costs above</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="fin-note">* Original SAMADHAN 2022–23 report cited ₹9.58L for pellets unit. Updated 2025 figure of
+            ₹15.98L reflects ~18% machinery cost inflation and more accurate vendor quotes from current IndiaMart
+            listings. Carding machine (Fibre stream) is an alternative to extruder, not additive.</p>
+
+          <div class="divider"></div>
+
+          <!-- PROJECT AT A GLANCE -->
+          <div class="section-label">Financial Overview</div>
+          <h2 class="section-title">Project at a Glance — Updated 2025</h2>
+
+          <div class="two-col">
+            <div>
+              <h3
+                style="font-family:'Playfair Display',serif;font-size:.95rem;color:var(--forest);margin-bottom:.75rem">
+                Cost of Project</h3>
+              <table class="report-table">
+                <thead>
+                  <tr>
+                    <th>Particulars</th>
+                    <th class="num">Amount (₹ Lakhs)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Land &amp; Building</td>
+                    <td class="num">Owned / Leased</td>
+                  </tr>
+                  <tr>
+                    <td>Plant &amp; Machinery (updated)</td>
+                    <td class="num">13.00</td>
+                  </tr>
+                  <tr>
+                    <td>Other Misc. Assets / Furniture</td>
+                    <td class="num">1.50</td>
+                  </tr>
+                  <tr>
+                    <td>Working Capital Requirement</td>
+                    <td class="num">5.00</td>
+                  </tr>
+                  <tr class="total">
+                    <td class="bold">Total Project Cost</td>
+                    <td class="num bold">19.50</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <h3
+                style="font-family:'Playfair Display',serif;font-size:.95rem;color:var(--forest);margin-bottom:.75rem">
+                Means of Finance</h3>
+              <table class="report-table">
+                <thead>
+                  <tr>
+                    <th>Particulars</th>
+                    <th class="num">Amount (₹ Lakhs)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Own Contribution (10%)</td>
+                    <td class="num">1.95</td>
+                  </tr>
+                  <tr>
+                    <td>Term Loan (11% p.a.)</td>
+                    <td class="num">12.55</td>
+                  </tr>
+                  <tr>
+                    <td>Working Capital Loan</td>
+                    <td class="num">5.00</td>
+                  </tr>
+                  <tr class="total">
+                    <td class="bold">Total</td>
+                    <td class="num bold">19.50</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="info-box gold" style="margin-top:12px">
+                <p><strong>PMEGP subsidy:</strong> ₹1.08L non-dilutive grant available for this project category. CGTMSE
+                  loan guarantee reduces collateral requirement. Net founder cash needed: ~₹2–2.5L.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECTED P&L -->
+          <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--forest);margin-bottom:.75rem">
+            Projected Profitability Statement (₹ Lakhs) — Updated May 2026</h3>
+          <div class="info-box" style="margin-bottom:1rem">
+            <p><strong>Key Assumptions Updated:</strong> Pellets sell price revised to ₹95/kg (from ₹80) per current
+              market. Raw material (cigarette butts) sourced at ₹20/kg average (informal channel) or near-zero via BWG
+              contracts. Electricity at ₹9/unit (updated from ₹8). Labour +15% from original. Rent: ₹25,000/month for
+              1,500 sq ft in Hyderabad industrial zone.</p>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Particulars</th>
+                  <th class="num">Yr 1 (55%)</th>
+                  <th class="num">Yr 2 (60%)</th>
+                  <th class="num">Yr 3 (65%)</th>
+                  <th class="num">Yr 4 (70%)</th>
+                  <th class="num">Yr 5 (75%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="bold" colspan="6" style="background:var(--cream)">SALES</td>
+                </tr>
+                <tr>
+                  <td>Plastic Pellets / CA Fibre</td>
+                  <td class="num">68.20</td>
+                  <td class="num">80.10</td>
+                  <td class="num">91.00</td>
+                  <td class="num">102.60</td>
+                  <td class="num">116.00</td>
+                </tr>
+                <tr>
+                  <td>By-product (compost)</td>
+                  <td class="num">0.22</td>
+                  <td class="num">0.26</td>
+                  <td class="num">0.28</td>
+                  <td class="num">0.30</td>
+                  <td class="num">0.32</td>
+                </tr>
+                <tr class="total">
+                  <td class="bold">Total Sales</td>
+                  <td class="num bold">68.42</td>
+                  <td class="num bold">80.36</td>
+                  <td class="num bold">91.28</td>
+                  <td class="num bold">102.90</td>
+                  <td class="num bold">116.32</td>
+                </tr>
+                <tr>
+                  <td class="bold" colspan="6" style="background:var(--cream)">COST OF SALES</td>
+                </tr>
+                <tr>
+                  <td>Raw Material (cigarette butts)</td>
+                  <td class="num">35.80</td>
+                  <td class="num">41.20</td>
+                  <td class="num">46.60</td>
+                  <td class="num">52.50</td>
+                  <td class="num">58.70</td>
+                </tr>
+                <tr>
+                  <td>Electricity (₹9/unit)</td>
+                  <td class="num">2.10</td>
+                  <td class="num">2.30</td>
+                  <td class="num">2.50</td>
+                  <td class="num">2.70</td>
+                  <td class="num">2.90</td>
+                </tr>
+                <tr>
+                  <td>Labour &amp; Wages</td>
+                  <td class="num">9.52</td>
+                  <td class="num">10.47</td>
+                  <td class="num">11.72</td>
+                  <td class="num">13.13</td>
+                  <td class="num">15.10</td>
+                </tr>
+                <tr>
+                  <td>Repair &amp; Maintenance</td>
+                  <td class="num">1.37</td>
+                  <td class="num">1.61</td>
+                  <td class="num">1.82</td>
+                  <td class="num">2.06</td>
+                  <td class="num">2.32</td>
+                </tr>
+                <tr>
+                  <td>Packaging</td>
+                  <td class="num">1.60</td>
+                  <td class="num">2.45</td>
+                  <td class="num">3.15</td>
+                  <td class="num">3.65</td>
+                  <td class="num">4.13</td>
+                </tr>
+                <tr>
+                  <td>Depreciation</td>
+                  <td class="num">1.91</td>
+                  <td class="num">1.62</td>
+                  <td class="num">1.38</td>
+                  <td class="num">1.17</td>
+                  <td class="num">1.00</td>
+                </tr>
+                <tr class="total">
+                  <td class="bold">Cost of Sales</td>
+                  <td class="num bold">52.30</td>
+                  <td class="num bold">59.65</td>
+                  <td class="num bold">67.17</td>
+                  <td class="num bold">75.21</td>
+                  <td class="num bold">84.15</td>
+                </tr>
+                <tr>
+                  <td class="bold">Gross Profit</td>
+                  <td class="num bold">16.12</td>
+                  <td class="num bold">20.71</td>
+                  <td class="num bold">24.11</td>
+                  <td class="num bold">27.69</td>
+                  <td class="num bold">32.17</td>
+                </tr>
+                <tr>
+                  <td style="color:var(--muted)">GP Margin %</td>
+                  <td class="num">23.6%</td>
+                  <td class="num">25.8%</td>
+                  <td class="num">26.4%</td>
+                  <td class="num">26.9%</td>
+                  <td class="num">27.7%</td>
+                </tr>
+                <tr>
+                  <td>Salary to Staff</td>
+                  <td class="num">5.04</td>
+                  <td class="num">5.80</td>
+                  <td class="num">6.48</td>
+                  <td class="num">7.14</td>
+                  <td class="num">8.42</td>
+                </tr>
+                <tr>
+                  <td>Interest on Term Loan</td>
+                  <td class="num">1.13</td>
+                  <td class="num">0.99</td>
+                  <td class="num">0.71</td>
+                  <td class="num">0.44</td>
+                  <td class="num">0.15</td>
+                </tr>
+                <tr>
+                  <td>Interest on Working Capital</td>
+                  <td class="num">0.59</td>
+                  <td class="num">0.59</td>
+                  <td class="num">0.59</td>
+                  <td class="num">0.59</td>
+                  <td class="num">0.59</td>
+                </tr>
+                <tr>
+                  <td>Rent (₹25K/month)</td>
+                  <td class="num">3.00</td>
+                  <td class="num">3.45</td>
+                  <td class="num">3.97</td>
+                  <td class="num">4.56</td>
+                  <td class="num">5.25</td>
+                </tr>
+                <tr>
+                  <td>Selling &amp; Admin Expenses</td>
+                  <td class="num">2.05</td>
+                  <td class="num">2.41</td>
+                  <td class="num">2.74</td>
+                  <td class="num">3.09</td>
+                  <td class="num">3.49</td>
+                </tr>
+                <tr class="total">
+                  <td class="bold">Net Profit (Before Tax)</td>
+                  <td class="num bold">4.31</td>
+                  <td class="num bold">7.47</td>
+                  <td class="num bold">9.62</td>
+                  <td class="num bold">11.87</td>
+                  <td class="num bold">14.27</td>
+                </tr>
+                <tr>
+                  <td>Taxation (@30%)</td>
+                  <td class="num">0.08</td>
+                  <td class="num">0.49</td>
+                  <td class="num">0.91</td>
+                  <td class="num">0.99</td>
+                  <td class="num">2.09</td>
+                </tr>
+                <tr class="total">
+                  <td class="bold">Profit After Tax</td>
+                  <td class="num bold">4.23</td>
+                  <td class="num bold">6.98</td>
+                  <td class="num bold">8.71</td>
+                  <td class="num bold">10.88</td>
+                  <td class="num bold">12.18</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fin-note">* Year 1 at 55% capacity. Capacity ramp: +5% each year. Tax at 30% basic rate. If PMEGP
+            subsidy availed, interest burden reduces further. BWG contract income (corporate collection fee) not
+            included above — treated as additional upside.</p>
+
+          <!-- KEY METRICS -->
+          <div class="metrics-grid" style="margin-top:2rem">
+            <div class="metric-card">
+              <div class="metric-val">₹19.5L</div>
+              <div class="metric-lbl">Total Project Cost (2025)</div>
+            </div>
+            <div class="metric-card gold">
+              <div class="metric-val">38%</div>
+              <div class="metric-lbl">Break-Even Capacity</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val">3.92</div>
+              <div class="metric-lbl">Avg. DSCR (5 Years)</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val">5 Yrs</div>
+              <div class="metric-lbl">Loan Repayment Period</div>
+            </div>
+            <div class="metric-card warn">
+              <div class="metric-val">15 KW</div>
+              <div class="metric-lbl">Power Requirement</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val">10</div>
+              <div class="metric-lbl">Total Employment</div>
+            </div>
+          </div>
+
+          <!-- INFLATION NOTE -->
+          <div class="info-box gold" style="margin-top:1rem">
+            <p><strong>Inflation Adjustments Applied:</strong> Machinery costs updated ~18% from 2022–23 base.
+              Electricity from ₹8 → ₹9/unit. Labour costs +15%. Rent benchmark: ₹25K/month for 1,500 sq ft Hyderabad
+              industrial zone (IDA Kattedan / Jeedimetla). Selling price of pellets adjusted to ₹95/kg (current market
+              ₹80–110 range). All figures are indicative; actual quotes must be obtained before financial close.</p>
+          </div>
+
+          <!-- LICENCES -->
+          <div class="divider"></div>
+          <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--forest);margin-bottom:.75rem">
+            Regulatory Approvals Required</h3>
+          <div class="three-col">
+            <div class="card">
+              <h3>MSME Udyam Registration</h3>
+              <p>Mandatory for PMEGP subsidy eligibility and CGTMSE loan guarantee access. Online registration at
+                udyamregistration.gov.in.</p>
+            </div>
+            <div class="card">
+              <h3>GST Registration</h3>
+              <p>Required for B2B sales. CA pellets and fibre are taxable goods. Output EPR certificates may be
+                zero-rated.</p>
+            </div>
+            <div class="card">
+              <h3>TSPCB NOC (Pollution Control)</h3>
+              <p>Critical. Cigarette butt processing involves chemical treatment. Requires Green/Orange category
+                consent-to-establish from Telangana State PCB.</p>
+            </div>
+            <div class="card">
+              <h3>NOC — Fire Safety</h3>
+              <p>Chemical treatment area requires fire safety clearance from local fire department.</p>
+            </div>
+            <div class="card">
+              <h3>Trade &amp; Factory Licence</h3>
+              <p>From GHMC (Hyderabad) or relevant industrial area authority.</p>
+            </div>
+            <div class="card">
+              <h3>Trademark (Optional)</h3>
+              <p>Brand name protection for product labelling and future licensing opportunities.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div><!-- /proj-cb -->
+
+
+    <!-- PROJECT 2: PET BOTTLE RECYCLING -->
+    <div id="proj-pet" class="proj-section" style="display:none">
+      <div class="proj-report-hero">
+        <div class="proj-hero-inner">
+          <div class="proj-hero-tag">Project Report 02 · Updated May 2026</div>
+          <h2 class="proj-hero-title">rPET Bottle Recycling Unit — Washed Flakes Production</h2>
+          <p class="proj-hero-sub">Pre-feasibility for a 1,600 kg/day rPET flake production unit. All financials updated
+            for 2025–26 market conditions: rPET price at ₹65,000/ton (vs ₹48,000 in 2022), raw material scrap at
+            ₹35,000/ton, electricity at ₹10/unit.</p>
+          <div class="proj-hero-pills">
+            <span class="proj-pill">Project Cost: ₹42 Lakhs</span>
+            <span class="proj-pill">Capacity: 480 MT/year</span>
+            <span class="proj-pill">Break-Even: 26%</span>
+            <span class="proj-pill">DSCR: 2.90</span>
+            <span class="proj-pill">Employment: 9</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-inner">
+
+          <div class="section-label">Executive Summary</div>
+          <h2 class="section-title">The rPET Market — Why Invest Now</h2>
+          <p class="section-sub">India's recycled PET flakes market generated USD 1.58 billion in 2025 and is projected
+            to reach USD 3.13 billion by 2033 at 8.4% CAGR. Nearly 70% of PET waste is already reprocessed in India —
+            but corporate demand for TSPCB-certified, provenance-tracked rPET is sharply underserved. RIL increased PET
+            prices by ₹2,000/MT in May 2026, raising demand for cheaper recycled alternatives.</p>
+
+          <!-- VALUE CHAIN -->
+          <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--forest);margin-bottom:.75rem">PET
+            Recycling Value Chain — Price at Each Node (2025)</h3>
+          <div style="overflow-x:auto;margin-bottom:1.5rem">
+            <div style="display:flex;align-items:stretch;gap:0;min-width:720px">
+              <div class="vchain-node">
+                <div class="vchain-node-title">Waste Collector</div>
+                <div class="vchain-node-price">₹14–18/kg</div>
+                <div class="vchain-node-body">Picks from MSW, railways, restaurants. Gets ₹14–18/kg from kabadiwallah.
+                </div>
+              </div>
+              <div class="vchain-arrow">→</div>
+              <div class="vchain-node">
+                <div class="vchain-node-title">Kabadiwallah</div>
+                <div class="vchain-node-price">₹22–26/kg</div>
+                <div class="vchain-node-body">Sorts PE/PP/PET. Sells PET at ₹22–26/kg to trader.</div>
+              </div>
+              <div class="vchain-arrow">→</div>
+              <div class="vchain-node">
+                <div class="vchain-node-title">Trader / Baler</div>
+                <div class="vchain-node-price">₹32–38/kg</div>
+                <div class="vchain-node-body">Removes labels, caps, PVC. Bales PET. Sells at ₹32–38/kg.</div>
+              </div>
+              <div class="vchain-arrow">→</div>
+              <div class="vchain-node" style="border-top:3px solid var(--forest)">
+                <div class="vchain-node-title">CigareX Recycler</div>
+                <div class="vchain-node-price">₹55–70/kg</div>
+                <div class="vchain-node-body">Shreds, floats, washes, dries → washed flakes. +₹5–10 provenance premium.
+                </div>
+              </div>
+              <div class="vchain-arrow">→</div>
+              <div class="vchain-node">
+                <div class="vchain-node-title">Manufacturer</div>
+                <div class="vchain-node-price">₹90–120/kg</div>
+                <div class="vchain-node-body">Polyester fibre, PET sheets, strapping, bottles. End product value.</div>
+              </div>
+            </div>
+          </div>
+          <p class="fin-note">* Prices updated to May 2026. 2022 SAMADHAN report showed ₹48K/ton sell price; current
+            market is ₹61–70/kg for washed flakes (IndiaMart), ₹795/MT India quote (IMARC Q3 2025 = ~₹67/kg at ₹84/USD).
+          </p>
+
+          <!-- PROCESS -->
+          <div class="divider"></div>
+          <div class="section-label">Manufacturing Process</div>
+          <h2 class="section-title">5-Step rPET Production Process</h2>
+
+          <div class="flow-steps" style="flex-wrap:wrap;gap:8px;margin-bottom:1.5rem">
+            <div class="flow-step">
+              <div class="step-box">① Collection & Receive</div>
+            </div>
+            <div class="flow-step"><span class="step-arrow">→</span>
+              <div class="step-box">② Manual Sorting</div>
+            </div>
+            <div class="flow-step"><span class="step-arrow">→</span>
+              <div class="step-box">③ Shredding/Chipping</div>
+            </div>
+            <div class="flow-step"><span class="step-arrow">→</span>
+              <div class="step-box">④ Float Separation</div>
+            </div>
+            <div class="flow-step"><span class="step-arrow">→</span>
+              <div class="step-box">⑤ Washing & Drying</div>
+            </div>
+            <div class="flow-step"><span class="step-arrow">→</span>
+              <div class="step-box light">Washed Flakes (≥95% purity)</div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <details open>
+                <summary>① Collection, Receipt & Weighing</summary>
+                <div class="details-body">
+                  <p>PET bottles collected from corporate campuses, restaurants, kiosks, and MSW segregated stream.
+                    Legal Metrology certified platform scale (300 kg) used at receipt. TSPCB collection manifest
+                    generated per batch — mandatory for EPR certificate eligibility and provenance premium.</p>
+                  <p style="margin-top:.5rem"><strong>Key input:</strong> Post-consumer PET-1 clear and coloured
+                    bottles. Reject: HDPE, PP, PVC, other plastics. Target input purity: ≥85%.</p>
+                </div>
+              </details>
+              <details>
+                <summary>② Manual Sorting & QA</summary>
+                <div class="details-body">
+                  <p>All coloured PET (green, amber) segregated separately. Metal caps, rings, PVC labels removed by
+                    hand. PVC labels are critical contaminants — they cannot be separated by flotation and jeopardise
+                    the fibre manufacturing process.</p>
+                  <p style="margin-top:.5rem">Target output purity: ≥95% PET-1. Contamination log maintained per batch.
+                  </p>
+                </div>
+              </details>
+              <details>
+                <summary>③ Shredding / Chipping</summary>
+                <div class="details-body">
+                  <p>Single-shaft shredder with 7.5–10 HP motor and 80mm output screen. Capacity: 100–200 kg/hr. Output:
+                    80mm PET chips. Equipment risk: quality-critical purchase — inspect blade geometry on delivery.
+                    2-week downtime risk on blade failure; maintain spare set.</p>
+                </div>
+              </details>
+            </div>
+            <div>
+              <details>
+                <summary>④ Float Separation</summary>
+                <div class="details-body">
+                  <p>Water float tank: PET sinks (density 1.38 g/cm³), PP caps float (0.90 g/cm³). Mechanical friction
+                    assists label removal. No chemicals required. PET recovery rate ≥97%. PP caps removed cleanly.</p>
+                  <p style="margin-top:.5rem">300L MS vat + 0.5HP agitator (Balanagar fabrication, ₹28–42K). 3×
+                    15-minute agitation cycles. Water reuse via settling tank.</p>
+                </div>
+              </details>
+              <details>
+                <summary>⑤ Washing & Drying</summary>
+                <div class="details-body">
+                  <p><strong>Cold wash:</strong> NaOH 0.1% optional, ambient temperature, 3 agitation cycles.<br>
+                    <strong>Hot steam wash (optional):</strong> For food-grade certification and Banyan Nation premium
+                    tier.<br>
+                    <strong>Drying:</strong> Centrifugal dryer + mesh tray air drying. Target moisture ≤1%. Final visual
+                    QC before bagging.
+                  </p>
+                </div>
+              </details>
+              <details>
+                <summary>Output Quality Standards</summary>
+                <div class="details-body">
+                  <p><strong>Moisture:</strong> ≤1%<br>
+                    <strong>Purity:</strong> ≥95% PET-1<br>
+                    <strong>Colour sorting:</strong> Clear (premium) vs Mixed<br>
+                    <strong>IV (Intrinsic Viscosity):</strong> 0.65–0.89 (Banyan Nation spec)<br>
+                    <strong>PVC contamination:</strong> &lt;50 PPM for food-grade
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- PET MACHINERY -->
+          <div class="section-label">Machinery — Vendor Quotes 2025</div>
+          <h2 class="section-title">rPET Line Equipment</h2>
+
+          <div class="vendor-block">
+            <div class="vendor-header">
+              <div class="vendor-header-title">Machine 1: PET Bottle Shredder / Wet Granulator (100–200 kg/hr)</div>
+            </div>
+            <div class="vendor-row"
+              style="background:var(--cream);font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em">
+              <span>VENDOR</span><span>SPECIFICATION</span><span>PRICE (incl. GST)</span><span>NOTES</span>
+            </div>
+            <div class="vendor-row">
+              <div>
+                <div class="vendor-name">Shreeji Extrusion, Ahmedabad</div>
+                <div class="vendor-note">Direct manufacturer</div>
+              </div>
+              <div class="vendor-spec">Single shaft · 100–150 kg/hr · 7.5 HP · 80mm screen · MS body</div>
+              <div class="vendor-price">₹85,000–1,25,000</div>
+              <div class="vendor-note">Budget option; proven for PET bottles</div>
+            </div>
+            <div class="vendor-row">
+              <div>
+                <div class="vendor-name">Ashoka Thermal, Sonipat</div>
+                <div class="vendor-note">IndiaMart 4.3★, 9 yrs</div>
+              </div>
+              <div class="vendor-spec">Single shaft · 200 kg/hr · 20 HP · Auto-reverse · Metal detector integration
+              </div>
+              <div class="vendor-price">₹1,90,000</div>
+              <div class="vendor-note">Recommended main unit</div>
+            </div>
+            <div class="vendor-row">
+              <div>
+                <div class="vendor-name">Panchal Plastic Machinery, Ahmedabad</div>
+                <div class="vendor-note">IndiaMart verified exporter</div>
+              </div>
+              <div class="vendor-spec">Wet granulator · 200–400 kg/hr · 25 HP · Dual-shaft · Water-cooled blades</div>
+              <div class="vendor-price">₹3,00,000</div>
+              <div class="vendor-note">Premium; water-integrated for direct wet processing</div>
+            </div>
+          </div>
+
+          <div class="vendor-block">
+            <div class="vendor-header">
+              <div class="vendor-header-title">Machine 2: Hot Steam / Friction Washer</div>
+            </div>
+            <div class="vendor-row"
+              style="background:var(--cream);font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em">
+              <span>VENDOR</span><span>SPECIFICATION</span><span>PRICE (incl. GST)</span><span>NOTES</span>
+            </div>
+            <div class="vendor-row">
+              <div>
+                <div class="vendor-name">Local Fabrication, Balanagar</div>
+                <div class="vendor-note">Hyderabad fabrication cluster</div>
+              </div>
+              <div class="vendor-spec">300L MS vat + 0.5HP agitator · 3-cycle wash · Settling tank water reuse</div>
+              <div class="vendor-price">₹28,000–42,000</div>
+              <div class="vendor-note">Cold wash only; sufficient for trader-grade output</div>
+            </div>
+            <div class="vendor-row">
+              <div>
+                <div class="vendor-name">Numax Engineering, Rajkot</div>
+                <div class="vendor-note">IndiaMart verified</div>
+              </div>
+              <div class="vendor-spec">Hot friction washer · 200 kg/hr · Steam injection · 10 HP motor</div>
+              <div class="vendor-price">₹2,50,000</div>
+              <div class="vendor-note">Required for Banyan Nation food-grade specification</div>
+            </div>
+            <div class="vendor-row">
+              <div>
+                <div class="vendor-name">Sant Engineering, New Delhi</div>
+                <div class="vendor-note">Est. 1966 · Full line supplier</div>
+              </div>
+              <div class="vendor-spec">Full washing line: friction + hot steam + rinse · 500 kg/hr · PLC controlled
+              </div>
+              <div class="vendor-price">₹5,00,000</div>
+              <div class="vendor-note">Phase 2 industrial scale upgrade path</div>
+            </div>
+          </div>
+
+          <div class="vendor-block">
+            <div class="vendor-header">
+              <div class="vendor-header-title">Machine 3: Thermal Spiral Pipe Dryer (Hot Air)</div>
+            </div>
+            <div class="vendor-row"
+              style="background:var(--cream);font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em">
+              <span>VENDOR</span><span>SPECIFICATION</span><span>PRICE (incl. GST)</span><span>NOTES</span>
+            </div>
+            <div class="vendor-row">
+              <div>
+                <div class="vendor-name">Raj Engineers, Ahmedabad</div>
+                <div class="vendor-note">IndiaMart verified</div>
+              </div>
+              <div class="vendor-spec">Hot air dryer · 200 kg/hr · 5 HP blower · Target moisture ≤1%</div>
+              <div class="vendor-price">₹1,80,000</div>
+              <div class="vendor-note">Entry-level; pair with centrifugal dryer for best results</div>
+            </div>
+            <div class="vendor-row">
+              <div>
+                <div class="vendor-name">Panchal Plastic, Ahmedabad</div>
+                <div class="vendor-note">IndiaMart verified exporter</div>
+              </div>
+              <div class="vendor-spec">Thermal spiral pipe · 300 kg/hr · 10 HP · Stainless contact surfaces</div>
+              <div class="vendor-price">₹2,80,000</div>
+              <div class="vendor-note">Recommended for moisture &lt;0.5% (premium buyers)</div>
+            </div>
+            <div class="vendor-row">
+              <div>
+                <div class="vendor-name">Numax Engineering, Rajkot</div>
+                <div class="vendor-note">IndiaMart verified</div>
+              </div>
+              <div class="vendor-spec">Industrial hot-air + dehumidifier system · 500 kg/hr · Auto temp control</div>
+              <div class="vendor-price">₹4,20,000</div>
+              <div class="vendor-note">For high-volume Phase 2 line; food-grade certified</div>
+            </div>
+          </div>
+
+          <!-- PET MACHINERY SUMMARY -->
+          <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--forest);margin-bottom:.75rem">
+            Selected Equipment — rPET Line Cost (2025)</h3>
+          <div style="overflow-x:auto">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Equipment</th>
+                  <th>Qty</th>
+                  <th class="num">Cost (₹)</th>
+                  <th>Vendor / Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Bale Opener</td>
+                  <td>1</td>
+                  <td class="num">1,20,000</td>
+                  <td>Local fabrication</td>
+                </tr>
+                <tr>
+                  <td>Rotary Trommel Screen</td>
+                  <td>1</td>
+                  <td class="num">95,000</td>
+                  <td>Local fabrication / Rajkot</td>
+                </tr>
+                <tr>
+                  <td>Sorting Belt + Metal Detector</td>
+                  <td>1</td>
+                  <td class="num">1,50,000</td>
+                  <td>Local + Thermo Scientific detector</td>
+                </tr>
+                <tr>
+                  <td>Wet Granulator / Shredder</td>
+                  <td>1</td>
+                  <td class="num">1,90,000</td>
+                  <td>Ashoka Thermal, Sonipat</td>
+                </tr>
+                <tr>
+                  <td>Label Remover (friction)</td>
+                  <td>1</td>
+                  <td class="num">85,000</td>
+                  <td>Local fabrication</td>
+                </tr>
+                <tr>
+                  <td>Sink-Float Separation Tank</td>
+                  <td>1</td>
+                  <td class="num">42,000</td>
+                  <td>Balanagar fabrication</td>
+                </tr>
+                <tr>
+                  <td>Hot Steam Washer</td>
+                  <td>1</td>
+                  <td class="num">2,50,000</td>
+                  <td>Numax Engineering, Rajkot</td>
+                </tr>
+                <tr>
+                  <td>Friction Washer</td>
+                  <td>1</td>
+                  <td class="num">1,80,000</td>
+                  <td>Numax Engineering</td>
+                </tr>
+                <tr>
+                  <td>Centrifugal Dryer (28")</td>
+                  <td>1</td>
+                  <td class="num">1,80,000</td>
+                  <td>Kaichen Industries</td>
+                </tr>
+                <tr>
+                  <td>Thermal Hot-Air Dryer</td>
+                  <td>1</td>
+                  <td class="num">2,80,000</td>
+                  <td>Panchal Plastic, Ahmedabad</td>
+                </tr>
+                <tr>
+                  <td>Water Filtration / Recycling System</td>
+                  <td>1</td>
+                  <td class="num">1,40,000</td>
+                  <td>Local ETP unit</td>
+                </tr>
+                <tr>
+                  <td>Platform Scale (Legal Metrology cert.)</td>
+                  <td>1</td>
+                  <td class="num">45,000</td>
+                  <td>Fairbanks / local</td>
+                </tr>
+                <tr class="total">
+                  <td class="bold">Total Machinery</td>
+                  <td></td>
+                  <td class="num bold">₹17,57,000</td>
+                  <td>+freight; ≈₹20L incl. civil work</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fin-note">* Original SAMADHAN 2022 figure was ₹20L machinery. Updated 2025 figure ₹17.57L from
+            current vendor quotes — lower than inflation-adjusted expectation due to competitive Indian manufacturing
+            market. Civil work and building: ₹3L (updated from ₹3L — no change). Full project cost now ₹42L (includes
+            ₹11.11L working capital).</p>
+
+          <!-- PET FINANCIAL PROJECTIONS -->
+          <div class="divider"></div>
+          <div class="section-label">Financial Projections</div>
+          <h2 class="section-title">Projected Profitability — Updated 2025–26</h2>
+          <div class="info-box">
+            <p><strong>Key Updated Assumptions:</strong> rPET flakes selling price: ₹65,000/ton (updated from ₹48,000).
+              Raw PET scrap purchase: ₹35,000/ton (updated from ₹32,000). Electricity: ₹10/unit (from ₹8). Labour: +15%.
+              Annual capacity: 480 tons (unchanged). Year 1 at 50% utilisation = 240 tons. Price escalation: 10% p.a.
+              for both input and output.</p>
+          </div>
+
+          <!-- PRODUCTION COMPUTATION -->
+          <h3 style="font-family:'Playfair Display',serif;font-size:.95rem;color:var(--forest);margin-bottom:.75rem">
+            Production & Sales Computation</h3>
+          <div style="overflow-x:auto">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Particulars</th>
+                  <th class="num">Yr 1 (50%)</th>
+                  <th class="num">Yr 2 (60%)</th>
+                  <th class="num">Yr 3 (70%)</th>
+                  <th class="num">Yr 4 (80%)</th>
+                  <th class="num">Yr 5 (90%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Capacity Utilisation</td>
+                  <td class="num">50%</td>
+                  <td class="num">60%</td>
+                  <td class="num">70%</td>
+                  <td class="num">80%</td>
+                  <td class="num">90%</td>
+                </tr>
+                <tr>
+                  <td>Production (Tons)</td>
+                  <td class="num">240</td>
+                  <td class="num">288</td>
+                  <td class="num">336</td>
+                  <td class="num">384</td>
+                  <td class="num">432</td>
+                </tr>
+                <tr>
+                  <td>Net Sale Quantity (Tons)</td>
+                  <td class="num">228</td>
+                  <td class="num">286</td>
+                  <td class="num">334</td>
+                  <td class="num">382</td>
+                  <td class="num">430</td>
+                </tr>
+                <tr>
+                  <td>Sale Price Per Ton (₹)</td>
+                  <td class="num">65,000</td>
+                  <td class="num">71,500</td>
+                  <td class="num">78,650</td>
+                  <td class="num">86,515</td>
+                  <td class="num">95,165</td>
+                </tr>
+                <tr class="total">
+                  <td class="bold">Sales (₹ Lakhs)</td>
+                  <td class="num bold">148.20</td>
+                  <td class="num bold">204.49</td>
+                  <td class="num bold">262.69</td>
+                  <td class="num bold">330.49</td>
+                  <td class="num bold">408.71</td>
+                </tr>
+                <tr>
+                  <td>Raw Material Per Ton (₹)</td>
+                  <td class="num">35,000</td>
+                  <td class="num">38,500</td>
+                  <td class="num">42,350</td>
+                  <td class="num">46,585</td>
+                  <td class="num">51,244</td>
+                </tr>
+                <tr class="total">
+                  <td class="bold">RM Cost (₹ Lakhs)</td>
+                  <td class="num bold">84.00</td>
+                  <td class="num bold">115.78</td>
+                  <td class="num bold">148.75</td>
+                  <td class="num bold">186.76</td>
+                  <td class="num bold">231.08</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3
+            style="font-family:'Playfair Display',serif;font-size:.95rem;color:var(--forest);margin-bottom:.75rem;margin-top:1.5rem">
+            Projected Profitability (₹ Lakhs)</h3>
+          <div style="overflow-x:auto">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Particulars</th>
+                  <th class="num">Yr 1</th>
+                  <th class="num">Yr 2</th>
+                  <th class="num">Yr 3</th>
+                  <th class="num">Yr 4</th>
+                  <th class="num">Yr 5</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="total">
+                  <td class="bold">Gross Sales</td>
+                  <td class="num bold">148.20</td>
+                  <td class="num bold">204.49</td>
+                  <td class="num bold">262.69</td>
+                  <td class="num bold">330.49</td>
+                  <td class="num bold">408.71</td>
+                </tr>
+                <tr>
+                  <td>Raw Material Consumed</td>
+                  <td class="num">84.00</td>
+                  <td class="num">115.78</td>
+                  <td class="num">148.75</td>
+                  <td class="num">186.76</td>
+                  <td class="num">231.08</td>
+                </tr>
+                <tr>
+                  <td>Electricity (₹10/unit, 75HP)</td>
+                  <td class="num">10.05</td>
+                  <td class="num">12.06</td>
+                  <td class="num">14.07</td>
+                  <td class="num">16.08</td>
+                  <td class="num">18.09</td>
+                </tr>
+                <tr>
+                  <td>Labour &amp; Wages</td>
+                  <td class="num">6.62</td>
+                  <td class="num">7.29</td>
+                  <td class="num">8.02</td>
+                  <td class="num">8.82</td>
+                  <td class="num">9.70</td>
+                </tr>
+                <tr>
+                  <td>Repair &amp; Maintenance</td>
+                  <td class="num">2.52</td>
+                  <td class="num">3.47</td>
+                  <td class="num">4.47</td>
+                  <td class="num">5.61</td>
+                  <td class="num">6.95</td>
+                </tr>
+                <tr>
+                  <td>Depreciation</td>
+                  <td class="num">4.06</td>
+                  <td class="num">3.55</td>
+                  <td class="num">3.04</td>
+                  <td class="num">2.61</td>
+                  <td class="num">2.24</td>
+                </tr>
+                <tr>
+                  <td>Other Direct Expenses</td>
+                  <td class="num">2.27</td>
+                  <td class="num">3.11</td>
+                  <td class="num">4.00</td>
+                  <td class="num">5.03</td>
+                  <td class="num">6.24</td>
+                </tr>
+                <tr class="total">
+                  <td class="bold">Cost of Sales</td>
+                  <td class="num bold">109.52</td>
+                  <td class="num bold">145.26</td>
+                  <td class="num bold">182.35</td>
+                  <td class="num bold">224.91</td>
+                  <td class="num bold">274.30</td>
+                </tr>
+                <tr>
+                  <td class="bold">Gross Profit</td>
+                  <td class="num bold">38.68</td>
+                  <td class="num bold">59.23</td>
+                  <td class="num bold">80.34</td>
+                  <td class="num bold">105.58</td>
+                  <td class="num bold">134.41</td>
+                </tr>
+                <tr>
+                  <td style="color:var(--muted)">GP Margin %</td>
+                  <td class="num">26.1%</td>
+                  <td class="num">29.0%</td>
+                  <td class="num">30.6%</td>
+                  <td class="num">31.9%</td>
+                  <td class="num">32.9%</td>
+                </tr>
+                <tr>
+                  <td>Salary to Staff</td>
+                  <td class="num">4.69</td>
+                  <td class="num">5.16</td>
+                  <td class="num">5.68</td>
+                  <td class="num">6.25</td>
+                  <td class="num">6.87</td>
+                </tr>
+                <tr>
+                  <td>Interest on Term Loan (11%)</td>
+                  <td class="num">2.14</td>
+                  <td class="num">2.35</td>
+                  <td class="num">1.70</td>
+                  <td class="num">1.06</td>
+                  <td class="num">0.41</td>
+                </tr>
+                <tr>
+                  <td>Interest on Working Capital</td>
+                  <td class="num">1.27</td>
+                  <td class="num">1.27</td>
+                  <td class="num">1.27</td>
+                  <td class="num">1.27</td>
+                  <td class="num">1.27</td>
+                </tr>
+                <tr>
+                  <td>Selling &amp; Admin Expenses</td>
+                  <td class="num">8.18</td>
+                  <td class="num">13.01</td>
+                  <td class="num">17.82</td>
+                  <td class="num">22.44</td>
+                  <td class="num">29.52</td>
+                </tr>
+                <tr class="total">
+                  <td class="bold">Net Profit (Before Tax)</td>
+                  <td class="num bold">22.40</td>
+                  <td class="num bold">37.44</td>
+                  <td class="num bold">53.87</td>
+                  <td class="num bold">74.56</td>
+                  <td class="num bold">96.34</td>
+                </tr>
+                <tr>
+                  <td>Taxation</td>
+                  <td class="num">1.70</td>
+                  <td class="num">2.28</td>
+                  <td class="num">4.27</td>
+                  <td class="num">6.87</td>
+                  <td class="num">9.48</td>
+                </tr>
+                <tr class="total">
+                  <td class="bold">Profit After Tax</td>
+                  <td class="num bold">20.70</td>
+                  <td class="num bold">35.16</td>
+                  <td class="num bold">49.60</td>
+                  <td class="num bold">67.69</td>
+                  <td class="num bold">86.86</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fin-note">* Revenue significantly higher than 2022 SAMADHAN report (₹109.44L Yr 1) due to revised
+            rPET sell price of ₹65,000/ton vs ₹48,000. This is validated by current market: IndiaMart live ask ₹61/kg,
+            IMARC India Q3 2025 = $795/MT = ~₹67/kg. RIL May 2026 price hike reinforces upward pricing trend for
+            recycled alternatives.</p>
+
+          <!-- PROJECT METRICS -->
+          <div class="metrics-grid" style="margin-top:2rem">
+            <div class="metric-card">
+              <div class="metric-val">₹42L</div>
+              <div class="metric-lbl">Total Project Cost (2025)</div>
+            </div>
+            <div class="metric-card gold">
+              <div class="metric-val">26%</div>
+              <div class="metric-lbl">Break-Even Capacity</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val">2.90</div>
+              <div class="metric-lbl">Average DSCR (5 Yrs)</div>
+            </div>
+            <div class="metric-card info">
+              <div class="metric-val">75 HP</div>
+              <div class="metric-lbl">Power Requirement</div>
+            </div>
+            <div class="metric-card warn">
+              <div class="metric-val">₹148L</div>
+              <div class="metric-lbl">Year 1 Revenue (50% cap.)</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val">5 Yrs</div>
+              <div class="metric-lbl">Loan Repayment Period</div>
+            </div>
+          </div>
+
+          <div class="info-box gold" style="margin-top:1rem">
+            <p><strong>Inflation Adjustments Applied:</strong> rPET sell price: +35% (₹48K → ₹65K/ton). Raw PET scrap:
+              +9% (₹32K → ₹35K/ton). Electricity: +25% (₹8 → ₹10/unit). Labour: +15%. Total project cost: +15% (₹36.61L
+              → ₹42L) — partially offset by competitive machinery market pricing. Working capital revised upward to
+              ₹11.11L to reflect higher throughput value.</p>
+          </div>
+
+          <!-- PROJECT AT A GLANCE -->
+          <div class="divider"></div>
+          <div class="two-col">
+            <div>
+              <h3
+                style="font-family:'Playfair Display',serif;font-size:.95rem;color:var(--forest);margin-bottom:.75rem">
+                Cost of Project (Updated 2025)</h3>
+              <table class="report-table">
+                <thead>
+                  <tr>
+                    <th>Particulars</th>
+                    <th class="num">Amount (₹ Lakhs)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Land &amp; Building (Civil Work)</td>
+                    <td class="num">3.00</td>
+                  </tr>
+                  <tr>
+                    <td>Plant &amp; Machinery</td>
+                    <td class="num">20.00</td>
+                  </tr>
+                  <tr>
+                    <td>Furniture &amp; Fixtures</td>
+                    <td class="num">1.50</td>
+                  </tr>
+                  <tr>
+                    <td>Other Equipment</td>
+                    <td class="num">1.00</td>
+                  </tr>
+                  <tr>
+                    <td>Working Capital</td>
+                    <td class="num">11.11</td>
+                  </tr>
+                  <tr>
+                    <td>Contingency (5%)</td>
+                    <td class="num">5.39</td>
+                  </tr>
+                  <tr class="total">
+                    <td class="bold">Total</td>
+                    <td class="num bold">42.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <h3
+                style="font-family:'Playfair Display',serif;font-size:.95rem;color:var(--forest);margin-bottom:.75rem">
+                Means of Finance</h3>
+              <table class="report-table">
+                <thead>
+                  <tr>
+                    <th>Particulars</th>
+                    <th class="num">Amount (₹ Lakhs)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Own Contribution (10%)</td>
+                    <td class="num">4.20</td>
+                  </tr>
+                  <tr>
+                    <td>Term Loan (11% p.a.)</td>
+                    <td class="num">26.35</td>
+                  </tr>
+                  <tr>
+                    <td>Working Capital (CC Limit)</td>
+                    <td class="num">11.45</td>
+                  </tr>
+                  <tr class="total">
+                    <td class="bold">Total</td>
+                    <td class="num bold">42.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div><!-- /proj-pet -->
+
+
+    <!-- PROJECT 3: HYBRID CIGAREX -->
+    <div id="proj-hybrid" class="proj-section" style="display:none">
+      <div class="proj-report-hero">
+        <div class="proj-hero-inner">
+          <div class="proj-hero-tag">Project Report 03 — CigareX Hybrid · Master Plan · Updated May 2026</div>
+          <h2 class="proj-hero-title">CigareX — Integrated Cigarette Butt & PET Upcycling Company</h2>
+          <p class="proj-hero-sub">The hybridised business plan combines CB collection, PET processing, and r-CA
+            filament production into a single vertically integrated HITEC City operation with shared logistics, one
+            TSPCB licence, and a SaaS compliance layer. This is the full CigareX master plan.</p>
+          <div class="proj-hero-pills">
+            <span class="proj-pill">Total Capex: ₹8–18L (phased)</span>
+            <span class="proj-pill">Revenue Target: ₹3.5L/month by Mo. 12</span>
+            <span class="proj-pill">Break-even: Month 3</span>
+            <span class="proj-pill">8 Revenue Streams</span>
+            <span class="proj-pill">HITEC City, Hyderabad</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-inner">
+
+          <div class="section-label">Business Model</div>
+          <h2 class="section-title">The CigareX Integrated Model</h2>
+          <p class="section-sub">Unlike the standalone units (Projects 1 &amp; 2), the hybrid model uses shared
+            collection logistics, a single facility, and a SaaS compliance layer to serve the same corporate clients on
+            both CB and PET streams simultaneously — reducing unit economics dramatically.</p>
+
+          <div class="info-box">
+            <p><strong>Key Synergy:</strong> A single Tata Ace making 3 circuits/week in HITEC City collects both
+              cigarette butts (from V-bins) and PET bottles (from corporate bins) in the same run. One TSPCB manifest
+              covers both waste streams. One facility processes both. The corporate client signs one BWG contract that
+              covers both streams. The WasteOS platform auto-generates BRSR reports for both. Fixed cost per tonne falls
+              by ~40% vs operating two separate units.</p>
+          </div>
+
+          <!-- PHASE BREAKDOWN -->
+          <div class="divider"></div>
+          <div class="section-label">Three-Phase Execution</div>
+          <h2 class="section-title">Phase-Gated Capital Deployment</h2>
+
+          <div class="two-col">
+            <div>
+              <div class="metric-card" style="margin-bottom:12px;border-top-color:var(--success)">
+                <div class="metric-val" style="color:var(--forest)">Phase 1</div>
+                <div class="metric-lbl">Collection + CB Raw Processing · Months 1–4</div>
+              </div>
+              <table class="report-table">
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th class="num">₹</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>50 × V-bins (10L mild steel, fabricated)</td>
+                    <td class="num">1,50,000</td>
+                  </tr>
+                  <tr>
+                    <td>Tata Ace rental (3 months deposit)</td>
+                    <td class="num">55,000</td>
+                  </tr>
+                  <tr>
+                    <td>Platform scale (LM certified, 300kg)</td>
+                    <td class="num">45,000</td>
+                  </tr>
+                  <tr>
+                    <td>Shredder (Shreeji, 150 kg/hr)</td>
+                    <td class="num">2,23,000</td>
+                  </tr>
+                  <tr>
+                    <td>Centrifugal dryer</td>
+                    <td class="num">1,50,000</td>
+                  </tr>
+                  <tr>
+                    <td>Fiber cleaning machine</td>
+                    <td class="num">1,20,000</td>
+                  </tr>
+                  <tr>
+                    <td>Working capital (3 months)</td>
+                    <td class="num">1,50,000</td>
+                  </tr>
+                  <tr>
+                    <td>TSPCB + CPCB compliance setup</td>
+                    <td class="num">50,000</td>
+                  </tr>
+                  <tr>
+                    <td>Misc. (safety gear, storage, civil)</td>
+                    <td class="num">57,000</td>
+                  </tr>
+                  <tr class="total">
+                    <td class="bold">Phase 1 Capex Total</td>
+                    <td class="num bold">₹10,00,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <div class="metric-card" style="margin-bottom:12px;border-top-color:var(--info)">
+                <div class="metric-val" style="color:var(--info)">Phase 2</div>
+                <div class="metric-lbl">PET Industrial Processing · Months 4–8</div>
+              </div>
+              <table class="report-table">
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th class="num">₹</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Single-shaft shredder (Ashoka Thermal)</td>
+                    <td class="num">1,90,000</td>
+                  </tr>
+                  <tr>
+                    <td>Float separation tank (Balanagar)</td>
+                    <td class="num">42,000</td>
+                  </tr>
+                  <tr>
+                    <td>Cold wash vat + agitator</td>
+                    <td class="num">35,000</td>
+                  </tr>
+                  <tr>
+                    <td>Hot friction washer (Numax)</td>
+                    <td class="num">2,50,000</td>
+                  </tr>
+                  <tr>
+                    <td>Thermal dryer (Panchal Plastic)</td>
+                    <td class="num">2,80,000</td>
+                  </tr>
+                  <tr>
+                    <td>Water recycling / ETP unit</td>
+                    <td class="num">1,40,000</td>
+                  </tr>
+                  <tr>
+                    <td>Additional working capital</td>
+                    <td class="num">1,63,000</td>
+                  </tr>
+                  <tr class="total">
+                    <td class="bold">Phase 2 Capex Total</td>
+                    <td class="num bold">₹11,00,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="two-col" style="margin-top:16px">
+            <div>
+              <div class="metric-card" style="margin-bottom:12px;border-top-color:var(--gold)">
+                <div class="metric-val" style="color:var(--gold)">Phase 3</div>
+                <div class="metric-lbl">r-CA Chemistry + Filament · Months 8–14 (Conditional)</div>
+              </div>
+              <table class="report-table">
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th class="num">₹</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Rotary evaporator (80% solvent recovery)</td>
+                    <td class="num">45,000</td>
+                  </tr>
+                  <tr>
+                    <td>Vacuum filtration system</td>
+                    <td class="num">25,000</td>
+                  </tr>
+                  <tr>
+                    <td>High-shear mixer + analytical balance</td>
+                    <td class="num">35,000</td>
+                  </tr>
+                  <tr>
+                    <td>T-Works membership (validation phase)</td>
+                    <td class="num">60,000</td>
+                  </tr>
+                  <tr>
+                    <td>Wellzoom Line II extruder (post-validation)</td>
+                    <td class="num">2,30,000</td>
+                  </tr>
+                  <tr>
+                    <td>Mitutoyo micrometer + QC equipment</td>
+                    <td class="num">18,000</td>
+                  </tr>
+                  <tr>
+                    <td>Chemistry setup + PostDoc advisory</td>
+                    <td class="num">70,000</td>
+                  </tr>
+                  <tr class="total">
+                    <td class="bold">Phase 3 Capex Total</td>
+                    <td class="num bold">₹4,83,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <div class="metric-card" style="margin-bottom:12px;border-top-color:var(--forest)">
+                <div class="metric-val">Total</div>
+                <div class="metric-lbl">Full 3-Phase Capex</div>
+              </div>
+              <table class="report-table">
+                <thead>
+                  <tr>
+                    <th>Phase</th>
+                    <th class="num">Capex (₹)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Phase 1 — CB Collection + Processing</td>
+                    <td class="num">10,00,000</td>
+                  </tr>
+                  <tr>
+                    <td>Phase 2 — PET Industrial Line</td>
+                    <td class="num">11,00,000</td>
+                  </tr>
+                  <tr>
+                    <td>Phase 3 — r-CA Filament (conditional)</td>
+                    <td class="num">4,83,000</td>
+                  </tr>
+                  <tr class="total">
+                    <td class="bold">Full CigareX Capex</td>
+                    <td class="num bold">₹25,83,000</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="info-box gold" style="margin-top:12px">
+                <p><strong>Funding offset:</strong> PMEGP ₹1.08L + MSE SPICE ₹70K + T-Spark ₹50K + CGTMSE loan. Net
+                  founder cash requirement after subsidies: ~₹2.5–3.5L. Phases 2 &amp; 3 funded from Phase 1 cash flows.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- REVENUE PROJECTIONS HYBRID -->
+          <div class="divider"></div>
+          <div class="section-label">Revenue Projections</div>
+          <h2 class="section-title">12-Month Revenue Build — CigareX Hybrid</h2>
+          <p class="section-sub">Each stream activates sequentially. The model assumes conservative client acquisition:
+            2 BWG contracts by Month 2, 5 by Month 5, 12 by Month 10.</p>
+
+          <div style="overflow-x:auto">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Revenue Stream</th>
+                  <th class="num">Mo. 3</th>
+                  <th class="num">Mo. 6</th>
+                  <th class="num">Mo. 9</th>
+                  <th class="num">Mo. 12</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>BWG Corporate Contracts</td>
+                  <td class="num">₹24K</td>
+                  <td class="num">₹60K</td>
+                  <td class="num">₹1.20L</td>
+                  <td class="num">₹2.16L</td>
+                  <td>2 clients → 5 → 10 → 18 @ ₹12K avg</td>
+                </tr>
+                <tr>
+                  <td>Raw PET Scrap Sale (Exit Gate 1)</td>
+                  <td class="num">₹28K</td>
+                  <td class="num">₹56K</td>
+                  <td class="num">₹84K</td>
+                  <td class="num">₹1.12L</td>
+                  <td>400 kg/mo → scale with collection volume</td>
+                </tr>
+                <tr>
+                  <td>CB Fibre / Pellets Sale</td>
+                  <td class="num">₹18K</td>
+                  <td class="num">₹36K</td>
+                  <td class="num">₹54K</td>
+                  <td class="num">₹72K</td>
+                  <td>200 kg/mo CA fibre @ ₹300/kg (conservative)</td>
+                </tr>
+                <tr>
+                  <td>rPET Flakes — Phase 2 (from Mo. 5)</td>
+                  <td class="num">—</td>
+                  <td class="num">₹35K</td>
+                  <td class="num">₹1.10L</td>
+                  <td class="num">₹2.20L</td>
+                  <td>500 kg/mo flakes @ ₹65–70/kg from Mo. 5</td>
+                </tr>
+                <tr>
+                  <td>EPR Certificates (from Mo. 6)</td>
+                  <td class="num">—</td>
+                  <td class="num">₹4K</td>
+                  <td class="num">₹8K</td>
+                  <td class="num">₹16K</td>
+                  <td>₹1.5/kg × tonnes processed</td>
+                </tr>
+                <tr>
+                  <td>WasteOS SaaS (from Mo. 7)</td>
+                  <td class="num">—</td>
+                  <td class="num">—</td>
+                  <td class="num">₹10K</td>
+                  <td class="num">₹36K</td>
+                  <td>5 clients beta → 18 paid @ ₹2K/mo</td>
+                </tr>
+                <tr>
+                  <td>r-CA Filament (from Mo. 10, conditional)</td>
+                  <td class="num">—</td>
+                  <td class="num">—</td>
+                  <td class="num">—</td>
+                  <td class="num">₹60K</td>
+                  <td>20 spools/mo @ ₹3,000 conditional Phase 3</td>
+                </tr>
+                <tr>
+                  <td>Compost by-product</td>
+                  <td class="num">₹3K</td>
+                  <td class="num">₹5K</td>
+                  <td class="num">₹7K</td>
+                  <td class="num">₹9K</td>
+                  <td>Organic fertiliser from tobacco residue</td>
+                </tr>
+                <tr class="total">
+                  <td class="bold">Total Monthly Revenue</td>
+                  <td class="num bold">₹73K</td>
+                  <td class="num bold">₹1.96L</td>
+                  <td class="num bold">₹2.93L</td>
+                  <td class="num bold">₹6.41L</td>
+                  <td>Note: Mo. 12 includes conditional Phase 3</td>
+                </tr>
+                <tr class="total" style="border-top:none">
+                  <td class="bold">Base Case (ex-Phase 3)</td>
+                  <td class="num bold">₹73K</td>
+                  <td class="num bold">₹1.96L</td>
+                  <td class="num bold">₹2.93L</td>
+                  <td class="num bold">₹5.81L</td>
+                  <td>Robust even without filament revenue</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fin-note">* Conservative projections. BWG client ramp assumes no exclusivity clause losses and
+            3-month average sales cycle for mid-size corporates. Phase 3 revenue treated as upside, not base case.</p>
+
+          <!-- OPERATING COST STRUCTURE -->
+          <div class="divider"></div>
+          <h2 class="section-title">Monthly Operating Cost Structure — Month 12 (Full Run)</h2>
+          <div style="overflow-x:auto">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Cost Item</th>
+                  <th class="num">Mo. 12 (₹)</th>
+                  <th>Basis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Tata Ace rental</td>
+                  <td class="num">20,000</td>
+                  <td>₹20K/month market rate</td>
+                </tr>
+                <tr>
+                  <td>Facility rent (1,500 sq ft, Jeedimetla)</td>
+                  <td class="num">25,000</td>
+                  <td>Industrial zone, Hyderabad</td>
+                </tr>
+                <tr>
+                  <td>Labour — 7 workers</td>
+                  <td class="num">1,26,000</td>
+                  <td>₹18K skilled × 4, ₹12K unskilled × 3</td>
+                </tr>
+                <tr>
+                  <td>Salary — management (2)</td>
+                  <td class="num">68,000</td>
+                  <td>Manager ₹40K + Accountant ₹28K</td>
+                </tr>
+                <tr>
+                  <td>Electricity (15–75 HP load)</td>
+                  <td class="num">35,000</td>
+                  <td>₹9/unit × ~3,900 units/month</td>
+                </tr>
+                <tr>
+                  <td>Raw material — PET scrap</td>
+                  <td class="num">1,40,000</td>
+                  <td>4 tons/month × ₹35K/ton</td>
+                </tr>
+                <tr>
+                  <td>Raw material — CB collection incentive</td>
+                  <td class="num">20,000</td>
+                  <td>1,000 kg/month × ₹20/kg (informal)</td>
+                </tr>
+                <tr>
+                  <td>Chemicals (biodegradable, CB treatment)</td>
+                  <td class="num">12,000</td>
+                  <td>~₹12/kg of CB processed</td>
+                </tr>
+                <tr>
+                  <td>Packaging materials</td>
+                  <td class="num">18,000</td>
+                  <td>HDPE sacks, labels, baling twine</td>
+                </tr>
+                <tr>
+                  <td>Loan EMI (term loan + WC interest)</td>
+                  <td class="num">27,000</td>
+                  <td>~₹26.83L @ 11% p.a.</td>
+                </tr>
+                <tr>
+                  <td>Selling &amp; admin expenses</td>
+                  <td class="num">22,000</td>
+                  <td>Transport to buyer, misc.</td>
+                </tr>
+                <tr>
+                  <td>Repair &amp; maintenance</td>
+                  <td class="num">12,000</td>
+                  <td>1% of machinery pa / 12</td>
+                </tr>
+                <tr class="total">
+                  <td class="bold">Total Monthly Opex</td>
+                  <td class="num bold">₹5,25,000</td>
+                  <td></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="metrics-grid" style="margin-top:1.5rem">
+            <div class="metric-card gold">
+              <div class="metric-val">₹5.81L</div>
+              <div class="metric-lbl">Month 12 Revenue (Base)</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val">₹5.25L</div>
+              <div class="metric-lbl">Month 12 Total Opex</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val">₹56K</div>
+              <div class="metric-lbl">Month 12 Net (Base Case)</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val">₹1.16L</div>
+              <div class="metric-lbl">Month 12 Net (With Phase 3)</div>
+            </div>
+          </div>
+          <p class="fin-note">* Month 12 opex is front-loaded due to loan EMI and high labour. Margins expand
+            significantly from Year 2 as loan amortises, capacity utilisation rises, and SaaS revenue scales. Break-even
+            at 3 BWG clients (Mo. 3).</p>
+
+          <!-- COMPLIANCE MOAT -->
+          <div class="divider"></div>
+          <div class="section-label">Structural Advantage</div>
+          <h2 class="section-title">The Compliance Byproduct Moat</h2>
+          <p class="section-sub">Every physical collection and processing run automatically generates three distinct
+            compliance assets that no software-only competitor can replicate.</p>
+          <div class="three-col">
+            <div class="card">
+              <h3>TSPCB Collection Manifests</h3>
+              <p>Government-signed chain-of-custody generated at every certified weigh-in. Legally required for BWG
+                service contracts. Cannot be produced without a physical operation. Enables ₹8–18K/month BWG contracts
+                per corporate client.</p>
+              <div style="margin-top:8px"><span class="tag tag-g">Revenue: ₹8–18K/client/month</span></div>
+            </div>
+            <div class="card">
+              <h3>CPCB EPR Certificates</h3>
+              <p>CPCB-registered recycling certificates per tonne of verified and processed PET. Sellable to FMCG brands
+                with mandatory plastic waste reduction obligations under EPR rules. Starts Month 5+.</p>
+              <div style="margin-top:8px"><span class="tag tag-b">₹1–2/kg · ₹2–8K/month at scale</span></div>
+            </div>
+            <div class="card">
+              <h3>SEBI BRSR Data (WasteOS)</h3>
+              <p>Auto-generated quarterly waste diversion certificates from manifests. Only physically-verified BRSR
+                waste data in Hyderabad. SEBI-auditable. SaaS subscription ₹2K/client/month from Month 7+.</p>
+              <div style="margin-top:8px"><span class="tag tag-p">₹2K/client/month SaaS</span></div>
+            </div>
+          </div>
+
+          <!-- COMPETITIVE POSITIONING -->
+          <div class="divider"></div>
+          <div class="section-label">Competitive Landscape</div>
+          <h2 class="section-title">Market Position</h2>
+          <div class="two-col">
+            <div>
+              <table class="report-table">
+                <thead>
+                  <tr>
+                    <th>Competitor</th>
+                    <th>Threat Level</th>
+                    <th>CigareX Response</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Code Effort (national)</td>
+                    <td><span class="tag tag-r">High</span></td>
+                    <td>Lock in 12-mo exclusivity in BWG contracts. Phase 3 filament is unreplicable.</td>
+                  </tr>
+                  <tr>
+                    <td>Banyan Nation</td>
+                    <td><span class="tag tag-a">Partner</span></td>
+                    <td>Primary rPET flake buyer — strategic partner, not competitor.</td>
+                  </tr>
+                  <tr>
+                    <td>Informal kabadiwallah</td>
+                    <td><span class="tag tag-g">Low</span></td>
+                    <td>Cannot produce TSPCB manifests or BRSR reports. Cannot serve corporate compliance need.</td>
+                  </tr>
+                  <tr>
+                    <td>Waste Ventures India</td>
+                    <td><span class="tag tag-a">Medium</span></td>
+                    <td>Secondary buyer for raw PET; also potential channel partner for overflow volume.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <div class="info-box gold">
+                <p><strong>Why CigareX Wins:</strong> The combination of physical compliance data generation (TSPCB
+                  manifests) + CB-specific chemistry (r-CA extraction) + SaaS compliance layer creates three compounding
+                  moats. Code Effort can replicate the physical collection but cannot match the r-CA filament chemistry.
+                  The SaaS layer turns client relationships into annual recurring contracts that compound over time.</p>
+              </div>
+              <div class="info-box" style="margin-top:8px">
+                <p><strong>T-Hub Strategy:</strong> Apply Month 4 after first 3 months of revenue data. T-Hub stamp
+                  dramatically improves pre-seed conversion with Acumen, Villgro, and HITEC City family offices. Target:
+                  ₹25–50L pre-seed at ₹1.5–2.5Cr pre-money in Month 6–9 to accelerate Phase 3.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div><!-- /proj-hybrid -->
+
+  </div><!-- /page-projects -->
+
+
+  <!-- ======================================================= -->
+  <!-- PAGE: FUNDING -->
+  <!-- ======================================================= -->
+  <div class="page" id="page-funding">
+    <div class="proj-report-hero">
+      <div class="proj-hero-inner">
+        <div class="proj-hero-tag">Funding Strategy</div>
+        <h2 class="proj-hero-title">Bootstrap to Pre-Seed — Two Tracks</h2>
+        <p class="proj-hero-sub">Track A: Bootstrap with government subsidies to Month 6. Track B: Pre-seed raise of
+          ₹25–50L after T-Hub validation. Non-dilutive grants cover ~40% of Phase 1 capex.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-inner">
+        <div class="two-col">
+          <div class="card">
+            <h3>Track A — Bootstrap (Now → Month 6)</h3>
+            <p>Founder capital + government subsidies fund Phases 1 and 2. No dilution. At Month 6: 15–20 paying
+              corporate clients, ₹1.8L+/month revenue, verified EPR + TSPCB compliance track record, functioning PET
+              processing. This is a fundable proof-of-concept.</p>
+          </div>
+          <div class="card">
+            <h3>Track B — Pre-Seed (Month 6–9)</h3>
+            <p>Target: ₹25–50L at ₹1.5–2.5Cr pre-money. Proceeds: Phase 3 filament machinery (₹2.1L extruder), WasteOS
+              SaaS development, second Tata Ace, 6 months operating runway. Skips 7-month organic path to Phase 3 and
+              lets CigareX compete with Code Effort before they scale into Hyderabad.</p>
+          </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top:1.5rem">Non-Dilutive Funding Sources</h2>
+        <div style="overflow-x:auto">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Scheme</th>
+                <th class="num">Amount</th>
+                <th>Timeline</th>
+                <th>Eligibility</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>PMEGP Grant (KVIC/KVIB)</td>
+                <td class="num">₹1,08,000</td>
+                <td>Month 1–2</td>
+                <td>Manufacturing unit, MSME registered, 25% urban margin money subsidy</td>
+              </tr>
+              <tr>
+                <td>MSE SPICE (NSIC scheme)</td>
+                <td class="num">₹70,000</td>
+                <td>Month 1–3</td>
+                <td>Micro/Small enterprise, tech assistance for process improvement</td>
+              </tr>
+              <tr>
+                <td>CGTMSE Loan Guarantee</td>
+                <td class="num">₹3–5 Lakhs</td>
+                <td>Month 1–2</td>
+                <td>No collateral required for loans up to ₹2Cr; enables term loan without property mortgage</td>
+              </tr>
+              <tr>
+                <td>T-Spark (TSIC)</td>
+                <td class="num">₹50K est.</td>
+                <td>Month 4–6</td>
+                <td>Telangana startup, validated revenue, sustainability sector</td>
+              </tr>
+              <tr>
+                <td>DST-NIDHI PRAYAS</td>
+                <td class="num">₹10–25L</td>
+                <td>Month 5–7</td>
+                <td>Novel materials innovation — r-CA chemistry qualifies</td>
+              </tr>
+              <tr>
+                <td>BIRAC Grant</td>
+                <td class="num">₹10–25L</td>
+                <td>Month 6–9</td>
+                <td>Bio-based / green chemistry innovation</td>
+              </tr>
+              <tr class="total">
+                <td class="bold">Total Non-Dilutive (conservative)</td>
+                <td class="num bold">₹5.5–8L</td>
+                <td>Months 1–9</td>
+                <td>Reduces founder equity deployed significantly</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="section-title" style="margin-top:2rem">Target Investors (Pre-Seed)</h2>
+        <div class="cards-grid">
+          <div class="card">
+            <h3>T-Hub, Hyderabad</h3>
+            <p>India's largest startup incubator. Apply Month 4 after 3 months revenue. T-Hub stamp dramatically
+              improves pre-seed conversion with angels and climate VCs. Provides mentorship and investor intros.</p>
+            <div style="margin-top:8px"><span class="tag tag-g">Apply: Month 4</span></div>
+          </div>
+          <div class="card">
+            <h3>Acumen / Villgro</h3>
+            <p>Impact investors specifically backing waste, climate, and circular economy in India. CigareX's model —
+              hazardous waste + compliance + premium materials — fits their thesis. Villgro also provides non-dilutive
+              innovation grants.</p>
+            <div style="margin-top:8px"><span class="tag tag-b">Target: Month 6–9</span></div>
+          </div>
+          <div class="card">
+            <h3>Climate Angels / Family Offices</h3>
+            <p>HITEC City-adjacent family offices interested in sustainability. Introduction route: T-Hub network,
+              NASSCOM ESG events, TiE Hyderabad sustainability track. Warm introductions outperform cold outreach.</p>
+            <div style="margin-top:8px"><span class="tag tag-a">Target: Month 6+</span></div>
+          </div>
+          <div class="card">
+            <h3>DST-NIDHI PRAYAS / BIRAC</h3>
+            <p>Government deep-tech grants for r-CA chemistry. BIRAC funds materials innovation. The filament extraction
+              process qualifies as novel materials innovation — worth ₹10–25L non-dilutive grant once process is
+              validated at T-Works.</p>
+            <div style="margin-top:8px"><span class="tag tag-p">Target: Month 5–7</span></div>
+          </div>
+        </div>
+
+        <div class="info-box gold">
+          <p style="font-style:italic;line-height:1.9">"CigareX is building India's first vertically integrated
+            cigarette butt and PET upcycling company — converting the world's most littered item into premium 3D
+            printing filament at 60× raw material value. We serve corporate campuses in Hyderabad who now face mandatory
+            SWM Rules 2026 compliance and SEBI BRSR ESG reporting — we handle both the physical waste removal and the
+            documentation. Our AI-powered compliance SaaS layer turns this into a recurring software business. The
+            closed-loop chemistry creates 70%+ gross margin at maturity that no Indian recycler can replicate."</p>
+        </div>
+      </div>
+    </div>
+  </div><!-- /page-funding -->
+
+
+  <!-- ======================================================= -->
+  <!-- PAGE: RISKS -->
+  <!-- ======================================================= -->
+  <div class="page" id="page-risks">
+    <div class="proj-report-hero">
+      <div class="proj-hero-inner">
+        <div class="proj-hero-tag">Risk Register</div>
+        <h2 class="proj-hero-title">Risk Register &amp; Mitigation Strategies</h2>
+        <p class="proj-hero-sub">Top risks ranked by severity. Every high-risk item has a concrete mitigation strategy
+          and fallback position.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-inner">
+        <div class="section-label">High Severity</div>
+        <div class="risk-row">
+          <div class="risk-badge sev-h">HIGH</div>
+          <div>
+            <div class="risk-title">r-CA chemistry fails at lab scale</div>
+            <div class="risk-body">The Phase 3 filament thesis depends on achieving consistent r-CA yield ≥12%.
+              Mitigation: get written process review from PostDoc advisor before spending on equipment. Run small-batch
+              tests (500g) at T-Works before investing in extruder. Fallback: sell raw CBs to Code Effort indefinitely
+              if Phase 3 is delayed — Phases 1 and 2 remain standalone profitable.</div>
+          </div>
+        </div>
+        <div class="risk-row">
+          <div class="risk-badge sev-h">HIGH</div>
+          <div>
+            <div class="risk-title">Code Effort expands into Hyderabad</div>
+            <div class="risk-body">Code Effort is national-scale and actively growing. If they enter HITEC City, they
+              threaten both Phase 1 CB buyer relationship and bin placement advantage. Mitigation: lock in 12-month
+              exclusivity clauses in BWG corporate contracts. Accelerate Phase 3 filament differentiation — Code Effort
+              cannot compete with premium r-CA filament.</div>
+          </div>
+        </div>
+        <div class="risk-row">
+          <div class="risk-badge sev-h">HIGH</div>
+          <div>
+            <div class="risk-title">TSPCB compliance delay / rejection</div>
+            <div class="risk-body">Operating without proper authorisation exposes to enforcement action. Mitigation:
+              hire a dedicated compliance consultant in Month 1 (not optional). Apply for TSPCB BWG service provider
+              authorisation before scaling bin deployment beyond 20 locations. Budget ₹50K for compliance setup and
+              ₹20K/year for consultant.</div>
+          </div>
+        </div>
+
+        <div class="section-label" style="margin-top:1.5rem">Medium Severity</div>
+        <div class="risk-row">
+          <div class="risk-badge sev-m">MEDIUM</div>
+          <div>
+            <div class="risk-title">Corporate sales cycle too long</div>
+            <div class="risk-body">Large campus facility decisions can take 3–6 months. Mitigation: target mid-size
+              corporate parks (500–2,000 employees) first — faster decisions. Use SWM Rules 2026 compliance urgency as a
+              forcing function. Price Month 1–3 at cost to get reference clients quickly.</div>
+          </div>
+        </div>
+        <div class="risk-row">
+          <div class="risk-badge sev-m">MEDIUM</div>
+          <div>
+            <div class="risk-title">rPET price compression</div>
+            <div class="risk-body">India rPET prices fell 2.9% in Q3 2025 (IMARC). If prices drop further, Phase 2
+              margins compress. Mitigation: the multi-stream model absorbs this — EPR credits + BWG contracts don't
+              depend on commodity prices. Phase 3 filament is price-insensitive at ₹3,000+/kg. RIL May 2026 virgin PET
+              price hike supports recycled alternative demand.</div>
+          </div>
+        </div>
+        <div class="risk-row">
+          <div class="risk-badge sev-m">MEDIUM</div>
+          <div>
+            <div class="risk-title">Solo founder execution risk</div>
+            <div class="risk-body">Chemistry R&amp;D, B2B sales, logistics, regulatory compliance, and SaaS development
+              running simultaneously. Mitigation: Phase 1 is purely physical and sales — no SaaS build until Month 3
+              with revenue and processes confirmed. Bring in chemistry advisor before Phase 3, not during. First hire: a
+              field operations supervisor by Month 2.</div>
+          </div>
+        </div>
+        <div class="risk-row">
+          <div class="risk-badge sev-m">MEDIUM</div>
+          <div>
+            <div class="risk-title">Raw CB supply quality inconsistency</div>
+            <div class="risk-body">Informally collected CBs may have high moisture, mixed contamination, or variable
+              filter composition. Mitigation: TSPCB-certified weigh-in with contamination log per batch. Reject batches
+              below 70% filter content. Maintain 30-day buffer stock (cold storage). Corporate bin CBs are cleaner —
+              prioritise this channel.</div>
+          </div>
+        </div>
+
+        <div class="section-label" style="margin-top:1.5rem">Low Severity</div>
+        <div class="risk-row">
+          <div class="risk-badge sev-l">LOW</div>
+          <div>
+            <div class="risk-title">Carbon credit market illiquidity</div>
+            <div class="risk-body">India's voluntary carbon market is nascent. Mitigation: treat carbon credits as
+              upside, not base case. Excluded from the core 12-month financial model — any credits earned are pure bonus
+              margin.</div>
+          </div>
+        </div>
+        <div class="risk-row">
+          <div class="risk-badge sev-l">LOW</div>
+          <div>
+            <div class="risk-title">Machinery delivery delays</div>
+            <div class="risk-body">Shredder and dryer lead times can be 4–8 weeks. Mitigation: order machinery in Month
+              1 during compliance setup phase. Maintain vendor relationships with 2 backup suppliers per machine. Start
+              CB collection with manual shredding (labour-intensive) if machinery delayed.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div><!-- /page-risks -->
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p><strong>Rebuttal</strong> — Integrated Waste Upcycling | Hyderabad, Telangana | CigareX &amp; CigX are brands
+      under Rebuttal as of May 2026</p>
+    <p style="margin-top:6px">Financial projections are indicative and based on current market data. All machinery
+      prices are sourced from IndiaMart/TradeIndia vendor quotes (May 2026).</p>
+  </footer>
+
+  <script>
+    function showPage(page, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      btn.classList.add('active');
+      const pn = document.getElementById('proj-nav');
+      pn.classList.toggle('show', page === 'projects');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showProj(proj, btn) {
+      document.querySelectorAll('.proj-section').forEach(s => s.style.display = 'none');
+      document.querySelectorAll('.proj-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('proj-' + proj).style.display = 'block';
+      btn.classList.add('active');
+      window.scrollTo({ top: 56, behavior: 'smooth' });
+    }
+  </script>
+</body>
+
+</html>

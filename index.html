@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rebuttal / CigareX Investor Dossier</title>
+  <style>
+    :root {
+      --ink: #111613;
+      --carbon: #171b18;
+      --graphite: #2a312d;
+      --paper: #f6f3ec;
+      --paper-2: #ece7da;
+      --white: #fffefa;
+      --muted: #626a63;
+      --line: #d8d1c2;
+      --green: #2f7d52;
+      --green-2: #8ebc7a;
+      --cobalt: #256f91;
+      --amber: #d49b32;
+      --coral: #c45c3f;
+      --radius: 8px;
+      --shadow: 0 20px 60px rgba(17, 22, 19, 0.12);
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--font);
+      line-height: 1.55;
+      letter-spacing: 0;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 0 28px;
+      border-bottom: 1px solid rgba(216, 209, 194, 0.8);
+      background: rgba(246, 243, 236, 0.9);
+      backdrop-filter: blur(16px);
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: max-content;
+      text-decoration: none;
+    }
+
+    .mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      background: var(--carbon);
+      color: var(--green-2);
+      font-weight: 820;
+      letter-spacing: -0.08em;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-name {
+      display: grid;
+      gap: 1px;
+      font-weight: 760;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .brand-name span:last-child {
+      color: var(--muted);
+      font-size: 11px;
+      font-family: var(--mono);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav::-webkit-scrollbar { display: none; }
+
+    .nav a, .print-btn {
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 8px 11px;
+      color: var(--muted);
+      background: transparent;
+      font: 700 11px/1 var(--mono);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .nav a:hover, .print-btn:hover {
+      color: var(--ink);
+      background: var(--white);
+      border-color: var(--line);
+    }
+
+    .print-btn {
+      min-width: max-content;
+      color: var(--paper);
+      background: var(--carbon);
+    }
+
+    .hero {
+      min-height: 78vh;
+      display: grid;
+      align-items: end;
+      position: relative;
+      overflow: hidden;
+      background: var(--carbon);
+      color: var(--white);
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(90deg, rgba(17, 22, 19, 0.94) 0%, rgba(17, 22, 19, 0.78) 38%, rgba(17, 22, 19, 0.22) 100%),
+        url("assets/cigx-hero.png");
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.01);
+    }
+
+    .hero-inner {
+      position: relative;
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 72px 0 56px;
+    }
+
+    .eyebrow {
+      color: var(--green-2);
+      font: 800 11px/1.3 var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 18px;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: 18px;
+      font-size: clamp(44px, 6vw, 84px);
+      line-height: 0.94;
+      letter-spacing: -0.055em;
+    }
+
+    .hero-sub {
+      max-width: 640px;
+      color: rgba(255, 254, 250, 0.78);
+      font-size: clamp(16px, 1.7vw, 20px);
+      line-height: 1.55;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 30px;
+    }
+
+    .action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 254, 250, 0.22);
+      color: var(--white);
+      text-decoration: none;
+      font: 800 12px/1 var(--mono);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .action.primary {
+      color: var(--ink);
+      background: var(--green-2);
+      border-color: var(--green-2);
+    }
+
+    .hero-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      width: min(1180px, calc(100% - 48px));
+      margin: -28px auto 0;
+      position: relative;
+      z-index: 3;
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .stat {
+      background: var(--white);
+      padding: 20px;
+      min-height: 106px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--carbon);
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 9px;
+      color: var(--muted);
+      font: 700 11px/1.45 var(--mono);
+      text-transform: uppercase;
+    }
+
+    .section {
+      padding: 88px 0;
+      scroll-margin-top: 86px;
+    }
+
+    .section.alt { background: var(--white); }
+    .section.dark {
+      color: var(--white);
+      background: var(--carbon);
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.78fr) minmax(280px, 0.42fr);
+      gap: 46px;
+      align-items: end;
+      margin-bottom: 32px;
+    }
+
+    .section h2 {
+      margin-bottom: 0;
+      font-size: clamp(30px, 4vw, 54px);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+    }
+
+    .section-head p, .lead {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .dark .section-head p, .dark .lead { color: rgba(255, 254, 250, 0.68); }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .card {
+      min-height: 100%;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 254, 250, 0.72);
+    }
+
+    .alt .card { background: var(--paper); }
+    .dark .card {
+      background: #202620;
+      border-color: rgba(255, 254, 250, 0.12);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 18px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .dark .card p, .dark .card li { color: rgba(255, 254, 250, 0.66); }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      min-height: 24px;
+      padding: 0 8px;
+      border-radius: 6px;
+      color: var(--carbon);
+      background: var(--paper-2);
+      font: 800 10px/1 var(--mono);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .tag.green { background: #dbead2; color: #245d3d; }
+    .tag.blue { background: #d7e8ee; color: #1d5974; }
+    .tag.amber { background: #f0dfb9; color: #775114; }
+    .tag.coral { background: #edd2c8; color: #823e2a; }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .thesis {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(290px, 0.4fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .statement {
+      padding: 34px;
+      border-radius: var(--radius);
+      color: var(--white);
+      background: linear-gradient(135deg, var(--carbon), #203429);
+    }
+
+    .statement p {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(24px, 3.2vw, 42px);
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+    }
+
+    .compact-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+    }
+
+    .compact-table th, .compact-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      font-size: 13px;
+      vertical-align: top;
+    }
+
+    .compact-table th {
+      color: var(--muted);
+      background: var(--paper-2);
+      font: 800 10px/1.3 var(--mono);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .compact-table tr:last-child td { border-bottom: 0; }
+    .num {
+      text-align: right !important;
+      white-space: nowrap;
+      font-family: var(--mono);
+      color: var(--carbon);
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .step {
+      position: relative;
+      min-height: 150px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+    }
+
+    .step b {
+      display: block;
+      color: var(--green);
+      font: 850 10px/1 var(--mono);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .step h3 {
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .finance-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .chart-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      padding: 18px;
+      min-height: 410px;
+    }
+
+    .chart-panel h3 {
+      margin-bottom: 12px;
+      font: 850 12px/1 var(--mono);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .chart-panel canvas {
+      width: 100%;
+      height: 330px;
+    }
+
+    .finance-note {
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px dashed var(--line);
+      background: var(--paper);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .finance-note strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--carbon);
+      font-size: 15px;
+    }
+
+    .wasteos {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .demo-controls {
+      border: 1px solid rgba(255, 254, 250, 0.12);
+      border-radius: var(--radius);
+      background: #202620;
+      padding: 18px;
+    }
+
+    .control-label {
+      display: block;
+      color: rgba(255, 254, 250, 0.48);
+      font: 800 10px/1 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin: 18px 0 8px;
+    }
+
+    .control-label:first-child { margin-top: 0; }
+
+    .segment {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 7px;
+      background: #151915;
+    }
+
+    .segment button {
+      min-height: 34px;
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
+      color: rgba(255, 254, 250, 0.58);
+      font: 800 10px/1 var(--mono);
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .segment button.active {
+      color: var(--carbon);
+      background: var(--green-2);
+    }
+
+    .range-row {
+      display: grid;
+      gap: 7px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--green-2);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 40px;
+      color: rgba(255, 254, 250, 0.72);
+      font-size: 13px;
+    }
+
+    .switch {
+      width: 46px;
+      height: 26px;
+      border-radius: 999px;
+      position: relative;
+      border: 1px solid rgba(255, 254, 250, 0.16);
+      background: #121512;
+      cursor: pointer;
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(255, 254, 250, 0.72);
+      transition: transform 0.18s ease;
+    }
+
+    .switch.on {
+      background: rgba(142, 188, 122, 0.28);
+      border-color: rgba(142, 188, 122, 0.54);
+    }
+
+    .switch.on::after {
+      transform: translateX(20px);
+      background: var(--green-2);
+    }
+
+    .dashboard {
+      border: 1px solid rgba(255, 254, 250, 0.12);
+      border-radius: var(--radius);
+      background: #202620;
+      overflow: hidden;
+    }
+
+    .dash-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px;
+      border-bottom: 1px solid rgba(255, 254, 250, 0.1);
+      background: #171b18;
+    }
+
+    .dash-top h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .status {
+      color: var(--green-2);
+      font: 800 11px/1.4 var(--mono);
+      text-transform: uppercase;
+    }
+
+    .dash-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(255, 254, 250, 0.1);
+    }
+
+    .dash-metric {
+      background: #202620;
+      padding: 16px;
+    }
+
+    .dash-metric strong {
+      display: block;
+      font-size: 24px;
+      letter-spacing: -0.035em;
+    }
+
+    .dash-metric span {
+      color: rgba(255, 254, 250, 0.5);
+      font: 750 10px/1.4 var(--mono);
+      text-transform: uppercase;
+    }
+
+    .manifest {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 16px;
+      padding: 18px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 10px;
+    }
+
+    .event {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 254, 250, 0.08);
+    }
+
+    .event time {
+      color: rgba(255, 254, 250, 0.42);
+      font: 800 10px/1.3 var(--mono);
+    }
+
+    .event b {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .event span {
+      color: rgba(255, 254, 250, 0.55);
+      font-size: 12px;
+    }
+
+    .certificate {
+      min-height: 330px;
+      padding: 18px;
+      border-radius: var(--radius);
+      color: var(--carbon);
+      background: var(--paper);
+    }
+
+    .certificate h4 {
+      margin: 0 0 14px;
+      font: 850 11px/1.3 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .cert-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .cert-line strong {
+      color: var(--carbon);
+      text-align: right;
+    }
+
+    .barcode {
+      height: 44px;
+      margin-top: 22px;
+      border-radius: 4px;
+      background: repeating-linear-gradient(90deg, var(--carbon) 0 2px, transparent 2px 6px, var(--carbon) 6px 9px, transparent 9px 13px);
+      opacity: 0.72;
+    }
+
+    .brand-system {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 26px;
+    }
+
+    .logo-board {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .logo-tile {
+      min-height: 136px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--carbon);
+      color: var(--white);
+    }
+
+    .logo-tile.light {
+      background: var(--white);
+      color: var(--carbon);
+    }
+
+    .cigx-word {
+      font-size: 48px;
+      line-height: 1;
+      font-weight: 860;
+      letter-spacing: -0.08em;
+    }
+
+    .cigx-word span { color: var(--green-2); }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .swatch {
+      min-height: 110px;
+      padding: 12px;
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--white);
+      font: 800 10px/1.3 var(--mono);
+      text-transform: uppercase;
+      border: 1px solid rgba(17, 22, 19, 0.12);
+    }
+
+    .swatch.light { color: var(--carbon); }
+
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .doc-link {
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+      min-height: 132px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--white);
+      text-decoration: none;
+    }
+
+    .doc-link strong { font-size: 15px; }
+    .doc-link span {
+      color: var(--muted);
+      font: 800 10px/1.4 var(--mono);
+      text-transform: uppercase;
+    }
+
+    .footer {
+      padding: 28px 0 44px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .topbar { align-items: flex-start; height: auto; padding: 14px 18px; flex-wrap: wrap; }
+      .nav { order: 3; width: 100%; }
+      .hero-inner, .wrap, .hero-strip { width: min(100% - 32px, 1180px); }
+      .hero-strip, .cols-4, .cols-3, .process, .dash-metrics, .doc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .section-head, .thesis, .finance-layout, .wasteos, .manifest, .brand-system { grid-template-columns: 1fr; }
+      .process { gap: 12px; }
+    }
+
+    @media (max-width: 620px) {
+      .hero { min-height: 76vh; }
+      .hero-media {
+        background-image:
+          linear-gradient(90deg, rgba(17, 22, 19, 0.94) 0%, rgba(17, 22, 19, 0.86) 58%, rgba(17, 22, 19, 0.58) 100%),
+          url("assets/cigx-hero.png");
+        background-position: 62% center;
+      }
+      .hero-inner { padding: 52px 0 42px; }
+      .hero-strip, .cols-2, .cols-3, .cols-4, .process, .doc-grid, .dash-metrics, .swatches { grid-template-columns: 1fr; }
+      .section { padding: 62px 0; }
+      .statement { padding: 24px; }
+      .manifest { padding: 14px; }
+      .event { grid-template-columns: 60px 1fr; }
+      .print-btn { display: none; }
+    }
+
+    @media print {
+      .topbar, .hero-actions, .demo-controls, .print-btn { display: none !important; }
+      .hero { min-height: auto; color: var(--ink); background: var(--paper); }
+      .hero-media { opacity: 0.18; }
+      .hero-inner { padding: 42px 0; }
+      .section { padding: 42px 0; break-inside: avoid; }
+      .card, .chart-panel, .compact-table, .doc-link { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand-lockup" href="#top" aria-label="Rebuttal CigareX dossier home">
+      <div class="mark">Cg</div>
+      <div class="brand-name">
+        <span>Rebuttal / CigX</span>
+        <span>Investor dossier</span>
+      </div>
+    </a>
+    <nav class="nav" aria-label="Dossier sections">
+      <a href="#thesis">Thesis</a>
+      <a href="#model">Model</a>
+      <a href="#financials">Financials</a>
+      <a href="#wasteos">WasteOS</a>
+      <a href="#design">Design</a>
+      <a href="#funding">Funding</a>
+      <a href="#sources">Sources</a>
+    </nav>
+    <button class="print-btn" type="button" onclick="window.print()">Print / PDF</button>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="CigareX hero">
+      <div class="hero-media" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="eyebrow">Parent company: Rebuttal / Project: CigareX / Brand: CigX</p>
+        <h1>Verified waste upcycling for corporate India.</h1>
+        <p class="hero-sub">CigareX turns cigarette butts and PET bottles from Hyderabad corporate campuses into recycled materials, compliance certificates, and WasteOS audit data. Physical operations create the data moat; the data layer creates recurring enterprise value.</p>
+        <div class="hero-actions">
+          <a class="action primary" href="#financials">View financials</a>
+          <a class="action" href="#wasteos">Open WasteOS demo</a>
+          <a class="action" href="Rebuttal_CigareX_plan.html">Base plan</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="hero-strip" aria-label="Key dossier metrics">
+      <div class="stat"><strong>&#8377;25.83L</strong><span>Full phased capex, Phase 3 conditional</span></div>
+      <div class="stat"><strong>&#8377;5.81L</strong><span>Month 12 base revenue, excluding filament upside</span></div>
+      <div class="stat"><strong>&#8377;56K</strong><span>Month 12 base monthly net after full opex</span></div>
+      <div class="stat"><strong>8 streams</strong><span>Physical, certificate, material, and SaaS revenue</span></div>
+    </div>
+
+    <section class="section" id="thesis">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Investment Thesis</p>
+            <h2>The compliance byproduct is the company.</h2>
+          </div>
+          <p>Rebuttal's CigareX project is positioned as a hybrid operator: part circular materials manufacturer, part certified waste collector, part compliance software layer.</p>
+        </div>
+
+        <div class="thesis">
+          <div class="statement">
+            <p>Every certified collection run produces three assets: recycled material, regulatory proof, and enterprise ESG data. Informal recyclers can move waste. Software-only companies can make dashboards. CigareX can do both.</p>
+          </div>
+          <div class="grid">
+            <div class="card">
+              <h3>Why now</h3>
+              <p>Corporate waste diversion, CPCB EPR requirements, and SEBI BRSR reporting make auditable waste data commercially valuable.</p>
+              <div class="meta-row"><span class="tag green">Regulatory pull</span><span class="tag blue">B2B proof</span></div>
+            </div>
+            <div class="card">
+              <h3>Why CigareX</h3>
+              <p>Shared logistics across cigarette butts and PET bottles reduce cost per route, while WasteOS turns operational proof into a recurring software subscription.</p>
+              <div class="meta-row"><span class="tag amber">40% fixed cost synergy</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid cols-4" style="margin-top:18px">
+          <div class="card"><h3>CB collection</h3><p>V-bins at campuses and smoking zones generate a controlled cigarette butt stream for cellulose acetate recovery.</p></div>
+          <div class="card"><h3>PET upcycling</h3><p>Same route network collects PET, then sorts, washes, and sells rPET flakes with provenance premium.</p></div>
+          <div class="card"><h3>r-CA filament</h3><p>Conditional Phase 3 converts recovered cellulose acetate into premium 1.75mm 3D printing filament.</p></div>
+          <div class="card"><h3>WasteOS</h3><p>TSPCB manifests, EPR certificates, and BRSR reports become client-facing compliance software.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="model">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Operating Model</p>
+            <h2>One route, two waste streams, three exits.</h2>
+          </div>
+          <p>The base plan's strongest idea is operational leverage: one client contract, one route loop, one facility, one compliance record, multiple sellable outputs.</p>
+        </div>
+
+        <div class="process">
+          <div class="step"><b>01</b><h3>Contract</h3><p>Corporate BWG contract covers collection, documentation, and reporting.</p></div>
+          <div class="step"><b>02</b><h3>Collect</h3><p>V-bins and PET bins are serviced on the same HITEC City route.</p></div>
+          <div class="step"><b>03</b><h3>Verify</h3><p>Certified weigh-in opens the TSPCB chain-of-custody record.</p></div>
+          <div class="step"><b>04</b><h3>Process</h3><p>CBs and PET are sorted into material streams with quality logs.</p></div>
+          <div class="step"><b>05</b><h3>Monetize</h3><p>Materials, EPR credits, BRSR reports, and WasteOS subscriptions compound.</p></div>
+        </div>
+
+        <div class="grid cols-3" style="margin-top:22px">
+          <div class="card">
+            <h3>Phase 1: Collection + CB</h3>
+            <p>Months 1-4. Deploy bins, register compliance, begin CB raw processing, establish BWG reference clients.</p>
+            <div class="meta-row"><span class="tag green">Capex &#8377;10.0L</span><span class="tag">Break-even Month 3</span></div>
+          </div>
+          <div class="card">
+            <h3>Phase 2: PET processing</h3>
+            <p>Months 4-8. Add shredder, float tank, washer, dryer, EPR certificates, and WasteOS beta.</p>
+            <div class="meta-row"><span class="tag blue">Capex &#8377;11.0L</span><span class="tag">Gate: 2 BWG clients</span></div>
+          </div>
+          <div class="card">
+            <h3>Phase 3: r-CA filament</h3>
+            <p>Months 8-14, only after chemistry validation. Target 1.75mm r-CA composite filament at &#8377;3,000+ per spool.</p>
+            <div class="meta-row"><span class="tag amber">Capex &#8377;4.83L</span><span class="tag coral">Kill gate: yield &lt;8%</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="financials">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Financial Projections</p>
+            <h2>Presentable base-case numbers for investors.</h2>
+          </div>
+          <p>Figures are consolidated from `Rebuttal_CigareX_plan.html`; Phase 3 is shown separately so the base case remains credible without filament revenue.</p>
+        </div>
+
+        <div class="finance-layout">
+          <div class="chart-panel">
+            <h3>12-month revenue build, INR lakhs</h3>
+            <canvas id="revenueChart" width="900" height="420" aria-label="Revenue projection chart"></canvas>
+          </div>
+          <div class="grid">
+            <div class="card">
+              <h3>Month 12 base case</h3>
+              <p>Base revenue reaches &#8377;5.81L against &#8377;5.25L opex. Phase 3 adds a conditional &#8377;60K/month if filament validates.</p>
+              <div class="meta-row"><span class="tag green">&#8377;56K net</span><span class="tag amber">&#8377;1.16L with Phase 3</span></div>
+            </div>
+            <div class="finance-note">
+              <strong>Investor framing</strong>
+              Base-case proof is a compliance-led physical business. Filament is not required for survival; it is the upside option that can change gross margin and valuation narrative.
+            </div>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;margin-top:18px">
+          <table class="compact-table">
+            <thead>
+              <tr>
+                <th>Revenue stream</th>
+                <th class="num">Mo. 3</th>
+                <th class="num">Mo. 6</th>
+                <th class="num">Mo. 9</th>
+                <th class="num">Mo. 12</th>
+                <th>Assumption</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>BWG corporate contracts</td><td class="num">&#8377;24K</td><td class="num">&#8377;60K</td><td class="num">&#8377;1.20L</td><td class="num">&#8377;2.16L</td><td>18 clients by Month 12 at &#8377;12K average.</td></tr>
+              <tr><td>Raw PET scrap</td><td class="num">&#8377;28K</td><td class="num">&#8377;56K</td><td class="num">&#8377;84K</td><td class="num">&#8377;1.12L</td><td>Collection volume scales with route density.</td></tr>
+              <tr><td>CB fibre / pellets</td><td class="num">&#8377;18K</td><td class="num">&#8377;36K</td><td class="num">&#8377;54K</td><td class="num">&#8377;72K</td><td>Conservative CA fibre realization.</td></tr>
+              <tr><td>rPET flakes</td><td class="num">-</td><td class="num">&#8377;35K</td><td class="num">&#8377;1.10L</td><td class="num">&#8377;2.20L</td><td>Phase 2 begins Month 5.</td></tr>
+              <tr><td>EPR certificates</td><td class="num">-</td><td class="num">&#8377;4K</td><td class="num">&#8377;8K</td><td class="num">&#8377;16K</td><td>&#8377;1-2/kg certificate value.</td></tr>
+              <tr><td>WasteOS SaaS</td><td class="num">-</td><td class="num">-</td><td class="num">&#8377;10K</td><td class="num">&#8377;36K</td><td>18 paid clients at &#8377;2K/month.</td></tr>
+              <tr><td>Compost byproduct</td><td class="num">&#8377;3K</td><td class="num">&#8377;5K</td><td class="num">&#8377;7K</td><td class="num">&#8377;9K</td><td>Tobacco residue byproduct.</td></tr>
+              <tr><td><strong>Base revenue</strong></td><td class="num"><strong>&#8377;73K</strong></td><td class="num"><strong>&#8377;1.96L</strong></td><td class="num"><strong>&#8377;2.93L</strong></td><td class="num"><strong>&#8377;5.81L</strong></td><td>Excludes Phase 3.</td></tr>
+              <tr><td>r-CA filament upside</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">&#8377;60K</td><td>20 spools/month at &#8377;3,000, conditional.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid cols-3" style="margin-top:18px">
+          <div class="chart-panel">
+            <h3>Month 12 revenue mix</h3>
+            <canvas id="mixChart" width="420" height="320" aria-label="Revenue mix chart"></canvas>
+          </div>
+          <div class="chart-panel">
+            <h3>Capex by phase</h3>
+            <canvas id="capexChart" width="420" height="320" aria-label="Capex by phase chart"></canvas>
+          </div>
+          <div class="card">
+            <h3>Opex discipline</h3>
+            <p>Month 12 opex is &#8377;5.25L. The largest cost lines are PET raw material, labour, salaries, electricity, and route/facility cost.</p>
+            <div class="meta-row"><span class="tag coral">&#8377;1.40L PET RM</span><span class="tag coral">&#8377;1.26L labour</span><span class="tag">Loan EMI &#8377;27K</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark" id="wasteos">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">WasteOS Demo</p>
+            <h2>Compliance software that begins at weigh-in.</h2>
+          </div>
+          <p>Use this demo in investor and client conversations: it shows how a collection run becomes manifests, EPR evidence, BRSR output, and recurring SaaS value.</p>
+        </div>
+
+        <div class="wasteos">
+          <aside class="demo-controls" aria-label="WasteOS controls">
+            <label class="control-label">Client profile</label>
+            <div class="segment" role="group" aria-label="Client size">
+              <button type="button" class="active" data-client="campus">Campus</button>
+              <button type="button" data-client="park">IT Park</button>
+              <button type="button" data-client="chain">F&B Chain</button>
+            </div>
+
+            <label class="control-label" for="wasteVolume">Monthly collected volume</label>
+            <div class="range-row">
+              <input id="wasteVolume" type="range" min="300" max="5200" step="100" value="1800">
+              <span id="volumeLabel" class="status">1,800 kg/month</span>
+            </div>
+
+            <label class="control-label">Modules</label>
+            <div class="toggle-row"><span>TSPCB manifesting</span><button class="switch on" type="button" data-module="manifest" aria-label="Toggle TSPCB manifesting"></button></div>
+            <div class="toggle-row"><span>EPR certificate pack</span><button class="switch on" type="button" data-module="epr" aria-label="Toggle EPR certificate pack"></button></div>
+            <div class="toggle-row"><span>BRSR reporting</span><button class="switch on" type="button" data-module="brsr" aria-label="Toggle BRSR reporting"></button></div>
+          </aside>
+
+          <div class="dashboard">
+            <div class="dash-top">
+              <div>
+                <h3 id="dashClient">HITEC Campus A</h3>
+                <div class="status" id="dashStatus">Audit pack ready</div>
+              </div>
+              <div class="status">WasteOS / live demo</div>
+            </div>
+            <div class="dash-metrics">
+              <div class="dash-metric"><strong id="metricVolume">1.8t</strong><span>Verified volume</span></div>
+              <div class="dash-metric"><strong id="metricDiversion">86%</strong><span>Diversion score</span></div>
+              <div class="dash-metric"><strong id="metricEpr">&#8377;2.7K</strong><span>EPR value</span></div>
+              <div class="dash-metric"><strong id="metricSaas">&#8377;2K</strong><span>Monthly SaaS</span></div>
+            </div>
+            <div class="manifest">
+              <div class="timeline">
+                <div class="event"><time>08:40</time><div><b>Collection route checked in</b><span>V-bins + PET bags scanned at client gate.</span></div></div>
+                <div class="event"><time>09:25</time><div><b>Certified weigh-in recorded</b><span id="eventWeight">1,800 kg logged on Legal Metrology scale.</span></div></div>
+                <div class="event"><time>10:10</time><div><b>Material split created</b><span id="eventSplit">PET, CB fibre, pellets, and organic residue assigned to batches.</span></div></div>
+                <div class="event"><time>12:45</time><div><b>Compliance pack generated</b><span id="eventPack">TSPCB manifest, EPR appendix, and BRSR certificate ready.</span></div></div>
+              </div>
+              <div class="certificate">
+                <h4>Quarterly Waste Diversion Certificate</h4>
+                <div class="cert-line"><span>Client</span><strong id="certClient">HITEC Campus A</strong></div>
+                <div class="cert-line"><span>Verified volume</span><strong id="certVolume">1,800 kg</strong></div>
+                <div class="cert-line"><span>Material recovery</span><strong id="certRecovery">1,548 kg</strong></div>
+                <div class="cert-line"><span>Compliance outputs</span><strong id="certOutputs">Manifest + EPR + BRSR</strong></div>
+                <div class="cert-line"><span>Audit status</span><strong>Ready for client ESG file</strong></div>
+                <div class="barcode" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="design">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Unified Design Language</p>
+            <h2>Rebuttal is the institution. CigX is the sharp product brand.</h2>
+          </div>
+          <p>The visual system balances industrial credibility with clean climate-tech confidence. It is restrained enough for investors and polished enough for corporate clients.</p>
+        </div>
+
+        <div class="brand-system">
+          <div class="logo-board">
+            <div class="logo-tile"><div class="cigx-word">Cig<span>X</span></div></div>
+            <div class="logo-tile light"><div class="cigx-word">Rebuttal</div></div>
+          </div>
+          <div class="grid">
+            <div class="swatches">
+              <div class="swatch" style="background:#111613"><span>Carbon Ink</span><span>#111613</span></div>
+              <div class="swatch" style="background:#2f7d52"><span>Verified Green</span><span>#2F7D52</span></div>
+              <div class="swatch" style="background:#256f91"><span>Audit Cobalt</span><span>#256F91</span></div>
+              <div class="swatch" style="background:#d49b32"><span>Signal Amber</span><span>#D49B32</span></div>
+              <div class="swatch light" style="background:#f6f3ec"><span>Warm Paper</span><span>#F6F3EC</span></div>
+            </div>
+            <div class="grid cols-3">
+              <div class="card"><h3>Voice</h3><p>Precise, evidence-led, founder-clear. Avoid generic sustainability language when a measurable operational proof point is available.</p></div>
+              <div class="card"><h3>Layout</h3><p>Dense but calm. Use tables, metrics, and charts for investor confidence; use dashboard views for client proof.</p></div>
+              <div class="card"><h3>Brand roles</h3><p>Rebuttal carries the parent credibility. CigareX names the project. CigX is the compact product and interface mark.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="funding">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Funding Strategy</p>
+            <h2>Bootstrap proof, then raise into acceleration.</h2>
+          </div>
+          <p>The raise narrative should preserve optionality: prove Phase 1-2 economics locally, then use pre-seed to compress the Phase 3 and WasteOS timeline.</p>
+        </div>
+
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Track A: bootstrap to Month 6</h3>
+            <p>Founder capital, PMEGP, MSE SPICE, and CGTMSE-supported working capital fund early compliance setup, bin deployment, route proof, and initial processing.</p>
+            <div class="meta-row"><span class="tag green">No dilution</span><span class="tag">&#8377;5.5-8L grant pool</span></div>
+          </div>
+          <div class="card">
+            <h3>Track B: pre-seed Month 6-9</h3>
+            <p>Target &#8377;25-50L at &#8377;1.5-2.5Cr pre-money after T-Hub validation, revenue data, and verified compliance outputs.</p>
+            <div class="meta-row"><span class="tag amber">Phase 3 acceleration</span><span class="tag blue">WasteOS build</span></div>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;margin-top:18px">
+          <table class="compact-table">
+            <thead><tr><th>Capital source</th><th class="num">Amount</th><th>Timing</th><th>Use</th></tr></thead>
+            <tbody>
+              <tr><td>PMEGP Grant</td><td class="num">&#8377;1.08L</td><td>Month 1-2</td><td>Manufacturing unit subsidy.</td></tr>
+              <tr><td>MSE SPICE</td><td class="num">&#8377;70K</td><td>Month 1-3</td><td>Machinery/process assistance.</td></tr>
+              <tr><td>CGTMSE Loan Guarantee</td><td class="num">&#8377;3-5L</td><td>Month 1-2</td><td>Collateral-free working capital route.</td></tr>
+              <tr><td>T-Spark / TSIC</td><td class="num">&#8377;50K+</td><td>Month 4-6</td><td>Telangana sustainability startup support.</td></tr>
+              <tr><td>DST-NIDHI PRAYAS / BIRAC</td><td class="num">&#8377;10-25L+</td><td>Month 5-9</td><td>r-CA chemistry and prototype validation.</td></tr>
+              <tr><td>Pre-seed investors</td><td class="num">&#8377;25-50L</td><td>Month 6-9</td><td>Second vehicle, WasteOS, Phase 3, runway.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="risks">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Risk Register</p>
+            <h2>Clear gates make the plan more investable.</h2>
+          </div>
+          <p>The goal is not to hide risk. The goal is to show that each risk has a kill condition, mitigation, or fallback business line.</p>
+        </div>
+
+        <div class="grid cols-3">
+          <div class="card"><h3>r-CA chemistry fails</h3><p>Run three T-Works pilot batches before buying extrusion equipment. If yield is below 8% on two runs, stop Phase 3 and continue Phase 1-2.</p><div class="meta-row"><span class="tag coral">High</span></div></div>
+          <div class="card"><h3>Competitor enters Hyderabad</h3><p>Lock 12-month exclusivity into BWG contracts and use WasteOS reporting plus r-CA differentiation to deepen client switching costs.</p><div class="meta-row"><span class="tag coral">High</span></div></div>
+          <div class="card"><h3>Compliance delay</h3><p>Budget a compliance consultant in Month 1. Do not scale beyond early pilots without TSPCB and CPCB authorisation path documented.</p><div class="meta-row"><span class="tag coral">High</span></div></div>
+          <div class="card"><h3>Corporate sales cycles</h3><p>Start with mid-size corporate parks, F&B clusters, and facility managers where decisions move faster than large enterprise procurement.</p><div class="meta-row"><span class="tag amber">Medium</span></div></div>
+          <div class="card"><h3>Commodity price compression</h3><p>Blend commodity material sales with BWG fees, EPR credits, and SaaS revenue so margin does not depend on rPET price alone.</p><div class="meta-row"><span class="tag amber">Medium</span></div></div>
+          <div class="card"><h3>Founder bandwidth</h3><p>Keep SaaS beta light until the physical process is repeatable. First operational hire should reduce route and facility load.</p><div class="meta-row"><span class="tag amber">Medium</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sources">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Dossier Source Library</p>
+            <h2>The collective file set, unified.</h2>
+          </div>
+          <p>These are linked directly so the dossier can serve investors, clients, and founder reference work without losing the source material.</p>
+        </div>
+
+        <div class="doc-grid">
+          <a class="doc-link" href="Rebuttal_CigareX_plan.html"><strong>Rebuttal CigareX Plan</strong><span>Primary base deck website</span></a>
+          <a class="doc-link" href="Additional%20documents/cigx_business_plan.html"><strong>CigX Business Plan</strong><span>Detailed operating model</span></a>
+          <a class="doc-link" href="Additional%20documents/cigx_pet_pipeline_schematic.html"><strong>PET Pipeline Schematic</strong><span>Process demo module</span></a>
+          <a class="doc-link" href="Additional%20documents/CigaretteWastePlasticPellets.pdf"><strong>CB Plastic Pellets</strong><span>PDF source report</span></a>
+          <a class="doc-link" href="Additional%20documents/CigaretteWasteCelluloseFibre.pdf"><strong>CB Cellulose Fibre</strong><span>PDF source report</span></a>
+          <a class="doc-link" href="Additional%20documents/PlasticWasteRecycling.pdf"><strong>Plastic Waste Recycling</strong><span>PDF source report</span></a>
+          <a class="doc-link" href="Additional%20documents/rPetBottleRecycling.pdf"><strong>rPET Bottle Recycling</strong><span>PDF source report</span></a>
+          <a class="doc-link" href="Additional%20documents/3d%20printing%20filament%20from%20cellulose%20acetate.pdf"><strong>Cellulose Acetate Filament</strong><span>PDF technical source</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span><strong>Rebuttal / CigareX / CigX</strong> investor and client dossier. Built May 2026.</span>
+      <span>Financials are indicative projections from the supplied base plan and should be validated before formal investor circulation.</span>
+    </div>
+  </footer>
+
+  <script>
+    const INR = "\u20b9";
+    const revenueData = {
+      labels: ["Mo.3", "Mo.6", "Mo.9", "Mo.12"],
+      base: [0.73, 1.96, 2.93, 5.81],
+      phase3: [0, 0, 0, 0.60],
+      opex: [0.58, 1.22, 2.85, 5.25]
+    };
+    const mixData = [
+      ["BWG", 2.16, "#2f7d52"],
+      ["rPET", 2.20, "#256f91"],
+      ["PET scrap", 1.12, "#d49b32"],
+      ["CB", 0.72, "#8ebc7a"],
+      ["SaaS", 0.36, "#c45c3f"],
+      ["Other", 0.25, "#626a63"]
+    ];
+    const capexData = [
+      ["Phase 1", 10.0, "#2f7d52"],
+      ["Phase 2", 11.0, "#256f91"],
+      ["Phase 3", 4.83, "#d49b32"]
+    ];
+
+    function setupCanvas(canvas) {
+      const ctx = canvas.getContext("2d");
+      const ratio = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(320, Math.floor(rect.width * ratio));
+      canvas.height = Math.max(240, Math.floor(rect.height * ratio));
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      return { ctx, w: rect.width, h: rect.height };
+    }
+
+    function drawRevenue() {
+      const canvas = document.getElementById("revenueChart");
+      if (!canvas) return;
+      const { ctx, w, h } = setupCanvas(canvas);
+      ctx.clearRect(0, 0, w, h);
+      const pad = { l: 48, r: 18, t: 20, b: 48 };
+      const max = 7;
+      const plotW = w - pad.l - pad.r;
+      const plotH = h - pad.t - pad.b;
+      ctx.font = "11px Consolas, monospace";
+      ctx.strokeStyle = "#e4ded0";
+      ctx.fillStyle = "#626a63";
+      for (let i = 0; i <= 7; i++) {
+        const y = pad.t + plotH - (plotH * i / 7);
+        ctx.beginPath();
+        ctx.moveTo(pad.l, y);
+        ctx.lineTo(w - pad.r, y);
+        ctx.stroke();
+        ctx.fillText(INR + i + "L", 6, y + 4);
+      }
+      const group = plotW / revenueData.labels.length;
+      revenueData.labels.forEach((label, i) => {
+        const x = pad.l + group * i + group * 0.18;
+        const barW = Math.min(54, group * 0.22);
+        const baseH = plotH * (revenueData.base[i] / max);
+        const p3H = plotH * (revenueData.phase3[i] / max);
+        ctx.fillStyle = "#2f7d52";
+        ctx.fillRect(x, pad.t + plotH - baseH, barW, baseH);
+        ctx.fillStyle = "#d49b32";
+        if (p3H > 0) ctx.fillRect(x, pad.t + plotH - baseH - p3H, barW, p3H);
+        ctx.fillStyle = "#626a63";
+        ctx.fillText(label, x - 2, h - 18);
+        ctx.fillStyle = "#111613";
+        ctx.fillText(INR + (revenueData.base[i] + revenueData.phase3[i]).toFixed(2) + "L", x - 2, pad.t + plotH - baseH - p3H - 8);
+      });
+      ctx.strokeStyle = "#c45c3f";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      revenueData.opex.forEach((v, i) => {
+        const x = pad.l + group * i + group * 0.18 + Math.min(54, group * 0.22) / 2;
+        const y = pad.t + plotH - plotH * (v / max);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.fillStyle = "#2f7d52";
+      ctx.fillRect(pad.l, 4, 10, 10);
+      ctx.fillStyle = "#111613";
+      ctx.fillText("Base revenue", pad.l + 16, 13);
+      ctx.fillStyle = "#d49b32";
+      ctx.fillRect(pad.l + 128, 4, 10, 10);
+      ctx.fillStyle = "#111613";
+      ctx.fillText("Phase 3 upside", pad.l + 144, 13);
+      ctx.fillStyle = "#c45c3f";
+      ctx.fillRect(pad.l + 278, 7, 18, 3);
+      ctx.fillStyle = "#111613";
+      ctx.fillText("Opex", pad.l + 304, 13);
+    }
+
+    function drawDonut(id, data, suffix) {
+      const canvas = document.getElementById(id);
+      if (!canvas) return;
+      const { ctx, w, h } = setupCanvas(canvas);
+      ctx.clearRect(0, 0, w, h);
+      const cx = w * 0.36;
+      const cy = h * 0.48;
+      const r = Math.min(w, h) * 0.24;
+      const total = data.reduce((sum, d) => sum + d[1], 0);
+      let start = -Math.PI / 2;
+      data.forEach(d => {
+        const a = (d[1] / total) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, start + a);
+        ctx.closePath();
+        ctx.fillStyle = d[2];
+        ctx.fill();
+        start += a;
+      });
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 0.58, 0, Math.PI * 2);
+      ctx.fillStyle = "#fffefa";
+      ctx.fill();
+      ctx.fillStyle = "#111613";
+      ctx.font = "700 20px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(INR + total.toFixed(1) + suffix, cx, cy + 6);
+      ctx.textAlign = "left";
+      ctx.font = "11px Consolas, monospace";
+      data.forEach((d, i) => {
+        const y = 34 + i * 28;
+        const x = w * 0.68;
+        ctx.fillStyle = d[2];
+        ctx.fillRect(x, y - 9, 10, 10);
+        ctx.fillStyle = "#626a63";
+        ctx.fillText(d[0], x + 16, y);
+        ctx.fillStyle = "#111613";
+        ctx.fillText(INR + d[1].toFixed(2) + suffix, x + 16, y + 13);
+      });
+    }
+
+    function drawCharts() {
+      drawRevenue();
+      drawDonut("mixChart", mixData, "L");
+      drawDonut("capexChart", capexData, "L");
+    }
+
+    const clientProfiles = {
+      campus: { name: "HITEC Campus A", recovery: 0.86, saas: 2000 },
+      park: { name: "Financial District IT Park", recovery: 0.89, saas: 6000 },
+      chain: { name: "F&B Chain Cluster", recovery: 0.82, saas: 4000 }
+    };
+
+    let currentProfile = "campus";
+    const modules = { manifest: true, epr: true, brsr: true };
+
+    function moneyShort(v) {
+      if (v >= 100000) return INR + (v / 100000).toFixed(1) + "L";
+      if (v >= 1000) return INR + (v / 1000).toFixed(v >= 10000 ? 0 : 1) + "K";
+      return INR + Math.round(v);
+    }
+
+    function updateWasteOS() {
+      const volume = Number(document.getElementById("wasteVolume").value);
+      const profile = clientProfiles[currentProfile];
+      const activeCount = Object.values(modules).filter(Boolean).length;
+      const recovery = Math.round(volume * profile.recovery);
+      const eprValue = modules.epr ? volume * 1.5 : 0;
+      const saas = activeCount ? profile.saas : 0;
+      document.getElementById("volumeLabel").textContent = volume.toLocaleString("en-IN") + " kg/month";
+      document.getElementById("dashClient").textContent = profile.name;
+      document.getElementById("certClient").textContent = profile.name;
+      document.getElementById("metricVolume").textContent = (volume / 1000).toFixed(1) + "t";
+      document.getElementById("metricDiversion").textContent = Math.round(profile.recovery * 100) + "%";
+      document.getElementById("metricEpr").textContent = moneyShort(eprValue);
+      document.getElementById("metricSaas").textContent = moneyShort(saas);
+      document.getElementById("eventWeight").textContent = volume.toLocaleString("en-IN") + " kg logged on Legal Metrology scale.";
+      document.getElementById("certVolume").textContent = volume.toLocaleString("en-IN") + " kg";
+      document.getElementById("certRecovery").textContent = recovery.toLocaleString("en-IN") + " kg";
+      const outputs = [];
+      if (modules.manifest) outputs.push("Manifest");
+      if (modules.epr) outputs.push("EPR");
+      if (modules.brsr) outputs.push("BRSR");
+      document.getElementById("certOutputs").textContent = outputs.length ? outputs.join(" + ") : "Operational log only";
+      document.getElementById("eventPack").textContent = outputs.length ? outputs.join(", ") + " ready." : "Compliance modules inactive.";
+      document.getElementById("dashStatus").textContent = activeCount === 3 ? "Audit pack ready" : activeCount ? "Partial pack ready" : "Collection log only";
+    }
+
+    document.querySelectorAll("[data-client]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-client]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentProfile = btn.dataset.client;
+        updateWasteOS();
+      });
+    });
+
+    document.querySelectorAll("[data-module]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.module;
+        modules[key] = !modules[key];
+        btn.classList.toggle("on", modules[key]);
+        updateWasteOS();
+      });
+    });
+
+    document.getElementById("wasteVolume").addEventListener("input", updateWasteOS);
+    window.addEventListener("resize", () => window.requestAnimationFrame(drawCharts));
+    window.addEventListener("DOMContentLoaded", () => {
+      drawCharts();
+      updateWasteOS();
+    });
+  </script>
+</body>
+</html>

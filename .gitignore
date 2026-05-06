@@ -6,6 +6,9 @@ node_modules/
 # Build outputs (rebuilt on deploy)
 dist/
 build/
+.agent/
+.gemini/
+.gsd/
 
 # Bundled Node.js installations (not needed in repo)
 node-v*/

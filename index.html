@@ -133,19 +133,51 @@
       align-items: end;
       position: relative;
       overflow: hidden;
-      background: var(--carbon);
+      background: #0A3D2E;
       color: var(--white);
     }
 
     .hero-media {
       position: absolute;
       inset: 0;
-      background-image:
-        linear-gradient(90deg, rgba(17, 22, 19, 0.94) 0%, rgba(17, 22, 19, 0.78) 38%, rgba(17, 22, 19, 0.22) 100%),
-        url("assets/cigx-hero.png");
-      background-size: cover;
-      background-position: center;
-      transform: scale(1.01);
+      background:
+        linear-gradient(180deg,
+          #E53E1A 0%,
+          #D4571F 8%,
+          #C46A24 14%,
+          #B07D2A 20%,
+          #8B4513 32%,
+          #5A3A1A 42%,
+          #2D5E3A 55%,
+          #155A42 68%,
+          #0A3D2E 85%,
+          #071F17 100%
+        );
+    }
+
+    /* Subtle noise texture overlay */
+    .hero-media::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 256px 256px;
+      opacity: 0.4;
+      mix-blend-mode: overlay;
+    }
+
+    /* Ember glow at top */
+    .hero-media::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: 30%;
+      width: 60%;
+      height: 50%;
+      background: radial-gradient(ellipse, rgba(229, 62, 26, 0.25) 0%, transparent 70%);
+      filter: blur(60px);
+      pointer-events: none;
     }
 
     .hero-inner {
@@ -811,12 +843,6 @@
 
     @media (max-width: 620px) {
       .hero { min-height: 76vh; }
-      .hero-media {
-        background-image:
-          linear-gradient(90deg, rgba(17, 22, 19, 0.94) 0%, rgba(17, 22, 19, 0.86) 58%, rgba(17, 22, 19, 0.58) 100%),
-          url("assets/cigx-hero.png");
-        background-position: 62% center;
-      }
       .hero-inner { padding: 52px 0 42px; }
       .hero-strip, .cols-2, .cols-3, .cols-4, .process, .doc-grid, .dash-metrics, .swatches { grid-template-columns: 1fr; }
       .section { padding: 62px 0; }
@@ -826,8 +852,93 @@
       .print-btn { display: none; }
     }
 
+    /* PAGE SWITCHING (SPA) */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* TAB NAV OVERRIDE — forest green bar */
+    .topbar {
+      background: var(--carbon);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .topbar .brand-name span:last-child { color: rgba(255,254,250,0.5); }
+    .nav a, .nav button.tab-btn {
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 8px 11px;
+      color: rgba(255,254,250,0.55);
+      background: transparent;
+      font: 700 11px/1 var(--mono);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .nav button.tab-btn { border: none; }
+    .nav a:hover, .nav button.tab-btn:hover {
+      color: #fff;
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.1);
+    }
+    .nav button.tab-btn.active {
+      color: var(--carbon);
+      background: var(--green-2);
+    }
+    .print-btn {
+      color: var(--carbon);
+      background: var(--green-2);
+      border: none;
+    }
+
+    /* SUB-NAV (Projects, Strategy) */
+    .sub-nav {
+      display: none;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 0 28px;
+      gap: 0;
+    }
+    .sub-nav.show { display: flex; }
+    .sub-nav button {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 18px;
+      font: 500 12px/1 var(--font);
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sub-nav button:hover { color: var(--ink); }
+    .sub-nav button.active {
+      color: var(--ink);
+      border-bottom-color: var(--green);
+      font-weight: 700;
+    }
+    /* Colored dot indicators (no emoji) */
+    .dot {
+      display: inline-block;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-cb { background: var(--green); }
+    .dot-pet { background: var(--cobalt); }
+    .dot-hybrid { background: var(--amber); }
+    .dot-fund { background: var(--green); }
+    .dot-risk { background: var(--coral); }
+
+    /* PROJECT/STRATEGY SECTIONS */
+    .proj-section { display: none; }
+    .proj-section.active { display: block; }
+
     @media print {
-      .topbar, .hero-actions, .demo-controls, .print-btn { display: none !important; }
+      .topbar, .hero-actions, .demo-controls, .print-btn, .sub-nav { display: none !important; }
+      .page { display: block !important; }
       .hero { min-height: auto; color: var(--ink); background: var(--paper); }
       .hero-media { opacity: 0.18; }
       .hero-inner { padding: 42px 0; }
@@ -838,36 +949,50 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand-lockup" href="#top" aria-label="Rebuttal CigareX dossier home">
+    <a class="brand-lockup" href="#" onclick="showTab('home');return false" aria-label="Rebuttal CigareX dossier home">
       <div class="mark">Cg</div>
       <div class="brand-name">
         <span>Rebuttal / CigX</span>
         <span>Investor dossier</span>
       </div>
     </a>
-    <nav class="nav" aria-label="Dossier sections">
-      <a href="#thesis">Thesis</a>
-      <a href="#model">Model</a>
-      <a href="#financials">Financials</a>
-      <a href="#wasteos">WasteOS</a>
-      <a href="#design">Design</a>
-      <a href="#funding">Funding</a>
-      <a href="#sources">Sources</a>
+    <nav class="nav" aria-label="Dossier tabs">
+      <button class="tab-btn active" onclick="showTab('home')" data-tab="home">Home</button>
+      <button class="tab-btn" onclick="showTab('projects')" data-tab="projects">Projects</button>
+      <button class="tab-btn" onclick="showTab('methodology')" data-tab="methodology">Methodology</button>
+      <button class="tab-btn" onclick="showTab('wasteos')" data-tab="wasteos">WasteOS</button>
+      <button class="tab-btn" onclick="showTab('strategy')" data-tab="strategy">Strategy</button>
     </nav>
     <button class="print-btn" type="button" onclick="window.print()">Print / PDF</button>
   </header>
 
+  <!-- Sub-nav: Projects -->
+  <div class="sub-nav" id="sub-nav-projects">
+    <button class="active" onclick="showSubPage('proj','cb',this)"><span class="dot dot-cb"></span> CB Pellets Unit</button>
+    <button onclick="showSubPage('proj','pet',this)"><span class="dot dot-pet"></span> PET Recycling Unit</button>
+    <button onclick="showSubPage('proj','hybrid',this)"><span class="dot dot-hybrid"></span> Hybrid Plan</button>
+  </div>
+
+  <!-- Sub-nav: Strategy -->
+  <div class="sub-nav" id="sub-nav-strategy">
+    <button class="active" onclick="showSubPage('strat','funding',this)"><span class="dot dot-fund"></span> Funding</button>
+    <button onclick="showSubPage('strat','risks',this)"><span class="dot dot-risk"></span> Risk Register</button>
+  </div>
+
   <main id="top">
+
+  <!-- ===== PAGE: HOME ===== -->
+  <div class="page active" id="page-home">
     <section class="hero" aria-label="CigareX hero">
       <div class="hero-media" aria-hidden="true"></div>
       <div class="hero-inner">
-        <p class="eyebrow">Parent company: Rebuttal / Project: CigareX / Brand: CigX</p>
-        <h1>Verified waste upcycling for corporate India.</h1>
-        <p class="hero-sub">CigareX turns cigarette butts and PET bottles from Hyderabad corporate campuses into recycled materials, compliance certificates, and WasteOS audit data. Physical operations create the data moat; the data layer creates recurring enterprise value.</p>
+        <p class="eyebrow">Rebuttal · CigareX Division · Hyderabad · 2025–2026</p>
+        <h1>From <em style="color:#E8B86D;font-style:italic">Butts &amp; Bottles</em><br>to Premium Materials.</h1>
+        <p class="hero-sub">India's first vertically integrated cigarette butt and PET upcycling company &mdash; converting the world's most littered item into premium 3D printing filament, rPET flakes, and ESG compliance data for corporate India.</p>
         <div class="hero-actions">
-          <a class="action primary" href="#financials">View financials</a>
-          <a class="action" href="#wasteos">Open WasteOS demo</a>
-          <a class="action" href="Rebuttal_CigareX_plan.html">Base plan</a>
+          <a class="action primary" href="#" onclick="document.getElementById('financials').scrollIntoView({behavior:'smooth'});return false">View financials</a>
+          <a class="action" href="#" onclick="showTab('wasteos');return false">Open WasteOS</a>
+          <a class="action" href="#" onclick="showTab('methodology');return false">Methodology</a>
         </div>
       </div>
     </section>
@@ -878,6 +1003,49 @@
       <div class="stat"><strong>&#8377;56K</strong><span>Month 12 base monthly net after full opex</span></div>
       <div class="stat"><strong>8 streams</strong><span>Physical, certificate, material, and SaaS revenue</span></div>
     </div>
+
+    <!-- AT A GLANCE -->
+    <section class="section" id="glance">
+      <div class="wrap">
+        <p class="eyebrow">At a Glance</p>
+        <h2>The Business in Numbers</h2>
+        <p style="color:var(--muted);max-width:640px;margin-bottom:22px">Updated May 2026. All figures reflect current market pricing and revised vendor quotes. <strong>Rebuttal</strong> is the parent company. <strong>CigareX</strong> is the waste upcycling solution. <strong>CigX</strong> is the collection bin program.</p>
+        <div class="grid cols-4">
+          <div class="card" style="border-top:3px solid var(--green)">
+            <strong style="font-size:28px;letter-spacing:-0.03em;line-height:1">&#8377;36L</strong>
+            <p style="margin-top:6px;color:var(--muted);font-size:12px">Total Project Capex (Hybrid)</p>
+          </div>
+          <div class="card" style="border-top:3px solid var(--amber)">
+            <strong style="font-size:28px;letter-spacing:-0.03em;line-height:1">&#8377;3.5L</strong>
+            <p style="margin-top:6px;color:var(--muted);font-size:12px">Target Monthly Revenue (Mo. 12)</p>
+          </div>
+          <div class="card" style="border-top:3px solid var(--green)">
+            <strong style="font-size:28px;letter-spacing:-0.03em;line-height:1">8.4%</strong>
+            <p style="margin-top:6px;color:var(--muted);font-size:12px">India rPET Market CAGR (2026–33)</p>
+          </div>
+          <div class="card" style="border-top:3px solid var(--coral)">
+            <strong style="font-size:28px;letter-spacing:-0.03em;line-height:1">100B</strong>
+            <p style="margin-top:6px;color:var(--muted);font-size:12px">Cigarette Butts in India/Year</p>
+          </div>
+          <div class="card" style="border-top:3px solid var(--green)">
+            <strong style="font-size:28px;letter-spacing:-0.03em;line-height:1">60×</strong>
+            <p style="margin-top:6px;color:var(--muted);font-size:12px">Value Uplift: Butt → Filament</p>
+          </div>
+          <div class="card" style="border-top:3px solid var(--amber)">
+            <strong style="font-size:28px;letter-spacing:-0.03em;line-height:1">26%</strong>
+            <p style="margin-top:6px;color:var(--muted);font-size:12px">Break-Even Capacity (CB Unit)</p>
+          </div>
+          <div class="card" style="border-top:3px solid var(--cobalt)">
+            <strong style="font-size:28px;letter-spacing:-0.03em;line-height:1">3</strong>
+            <p style="margin-top:6px;color:var(--muted);font-size:12px">Revenue Streams Active at Scale</p>
+          </div>
+          <div class="card" style="border-top:3px solid var(--green)">
+            <strong style="font-size:28px;letter-spacing:-0.03em;line-height:1">10</strong>
+            <p style="margin-top:6px;color:var(--muted);font-size:12px">Total Employment (Both Units)</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section class="section" id="thesis">
       <div class="wrap">
@@ -950,6 +1118,92 @@
             <p>Months 8-14, only after chemistry validation. Target 1.75mm r-CA composite filament at &#8377;3,000+ per spool.</p>
             <div class="meta-row"><span class="tag amber">Capex &#8377;4.83L</span><span class="tag coral">Kill gate: yield &lt;8%</span></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARKET CONTEXT -->
+    <section class="section" id="market">
+      <div class="wrap">
+        <p class="eyebrow">Market Intelligence · Updated May 2026</p>
+        <h2>Why This, Why Now</h2>
+        <p style="color:var(--muted);max-width:640px;margin-bottom:22px">Current market data validates all three revenue streams. Key data points cross-referenced from IndiaMart vendor quotes, IMARC commodity pricing (Q3 2025), and regulatory updates.</p>
+
+        <div class="grid cols-2">
+          <div>
+            <h3 style="margin-bottom:12px">Cigarette Butt Problem — India</h3>
+            <div style="display:grid;gap:10px">
+              <div style="display:flex;align-items:center;gap:10px">
+                <span style="width:120px;flex-shrink:0;font-size:12px;color:var(--muted)">Butts/year</span>
+                <div style="flex:1;height:10px;background:var(--paper-2);border-radius:5px;overflow:hidden"><div style="width:90%;height:100%;background:var(--green);border-radius:5px"></div></div>
+                <span style="width:70px;text-align:right;font:600 12px var(--mono);color:var(--green)">~100 Bn</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <span style="width:120px;flex-shrink:0;font-size:12px;color:var(--muted)">Formally collected</span>
+                <div style="flex:1;height:10px;background:var(--paper-2);border-radius:5px;overflow:hidden"><div style="width:10%;height:100%;background:var(--coral);border-radius:5px"></div></div>
+                <span style="width:70px;text-align:right;font:600 12px var(--mono);color:var(--coral)">&lt;5%</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <span style="width:120px;flex-shrink:0;font-size:12px;color:var(--muted)">CA content/filter</span>
+                <div style="flex:1;height:10px;background:var(--paper-2);border-radius:5px;overflow:hidden"><div style="width:55%;height:100%;background:var(--amber);border-radius:5px"></div></div>
+                <span style="width:70px;text-align:right;font:600 12px var(--mono);color:var(--amber)">~55%</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <span style="width:120px;flex-shrink:0;font-size:12px;color:var(--muted)">Time to degrade</span>
+                <div style="flex:1;height:10px;background:var(--paper-2);border-radius:5px;overflow:hidden"><div style="width:80%;height:100%;background:#7A4A0A;border-radius:5px"></div></div>
+                <span style="width:70px;text-align:right;font:600 12px var(--mono);color:#7A4A0A">&gt;10 yrs</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 style="margin-bottom:12px">rPET Market — India 2025</h3>
+            <div style="display:grid;gap:10px">
+              <div style="display:flex;align-items:center;gap:10px">
+                <span style="width:120px;flex-shrink:0;font-size:12px;color:var(--muted)">Market revenue</span>
+                <div style="flex:1;height:10px;background:var(--paper-2);border-radius:5px;overflow:hidden"><div style="width:75%;height:100%;background:var(--green);border-radius:5px"></div></div>
+                <span style="width:70px;text-align:right;font:600 12px var(--mono);color:var(--green)">$1.58 Bn</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <span style="width:120px;flex-shrink:0;font-size:12px;color:var(--muted)">CAGR (2026–33)</span>
+                <div style="flex:1;height:10px;background:var(--paper-2);border-radius:5px;overflow:hidden"><div style="width:50%;height:100%;background:var(--amber);border-radius:5px"></div></div>
+                <span style="width:70px;text-align:right;font:600 12px var(--mono);color:var(--amber)">8.4%</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <span style="width:120px;flex-shrink:0;font-size:12px;color:var(--muted)">PET recycled</span>
+                <div style="flex:1;height:10px;background:var(--paper-2);border-radius:5px;overflow:hidden"><div style="width:70%;height:100%;background:var(--green);border-radius:5px"></div></div>
+                <span style="width:70px;text-align:right;font:600 12px var(--mono);color:var(--green)">~70%</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <span style="width:120px;flex-shrink:0;font-size:12px;color:var(--muted)">rPET price (Q3 25)</span>
+                <div style="flex:1;height:10px;background:var(--paper-2);border-radius:5px;overflow:hidden"><div style="width:60%;height:100%;background:var(--cobalt);border-radius:5px"></div></div>
+                <span style="width:70px;text-align:right;font:600 12px var(--mono);color:var(--cobalt)">$795/MT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COMMODITY TABLE -->
+        <h3 style="margin-top:28px;margin-bottom:12px">Live Commodity Price References — May 2026</h3>
+        <div style="overflow-x:auto">
+          <table class="compact-table">
+            <thead>
+              <tr><th>Material</th><th class="num">Buy (&#8377;/kg)</th><th class="num">Sell (&#8377;/kg)</th><th>Margin</th><th>Source / Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Raw PET scrap (post-consumer)</td><td class="num">14–20</td><td class="num">28–35</td><td><span class="tag green">+80–150%</span></td><td>Kabadiwallah → Trader. TSPCB manifest adds &#8377;5–10 premium.</td></tr>
+              <tr><td>Food-grade rPET flakes (washed)</td><td class="num">—</td><td class="num">55–70</td><td><span class="tag green">2.5–3× raw</span></td><td>Banyan Nation / premium buyers. &#8377;61/kg IndiaMart ask.</td></tr>
+              <tr><td>Cigarette butts (collected)</td><td class="num">0–25</td><td class="num">—</td><td><span class="tag green">Near-zero RM</span></td><td>BWG model: corporates PAY CigareX to collect.</td></tr>
+              <tr><td>Cellulose acetate fibre (from CB)</td><td class="num">—</td><td class="num">350–500</td><td><span class="tag green">High value</span></td><td>Cushion fill, soft toys, composite.</td></tr>
+              <tr><td>CA pellets (from CB filter)</td><td class="num">—</td><td class="num">80–110</td><td><span class="tag amber">Moderate</span></td><td>Decking, piping, plastic furniture.</td></tr>
+              <tr><td><strong>r-CA composite filament (Phase 3)</strong></td><td class="num">—</td><td class="num"><strong>3,000+/spool</strong></td><td><span class="tag green">60× raw input</span></td><td>1 kg spool. 3D printing market. T-Works validated.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- REGULATORY TAILWIND -->
+        <div class="finance-note" style="margin-top:18px;border-left:3px solid var(--green);border-style:solid;border-width:1px 1px 1px 3px">
+          <strong>Regulatory Tailwind</strong>
+          SWM Rules 2026 now mandate corporate facilities to demonstrate documented waste diversion. SEBI BRSR reporting (mandatory for top 1,000 listed companies from FY2023) requires auditable waste data. CPCB EPR obligations create a paid market for plastic waste offset certificates. All three create structural demand for CigareX's compliance-as-a-service offering.
         </div>
       </div>
     </section>
@@ -1208,16 +1462,451 @@
         </div>
       </div>
     </section>
+  </div><!-- /page-home -->
+
+  <!-- ===== PAGE: PROJECTS ===== -->
+  <div class="page" id="page-projects">
+    <div class="proj-section active" id="proj-cb">
+      <section class="section">
+        <div class="wrap">
+          <p class="eyebrow">Project Report 01 · Updated May 2026</p>
+          <h2>Cigarette Waste Plastic Pellets &amp; Cellulose Fibre Manufacturing Unit</h2>
+          <p>A pre-feasibility study for a standalone cigarette butt processing facility. Updated machinery costs sourced from live IndiaMart vendor quotes. Financial projections revised for 2025–26 input cost inflation (~18% on machinery, ~12% on labour).</p>
+
+          <div class="grid cols-4" style="margin-top:18px;margin-bottom:18px">
+            <div class="card" style="border-top:3px solid var(--green)"><strong style="font-size:24px">&#8377;19.5L</strong><p style="margin-top:4px;color:var(--muted);font-size:12px">Total Project Cost (2025)</p></div>
+            <div class="card" style="border-top:3px solid var(--amber)"><strong style="font-size:24px">38%</strong><p style="margin-top:4px;color:var(--muted);font-size:12px">Break-Even Capacity</p></div>
+            <div class="card" style="border-top:3px solid var(--cobalt)"><strong style="font-size:24px">3.92</strong><p style="margin-top:4px;color:var(--muted);font-size:12px">Avg. DSCR (5 Years)</p></div>
+            <div class="card" style="border-top:3px solid var(--green)"><strong style="font-size:24px">10</strong><p style="margin-top:4px;color:var(--muted);font-size:12px">Total Employment</p></div>
+          </div>
+
+          <!-- PRODUCTS -->
+          <h3>What Is Produced</h3>
+          <div class="grid cols-3" style="margin-top:12px">
+            <div class="card"><h3>Cellulose Acetate Fibre</h3><p>Opened and carded fibre for cushions, soft toys, mattresses. Selling price: &#8377;350–500/kg.</p><div class="meta-row"><span class="tag green">High value</span></div></div>
+            <div class="card"><h3>Plastic Pellets (CA-based)</h3><p>Extruded pellets with PP/PE for decking, piping, containers, ashtrays. Selling price: &#8377;80–110/kg.</p><div class="meta-row"><span class="tag amber">Moderate</span></div></div>
+            <div class="card"><h3>Organic Compost</h3><p>Residual tobacco composted as organic fertiliser at &#8377;15–25/kg. Ensures zero-waste processing.</p><div class="meta-row"><span class="tag">By-product</span></div></div>
+          </div>
+
+          <!-- PROCESS -->
+          <h3 style="margin-top:28px">Manufacturing Process</h3>
+          <div class="process" style="margin-top:12px">
+            <div class="step"><b>01</b><h3>Collection</h3><p>Collect cigarette butts from offices, streets, and hospitality venues via the CigX program — branded bins at corporate campuses.</p></div>
+            <div class="step"><b>02</b><h3>Segregation</h3><p>Manual separation with gloves, masks, thread cutters. Three streams: cellulose acetate filter, paper covering, residual tobacco.</p></div>
+            <div class="step"><b>03</b><h3>Shredding</h3><p>Industrial shredder reduces cellulose acetate to small fragments for chemical treatment.</p></div>
+            <div class="step"><b>04</b><h3>Chemical Treatment</h3><p>24–36 hrs biodegradable chemical treatment neutralises contaminants. Centrifugal drying removes moisture.</p></div>
+            <div class="step"><b>05</b><h3>Fibre / Extrusion</h3><p>Fibre: carding machine opens into fill material. Pellets: pelletizing extruder forms composite pellets with PP/PE blend.</p></div>
+            <div class="step"><b>06</b><h3>QC &amp; Packaging</h3><p>Final quality check, bagging, and dispatch. Fibre in bales; pellets in HDPE sacks (25–50 kg).</p></div>
+          </div>
+
+          <!-- MACHINERY SUMMARY -->
+          <h3 style="margin-top:28px">Selected Machinery — Cost Summary (2025)</h3>
+          <div style="overflow-x:auto;margin-top:12px">
+            <table class="compact-table">
+              <thead><tr><th>Equipment</th><th>Qty</th><th class="num">Unit Cost (&#8377;)</th><th class="num">Total (&#8377;)</th><th>Selected Vendor</th></tr></thead>
+              <tbody>
+                <tr><td>Fiber Cleaning Machine</td><td>1</td><td class="num">1,20,000</td><td class="num">1,20,000</td><td>Local fabrication, Balanagar</td></tr>
+                <tr><td>Centrifugal Dryer (28")</td><td>1</td><td class="num">1,80,000</td><td class="num">1,80,000</td><td>Kaichen Industries, Gujarat</td></tr>
+                <tr><td>Industrial Shredder (150 kg/hr)</td><td>1</td><td class="num">2,23,000</td><td class="num">2,23,000</td><td>Shreeji Extrusion, Ahmedabad</td></tr>
+                <tr><td>Pelletizing Extruder (100 kg/hr)</td><td>1</td><td class="num">9,60,000</td><td class="num">9,60,000</td><td>Heaven Extrusions, Ahmedabad</td></tr>
+                <tr><td>Weighing Machine (300 kg)</td><td>1</td><td class="num">35,000</td><td class="num">35,000</td><td>Fairbanks / local</td></tr>
+                <tr><td>Conveyors (2× belt)</td><td>2</td><td class="num">40,000</td><td class="num">80,000</td><td>Local fabrication</td></tr>
+                <tr><td><strong>Total Machinery</strong></td><td></td><td></td><td class="num"><strong>&#8377;15,98,000</strong></td><td>+GST/transport included</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- P&L -->
+          <h3 style="margin-top:28px">Projected Profitability (&#8377; Lakhs) — 5 Years</h3>
+          <div class="finance-note" style="margin-bottom:12px"><strong>Key Assumptions</strong> Pellets sell price: &#8377;95/kg. Raw material: &#8377;20/kg avg. Electricity: &#8377;9/unit. Labour +15% from original. Rent: &#8377;25K/month. Year 1 at 55% capacity, +5%/year.</div>
+          <div style="overflow-x:auto">
+            <table class="compact-table">
+              <thead><tr><th>Particulars</th><th class="num">Yr 1 (55%)</th><th class="num">Yr 2 (60%)</th><th class="num">Yr 3 (65%)</th><th class="num">Yr 4 (70%)</th><th class="num">Yr 5 (75%)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Total Sales</strong></td><td class="num"><strong>68.42</strong></td><td class="num"><strong>80.36</strong></td><td class="num"><strong>91.28</strong></td><td class="num"><strong>102.90</strong></td><td class="num"><strong>116.32</strong></td></tr>
+                <tr><td>Cost of Sales</td><td class="num">52.30</td><td class="num">59.65</td><td class="num">67.17</td><td class="num">75.21</td><td class="num">84.15</td></tr>
+                <tr><td><strong>Gross Profit</strong></td><td class="num"><strong>16.12</strong></td><td class="num"><strong>20.71</strong></td><td class="num"><strong>24.11</strong></td><td class="num"><strong>27.69</strong></td><td class="num"><strong>32.17</strong></td></tr>
+                <tr><td style="color:var(--muted)">GP Margin %</td><td class="num">23.6%</td><td class="num">25.8%</td><td class="num">26.4%</td><td class="num">26.9%</td><td class="num">27.7%</td></tr>
+                <tr><td>Net Profit (Before Tax)</td><td class="num">4.31</td><td class="num">7.47</td><td class="num">9.62</td><td class="num">11.87</td><td class="num">14.27</td></tr>
+                <tr><td><strong>Profit After Tax</strong></td><td class="num"><strong>4.23</strong></td><td class="num"><strong>6.98</strong></td><td class="num"><strong>8.71</strong></td><td class="num"><strong>10.88</strong></td><td class="num"><strong>12.18</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="color:var(--muted);font-size:12px;margin-top:8px">* Updated from SAMADHAN 2022–23 report. Machinery costs +18%, electricity ₹8→₹9/unit, labour +15%.</p>
+        </div>
+      </section>
+    </div>
+    <div class="proj-section" id="proj-pet">
+      <section class="section">
+        <div class="wrap">
+          <p class="eyebrow">Project Report 02 · Updated May 2026</p>
+          <h2>rPET Bottle Recycling Unit — Washed Flakes Production</h2>
+          <p>Pre-feasibility for a 1,600 kg/day rPET flake production unit. All financials updated for 2025–26 market conditions: rPET price at &#8377;65,000/ton (vs &#8377;48,000 in 2022), raw material scrap at &#8377;35,000/ton, electricity at &#8377;10/unit.</p>
+
+          <div class="grid cols-4" style="margin-top:18px;margin-bottom:18px">
+            <div class="card" style="border-top:3px solid var(--cobalt)"><strong style="font-size:24px">&#8377;42L</strong><p style="margin-top:4px;color:var(--muted);font-size:12px">Total Project Cost (2025)</p></div>
+            <div class="card" style="border-top:3px solid var(--amber)"><strong style="font-size:24px">26%</strong><p style="margin-top:4px;color:var(--muted);font-size:12px">Break-Even Capacity</p></div>
+            <div class="card" style="border-top:3px solid var(--cobalt)"><strong style="font-size:24px">2.90</strong><p style="margin-top:4px;color:var(--muted);font-size:12px">Average DSCR (5 Yrs)</p></div>
+            <div class="card" style="border-top:3px solid var(--green)"><strong style="font-size:24px">480 MT</strong><p style="margin-top:4px;color:var(--muted);font-size:12px">Annual Capacity</p></div>
+          </div>
+
+          <!-- MARKET -->
+          <div class="finance-note" style="margin-bottom:18px;border-left:3px solid var(--cobalt);border-style:solid;border-width:1px 1px 1px 3px">
+            <strong>Market Context</strong>
+            India's recycled PET flakes market: USD 1.58 billion in 2025, projected USD 3.13 billion by 2033 at 8.4% CAGR. ~70% of PET waste is already reprocessed but corporate demand for TSPCB-certified, provenance-tracked rPET is sharply underserved. RIL increased PET prices by &#8377;2,000/MT in May 2026.
+          </div>
+
+          <!-- VALUE CHAIN -->
+          <h3>PET Recycling Value Chain — Price at Each Node (2025)</h3>
+          <div style="overflow-x:auto;margin:12px 0 22px">
+            <div style="display:flex;align-items:stretch;gap:0;min-width:600px">
+              <div class="card" style="flex:1;text-align:center"><h3 style="font-size:11px;color:var(--muted)">Waste Collector</h3><strong style="color:var(--green)">&#8377;14–18/kg</strong></div>
+              <div style="display:grid;place-items:center;padding:0 6px;color:var(--muted)">→</div>
+              <div class="card" style="flex:1;text-align:center"><h3 style="font-size:11px;color:var(--muted)">Kabadiwallah</h3><strong style="color:var(--amber)">&#8377;22–26/kg</strong></div>
+              <div style="display:grid;place-items:center;padding:0 6px;color:var(--muted)">→</div>
+              <div class="card" style="flex:1;text-align:center"><h3 style="font-size:11px;color:var(--muted)">Trader / Baler</h3><strong style="color:var(--amber)">&#8377;32–38/kg</strong></div>
+              <div style="display:grid;place-items:center;padding:0 6px;color:var(--muted)">→</div>
+              <div class="card" style="flex:1;text-align:center;border-top:3px solid var(--green)"><h3 style="font-size:11px;color:var(--green)">CigareX Recycler</h3><strong style="color:var(--green)">&#8377;55–70/kg</strong></div>
+              <div style="display:grid;place-items:center;padding:0 6px;color:var(--muted)">→</div>
+              <div class="card" style="flex:1;text-align:center"><h3 style="font-size:11px;color:var(--muted)">Manufacturer</h3><strong>&#8377;90–120/kg</strong></div>
+            </div>
+          </div>
+
+          <!-- PROCESS -->
+          <h3>5-Step rPET Production Process</h3>
+          <div class="process" style="margin-top:12px">
+            <div class="step"><b>01</b><h3>Collect &amp; Receive</h3><p>PET bottles from corporate campuses, restaurants, kiosks, MSW. TSPCB manifest generated per batch.</p></div>
+            <div class="step"><b>02</b><h3>Manual Sorting</h3><p>Colour segregation, metal/PVC removal. Target input purity: ≥85%. PVC contamination is critical.</p></div>
+            <div class="step"><b>03</b><h3>Shredding</h3><p>Single-shaft shredder, 100–200 kg/hr. Output: 80mm PET chips. Quality-critical purchase.</p></div>
+            <div class="step"><b>04</b><h3>Float Separation</h3><p>PET sinks (1.38 g/cm³), PP floats (0.90 g/cm³). No chemicals. PET recovery ≥97%.</p></div>
+            <div class="step"><b>05</b><h3>Wash &amp; Dry</h3><p>Cold/hot wash + centrifugal + thermal drying. Target moisture ≤1%. Output: washed flakes ≥95% purity.</p></div>
+          </div>
+
+          <!-- MACHINERY -->
+          <h3 style="margin-top:28px">Selected Equipment — rPET Line Cost (2025)</h3>
+          <div style="overflow-x:auto;margin-top:12px">
+            <table class="compact-table">
+              <thead><tr><th>Equipment</th><th>Qty</th><th class="num">Cost (&#8377;)</th><th>Vendor / Notes</th></tr></thead>
+              <tbody>
+                <tr><td>Bale Opener</td><td>1</td><td class="num">1,20,000</td><td>Local fabrication</td></tr>
+                <tr><td>Sorting Belt + Metal Detector</td><td>1</td><td class="num">1,50,000</td><td>Thermo Scientific detector</td></tr>
+                <tr><td>Wet Granulator / Shredder</td><td>1</td><td class="num">1,90,000</td><td>Ashoka Thermal, Sonipat</td></tr>
+                <tr><td>Hot Steam Washer</td><td>1</td><td class="num">2,50,000</td><td>Numax Engineering, Rajkot</td></tr>
+                <tr><td>Thermal Hot-Air Dryer</td><td>1</td><td class="num">2,80,000</td><td>Panchal Plastic, Ahmedabad</td></tr>
+                <tr><td>Centrifugal Dryer</td><td>1</td><td class="num">1,80,000</td><td>Kaichen Industries</td></tr>
+                <tr><td>Water Filtration / ETP</td><td>1</td><td class="num">1,40,000</td><td>Local ETP unit</td></tr>
+                <tr><td><strong>Total Machinery</strong></td><td></td><td class="num"><strong>&#8377;17,57,000</strong></td><td>≈₹20L incl. civil work</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- P&L -->
+          <h3 style="margin-top:28px">Projected Profitability (&#8377; Lakhs) — 5 Years</h3>
+          <div class="finance-note" style="margin-bottom:12px"><strong>Key Assumptions</strong> rPET sell price: &#8377;65,000/ton. Raw PET scrap: &#8377;35,000/ton. Electricity: &#8377;10/unit. Annual capacity: 480 tons. Year 1 at 50%. Price escalation: 10% p.a.</div>
+          <div style="overflow-x:auto">
+            <table class="compact-table">
+              <thead><tr><th>Particulars</th><th class="num">Yr 1 (50%)</th><th class="num">Yr 2 (60%)</th><th class="num">Yr 3 (70%)</th><th class="num">Yr 4 (80%)</th><th class="num">Yr 5 (90%)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Gross Sales</strong></td><td class="num"><strong>148.20</strong></td><td class="num"><strong>204.49</strong></td><td class="num"><strong>262.69</strong></td><td class="num"><strong>330.49</strong></td><td class="num"><strong>408.71</strong></td></tr>
+                <tr><td>Cost of Sales</td><td class="num">109.52</td><td class="num">145.26</td><td class="num">182.35</td><td class="num">224.91</td><td class="num">274.30</td></tr>
+                <tr><td><strong>Gross Profit</strong></td><td class="num"><strong>38.68</strong></td><td class="num"><strong>59.23</strong></td><td class="num"><strong>80.34</strong></td><td class="num"><strong>105.58</strong></td><td class="num"><strong>134.41</strong></td></tr>
+                <tr><td style="color:var(--muted)">GP Margin %</td><td class="num">26.1%</td><td class="num">29.0%</td><td class="num">30.6%</td><td class="num">31.9%</td><td class="num">32.9%</td></tr>
+                <tr><td>Net Profit (Before Tax)</td><td class="num">22.40</td><td class="num">37.44</td><td class="num">53.87</td><td class="num">74.56</td><td class="num">96.34</td></tr>
+                <tr><td><strong>Profit After Tax</strong></td><td class="num"><strong>20.70</strong></td><td class="num"><strong>35.16</strong></td><td class="num"><strong>49.60</strong></td><td class="num"><strong>67.69</strong></td><td class="num"><strong>86.86</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="color:var(--muted);font-size:12px;margin-top:8px">* Revenue higher than 2022 SAMADHAN due to rPET sell price update (₹48K→₹65K/ton). Validated by IndiaMart ask ₹61/kg and IMARC India Q3 2025 = $795/MT.</p>
+        </div>
+      </section>
+    </div>
+    <div class="proj-section" id="proj-hybrid">
+      <section class="section">
+        <div class="wrap">
+          <p class="eyebrow">Project Report 03 · Rebuttal | CigareX Hybrid · Master Plan · Updated May 2026</p>
+          <h2>Rebuttal | CigareX — Integrated Cigarette Butt &amp; PET Upcycling Company</h2>
+          <p>The hybridised business plan combines CB collection, PET processing, and r-CA filament production into a single vertically integrated HITEC City operation with shared logistics, one TSPCB licence, and a SaaS compliance layer.</p>
+
+          <div class="grid cols-4" style="margin-top:18px;margin-bottom:18px">
+            <div class="card" style="border-top:3px solid var(--amber)"><strong style="font-size:24px">&#8377;8–18L</strong><p style="margin-top:4px;color:var(--muted);font-size:12px">Total Capex (Phased)</p></div>
+            <div class="card" style="border-top:3px solid var(--green)"><strong style="font-size:24px">&#8377;3.5L/mo</strong><p style="margin-top:4px;color:var(--muted);font-size:12px">Revenue Target Mo. 12</p></div>
+            <div class="card" style="border-top:3px solid var(--green)"><strong style="font-size:24px">Month 3</strong><p style="margin-top:4px;color:var(--muted);font-size:12px">Break-Even Point</p></div>
+            <div class="card" style="border-top:3px solid var(--cobalt)"><strong style="font-size:24px">8</strong><p style="margin-top:4px;color:var(--muted);font-size:12px">Revenue Streams</p></div>
+          </div>
+
+          <!-- SYNERGY -->
+          <div class="finance-note" style="margin-bottom:22px;border-left:3px solid var(--green);border-style:solid;border-width:1px 1px 1px 3px">
+            <strong>Key Synergy</strong>
+            A single Tata Ace making 3 circuits/week in HITEC City collects both cigarette butts (CigX bins) and PET bottles (corporate bins) in the same run. One TSPCB manifest covers both waste streams. One facility processes both. The corporate client signs one BWG contract for both streams. Fixed cost per tonne falls by ~40% vs operating two separate units.
+          </div>
+
+          <!-- 3-PHASE CAPEX -->
+          <h3>Phase-Gated Capital Deployment</h3>
+          <div class="grid cols-3" style="margin-top:12px">
+            <div class="card" style="border-top:3px solid var(--green)">
+              <h3>Phase 1 — CB Collection + Processing</h3>
+              <p style="color:var(--muted);font-size:12px;margin-bottom:8px">Months 1–4</p>
+              <p>50 CigX bins, Tata Ace, shredder, dryer, fibre cleaning, compliance setup, working capital.</p>
+              <div class="meta-row"><span class="tag green">Capex &#8377;10,00,000</span></div>
+            </div>
+            <div class="card" style="border-top:3px solid var(--cobalt)">
+              <h3>Phase 2 — PET Industrial Line</h3>
+              <p style="color:var(--muted);font-size:12px;margin-bottom:8px">Months 4–8</p>
+              <p>PET shredder, float tank, cold wash, hot friction washer, thermal dryer, ETP, additional working capital.</p>
+              <div class="meta-row"><span class="tag blue">Capex &#8377;11,00,000</span></div>
+            </div>
+            <div class="card" style="border-top:3px solid var(--amber)">
+              <h3>Phase 3 — r-CA Filament (Conditional)</h3>
+              <p style="color:var(--muted);font-size:12px;margin-bottom:8px">Months 8–14</p>
+              <p>Rotary evaporator, vacuum filtration, extruder (Wellzoom), QC equipment, chemistry advisory.</p>
+              <div class="meta-row"><span class="tag amber">Capex &#8377;4,83,000</span><span class="tag coral">Kill gate: yield &lt;8%</span></div>
+            </div>
+          </div>
+          <p style="color:var(--muted);font-size:13px;margin-top:10px"><strong>Full CigareX Capex: &#8377;25,83,000.</strong> Net founder cash after subsidies (PMEGP ₹1.08L + MSE SPICE ₹70K + T-Spark ₹50K + CGTMSE): ~₹2.5–3.5L.</p>
+
+          <!-- 12-MONTH REVENUE -->
+          <h3 style="margin-top:28px">12-Month Revenue Build — CigareX Hybrid</h3>
+          <p style="color:var(--muted);font-size:13px;margin-bottom:12px">Each stream activates sequentially. Conservative client acquisition: 2 BWG contracts by Month 2, 5 by Month 5, 12 by Month 10.</p>
+          <div style="overflow-x:auto">
+            <table class="compact-table">
+              <thead><tr><th>Revenue Stream</th><th class="num">Mo. 3</th><th class="num">Mo. 6</th><th class="num">Mo. 9</th><th class="num">Mo. 12</th><th>Notes</th></tr></thead>
+              <tbody>
+                <tr><td>BWG Corporate Contracts</td><td class="num">&#8377;24K</td><td class="num">&#8377;60K</td><td class="num">&#8377;1.20L</td><td class="num">&#8377;2.16L</td><td>2→5→10→18 clients @ &#8377;12K avg</td></tr>
+                <tr><td>Raw PET Scrap Sale</td><td class="num">&#8377;28K</td><td class="num">&#8377;56K</td><td class="num">&#8377;84K</td><td class="num">&#8377;1.12L</td><td>400 kg/mo → scales with volume</td></tr>
+                <tr><td>CB Fibre / Pellets</td><td class="num">&#8377;18K</td><td class="num">&#8377;36K</td><td class="num">&#8377;54K</td><td class="num">&#8377;72K</td><td>200 kg/mo @ &#8377;300/kg (conservative)</td></tr>
+                <tr><td>rPET Flakes (Phase 2, from Mo. 5)</td><td class="num">—</td><td class="num">&#8377;35K</td><td class="num">&#8377;1.10L</td><td class="num">&#8377;2.20L</td><td>500 kg/mo @ &#8377;65–70/kg</td></tr>
+                <tr><td>EPR Certificates (from Mo. 6)</td><td class="num">—</td><td class="num">&#8377;4K</td><td class="num">&#8377;8K</td><td class="num">&#8377;16K</td><td>&#8377;1.5/kg × tonnes processed</td></tr>
+                <tr><td>WasteOS SaaS (from Mo. 7)</td><td class="num">—</td><td class="num">—</td><td class="num">&#8377;10K</td><td class="num">&#8377;36K</td><td>5 beta → 18 paid @ &#8377;2K/mo</td></tr>
+                <tr><td>r-CA Filament (Mo. 10, conditional)</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">&#8377;60K</td><td>20 spools/mo @ &#8377;3,000</td></tr>
+                <tr><td>Compost by-product</td><td class="num">&#8377;3K</td><td class="num">&#8377;5K</td><td class="num">&#8377;7K</td><td class="num">&#8377;9K</td><td>Organic fertiliser</td></tr>
+                <tr><td><strong>Total Revenue</strong></td><td class="num"><strong>&#8377;73K</strong></td><td class="num"><strong>&#8377;1.96L</strong></td><td class="num"><strong>&#8377;2.93L</strong></td><td class="num"><strong>&#8377;6.41L</strong></td><td>Mo. 12 includes Phase 3</td></tr>
+                <tr><td><strong>Base Case (ex-Phase 3)</strong></td><td class="num"><strong>&#8377;73K</strong></td><td class="num"><strong>&#8377;1.96L</strong></td><td class="num"><strong>&#8377;2.93L</strong></td><td class="num"><strong>&#8377;5.81L</strong></td><td>Robust without filament</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- OPEX -->
+          <h3 style="margin-top:28px">Monthly Opex — Month 12 (Full Run)</h3>
+          <div class="grid cols-2" style="margin-top:12px">
+            <div style="overflow-x:auto">
+              <table class="compact-table">
+                <thead><tr><th>Cost Item</th><th class="num">Mo. 12 (&#8377;)</th></tr></thead>
+                <tbody>
+                  <tr><td>Tata Ace rental</td><td class="num">20,000</td></tr>
+                  <tr><td>Facility rent (1,500 sq ft)</td><td class="num">25,000</td></tr>
+                  <tr><td>Labour — 7 workers</td><td class="num">1,26,000</td></tr>
+                  <tr><td>Salary — management (2)</td><td class="num">68,000</td></tr>
+                  <tr><td>Electricity (15–75 HP)</td><td class="num">35,000</td></tr>
+                  <tr><td>Raw material — PET scrap</td><td class="num">1,40,000</td></tr>
+                  <tr><td>Raw material — CB incentive</td><td class="num">20,000</td></tr>
+                  <tr><td>Chemicals + Packaging + R&M</td><td class="num">42,000</td></tr>
+                  <tr><td>Loan EMI + Selling expenses</td><td class="num">49,000</td></tr>
+                  <tr><td><strong>Total Monthly Opex</strong></td><td class="num"><strong>&#8377;5,25,000</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <div class="grid" style="gap:10px">
+                <div class="card" style="border-top:3px solid var(--amber)"><strong style="font-size:22px">&#8377;5.81L</strong><p style="margin-top:4px;color:var(--muted);font-size:12px">Mo. 12 Revenue (Base)</p></div>
+                <div class="card" style="border-top:3px solid var(--coral)"><strong style="font-size:22px">&#8377;5.25L</strong><p style="margin-top:4px;color:var(--muted);font-size:12px">Mo. 12 Total Opex</p></div>
+                <div class="card" style="border-top:3px solid var(--green)"><strong style="font-size:22px">&#8377;56K</strong><p style="margin-top:4px;color:var(--muted);font-size:12px">Mo. 12 Net (Base Case)</p></div>
+                <div class="card" style="border-top:3px solid var(--green)"><strong style="font-size:22px">&#8377;1.16L</strong><p style="margin-top:4px;color:var(--muted);font-size:12px">Mo. 12 Net (With Phase 3)</p></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COMPLIANCE MOAT -->
+          <h3 style="margin-top:28px">The Compliance Byproduct Moat</h3>
+          <p style="color:var(--muted);margin-bottom:12px">Every physical collection run automatically generates three compliance assets no software-only competitor can replicate.</p>
+          <div class="grid cols-3">
+            <div class="card"><h3>TSPCB Manifests</h3><p>Government-signed chain-of-custody at every weigh-in. Legally required for BWG contracts. Enables &#8377;8–18K/client/month.</p><div class="meta-row"><span class="tag green">&#8377;8–18K/client/mo</span></div></div>
+            <div class="card"><h3>CPCB EPR Certificates</h3><p>Per-tonne recycling certificates sellable to FMCG brands with mandatory plastic waste reduction obligations.</p><div class="meta-row"><span class="tag blue">&#8377;1–2/kg processed</span></div></div>
+            <div class="card"><h3>SEBI BRSR Data (WasteOS)</h3><p>Auto-generated quarterly waste diversion certificates. SEBI-auditable. SaaS subscription from Month 7+.</p><div class="meta-row"><span class="tag amber">&#8377;2K/client/mo SaaS</span></div></div>
+          </div>
+
+          <!-- COMPETITIVE -->
+          <h3 style="margin-top:28px">Competitive Landscape</h3>
+          <div style="overflow-x:auto;margin-top:12px">
+            <table class="compact-table">
+              <thead><tr><th>Competitor</th><th>Threat</th><th>CigareX Response</th></tr></thead>
+              <tbody>
+                <tr><td>Code Effort (national)</td><td><span class="tag coral">High</span></td><td>Lock 12-mo exclusivity in BWG contracts. Phase 3 filament is unreplicable.</td></tr>
+                <tr><td>Banyan Nation</td><td><span class="tag green">Partner</span></td><td>Primary rPET flake buyer — strategic partner, not competitor.</td></tr>
+                <tr><td>Informal kabadiwallah</td><td><span class="tag">Low</span></td><td>Cannot produce TSPCB manifests or BRSR reports.</td></tr>
+                <tr><td>Waste Ventures India</td><td><span class="tag amber">Medium</span></td><td>Secondary buyer for raw PET; also potential channel partner.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div><!-- /page-projects -->
+
+  <!-- ===== PAGE: METHODOLOGY ===== -->
+  <div class="page" id="page-methodology">
+    <section class="section" style="padding:0;">
+      <iframe id="methodology-frame" src="about:blank" style="width:100%;height:calc(100vh - 68px);border:none;" title="CigareX Interactive Study"></iframe>
+    </section>
+  </div><!-- /page-methodology -->
+
+  <div class="page" id="page-wasteos">
+    <section class="section dark">
+      <div class="wrap">
+        <p class="eyebrow">WasteOS Operations Console</p>
+        <h2>Compliance software that begins at weigh-in.</h2>
+        <p style="color:rgba(255,254,250,0.7);max-width:640px;margin-bottom:22px">WasteOS converts every physical collection run into three digital compliance outputs: TSPCB manifests, CPCB EPR certificates, and SEBI BRSR quarterly reports. The demo below simulates the client-facing dashboard.</p>
+        <div class="grid cols-3" style="margin-bottom:22px">
+          <div class="card" style="background:#202620;color:#fff;border-color:rgba(255,255,255,0.08)"><h3 style="color:var(--green-2)">TSPCB Manifests</h3><p style="color:rgba(255,254,250,0.6)">Government-signed chain-of-custody at every certified weigh-in. Auto-generated per collection batch.</p></div>
+          <div class="card" style="background:#202620;color:#fff;border-color:rgba(255,255,255,0.08)"><h3 style="color:var(--green-2)">EPR Certificate Pack</h3><p style="color:rgba(255,254,250,0.6)">Per-tonne recycling certificates for FMCG brands. Sellable compliance asset from Month 5+.</p></div>
+          <div class="card" style="background:#202620;color:#fff;border-color:rgba(255,255,255,0.08)"><h3 style="color:var(--green-2)">BRSR Quarterly Reports</h3><p style="color:rgba(255,254,250,0.6)">SEBI-auditable quarterly waste diversion data. Auto-generated from manifest data. SaaS ₹2K/client/mo.</p></div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="action primary" href="V2/dist/index.html" target="_blank" rel="noopener">Launch Full WasteOS Console &rarr;</a>
+          <a class="action" href="#" onclick="showTab('home');setTimeout(()=>document.getElementById('wasteos').scrollIntoView({behavior:'smooth'}),100);return false">View Demo Panel &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </div><!-- /page-wasteos -->
+
+  <!-- ===== PAGE: STRATEGY ===== -->
+  <div class="page" id="page-strategy">
+    <div class="proj-section active" id="strat-funding">
+      <section class="section">
+        <div class="wrap">
+          <p class="eyebrow">Funding Strategy</p>
+          <h2>Bootstrap to Pre-Seed &mdash; Two Tracks</h2>
+          <p>Track A: Bootstrap with government subsidies to Month 6. Track B: Pre-seed raise of ₹25–50L after T-Hub validation. Non-dilutive grants cover ~40% of Phase 1 capex.</p>
+
+          <div class="grid cols-2" style="margin-top:18px">
+            <div class="card" style="border-top:3px solid var(--green)"><h3>Track A — Bootstrap (Now → Month 6)</h3><p>Founder capital + government subsidies fund Phases 1 and 2. No dilution. At Month 6: 15–20 paying corporate clients, ₹1.8L+/month revenue, verified compliance track record.</p><div class="meta-row"><span class="tag green">No dilution</span><span class="tag">₹5.5–8L grant pool</span></div></div>
+            <div class="card" style="border-top:3px solid var(--amber)"><h3>Track B — Pre-Seed (Month 6–9)</h3><p>Target: ₹25–50L at ₹1.5–2.5Cr pre-money. Proceeds: Phase 3 filament machinery, WasteOS SaaS development, second Tata Ace, 6 months operating runway.</p><div class="meta-row"><span class="tag amber">Phase 3 acceleration</span><span class="tag blue">WasteOS build</span></div></div>
+          </div>
+
+          <h3 style="margin-top:28px">Non-Dilutive Funding Sources</h3>
+          <div style="overflow-x:auto;margin-top:12px">
+            <table class="compact-table">
+              <thead><tr><th>Scheme</th><th class="num">Amount</th><th>Timeline</th><th>Eligibility</th></tr></thead>
+              <tbody>
+                <tr><td>PMEGP Grant (KVIC/KVIB)</td><td class="num">&#8377;1,08,000</td><td>Month 1–2</td><td>Manufacturing unit, MSME registered, 25% urban margin money subsidy</td></tr>
+                <tr><td>MSE SPICE (NSIC)</td><td class="num">&#8377;70,000</td><td>Month 1–3</td><td>Micro/Small enterprise, tech assistance</td></tr>
+                <tr><td>CGTMSE Loan Guarantee</td><td class="num">&#8377;3–5 Lakhs</td><td>Month 1–2</td><td>No collateral required for loans up to ₹2Cr</td></tr>
+                <tr><td>T-Spark (TSIC)</td><td class="num">&#8377;50K est.</td><td>Month 4–6</td><td>Telangana startup, validated revenue</td></tr>
+                <tr><td>DST-NIDHI PRAYAS</td><td class="num">&#8377;10–25L</td><td>Month 5–7</td><td>Novel materials innovation — r-CA chemistry</td></tr>
+                <tr><td>BIRAC Grant</td><td class="num">&#8377;10–25L</td><td>Month 6–9</td><td>Bio-based / green chemistry innovation</td></tr>
+                <tr><td><strong>Total Non-Dilutive</strong></td><td class="num"><strong>&#8377;5.5–8L</strong></td><td>Months 1–9</td><td>Reduces founder equity significantly</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="margin-top:28px">Target Investors (Pre-Seed)</h3>
+          <div class="grid cols-4" style="margin-top:12px">
+            <div class="card"><h3>T-Hub, Hyderabad</h3><p>India's largest incubator. Apply Month 4 with 3 months revenue.</p><div class="meta-row"><span class="tag green">Apply: Mo. 4</span></div></div>
+            <div class="card"><h3>Acumen / Villgro</h3><p>Impact investors backing waste, climate, circular economy in India.</p><div class="meta-row"><span class="tag blue">Target: Mo. 6–9</span></div></div>
+            <div class="card"><h3>Climate Angels</h3><p>HITEC City family offices. Route: T-Hub network, TiE Hyderabad.</p><div class="meta-row"><span class="tag amber">Target: Mo. 6+</span></div></div>
+            <div class="card"><h3>DST-NIDHI / BIRAC</h3><p>Government deep-tech grants for r-CA chemistry. ₹10–25L non-dilutive.</p><div class="meta-row"><span class="tag">Target: Mo. 5–7</span></div></div>
+          </div>
+
+          <!-- ELEVATOR PITCH -->
+          <div class="finance-note" style="margin-top:22px;border-left:3px solid var(--green);border-style:solid;border-width:1px 1px 1px 3px;font-style:italic;line-height:1.8">
+            <strong style="font-style:normal">Elevator Pitch</strong>
+            "Rebuttal is building India's first vertically integrated cigarette butt and PET upcycling company — converting the world's most littered item into premium 3D printing filament at 60× raw material value. We serve corporate campuses who face mandatory SWM Rules 2026 compliance and SEBI BRSR ESG reporting. Our AI-powered compliance SaaS layer turns this into a recurring software business. The closed-loop chemistry creates 70%+ gross margin at maturity that no Indian recycler can replicate."
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="proj-section" id="strat-risks">
+      <section class="section">
+        <div class="wrap">
+          <p class="eyebrow">Risk Register</p>
+          <h2>Risk Register &amp; Mitigation Strategies</h2>
+          <p>Top risks ranked by severity. Every high-risk item has a concrete mitigation and fallback position.</p>
+
+          <!-- HIGH -->
+          <h3 style="margin-top:22px;color:var(--coral)">High Severity</h3>
+          <div class="grid" style="margin-top:10px;gap:12px">
+            <div class="card" style="border-left:3px solid var(--coral)"><h3>r-CA chemistry fails at lab scale</h3><p>Phase 3 depends on ≥12% r-CA yield. <strong>Mitigation:</strong> Get PostDoc process review before spending. Run 500g tests at T-Works first. <strong>Fallback:</strong> Phases 1-2 remain standalone profitable without Phase 3.</p></div>
+            <div class="card" style="border-left:3px solid var(--coral)"><h3>Code Effort expands into Hyderabad</h3><p>National-scale competitor threatening CB buyer relationships. <strong>Mitigation:</strong> Lock 12-month exclusivity in BWG contracts. Accelerate Phase 3 differentiation.</p></div>
+            <div class="card" style="border-left:3px solid var(--coral)"><h3>TSPCB compliance delay / rejection</h3><p>Operating without authorisation exposes to enforcement. <strong>Mitigation:</strong> Hire compliance consultant Month 1. Budget ₹50K setup + ₹20K/yr. Apply before scaling beyond 20 locations.</p></div>
+          </div>
+
+          <!-- MEDIUM -->
+          <h3 style="margin-top:22px;color:var(--amber)">Medium Severity</h3>
+          <div class="grid cols-2" style="margin-top:10px;gap:12px">
+            <div class="card" style="border-left:3px solid var(--amber)"><h3>Corporate sales cycle too long</h3><p>3–6 month decisions at large campuses. <strong>Mitigation:</strong> Target mid-size parks first. Use SWM 2026 compliance urgency. Price at-cost Month 1–3 for reference clients.</p></div>
+            <div class="card" style="border-left:3px solid var(--amber)"><h3>rPET price compression</h3><p>India rPET fell 2.9% Q3 2025. <strong>Mitigation:</strong> Multi-stream model absorbs this — EPR + BWG + SaaS don't depend on commodity prices. RIL May 2026 hike supports demand.</p></div>
+            <div class="card" style="border-left:3px solid var(--amber)"><h3>Solo founder execution risk</h3><p>Chemistry, sales, logistics, compliance simultaneously. <strong>Mitigation:</strong> Phase 1 is purely physical + sales. First hire: field operations supervisor Month 2.</p></div>
+            <div class="card" style="border-left:3px solid var(--amber)"><h3>Raw CB supply quality</h3><p>Informal CBs may have high moisture/contamination. <strong>Mitigation:</strong> TSPCB-certified weigh-in with contamination log. Reject batches below 70% filter content. Corporate bin CBs are cleaner.</p></div>
+          </div>
+
+          <!-- LOW -->
+          <h3 style="margin-top:22px;color:var(--green)">Low Severity</h3>
+          <div class="grid cols-2" style="margin-top:10px;gap:12px">
+            <div class="card" style="border-left:3px solid var(--green)"><h3>Carbon credit market illiquidity</h3><p>India's voluntary carbon market is nascent. <strong>Mitigation:</strong> Treat as upside, not base case. Excluded from 12-month model — any credits are pure bonus.</p></div>
+            <div class="card" style="border-left:3px solid var(--green)"><h3>Machinery delivery delays</h3><p>4–8 week lead times. <strong>Mitigation:</strong> Order in Month 1 during compliance setup. Maintain 2 backup suppliers per machine. Start with manual shredding if delayed.</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div><!-- /page-strategy -->
+
   </main>
 
   <footer class="footer">
     <div class="wrap">
-      <span><strong>Rebuttal / CigareX / CigX</strong> investor and client dossier. Built May 2026.</span>
-      <span>Financials are indicative projections from the supplied base plan and should be validated before formal investor circulation.</span>
+      <span><strong>Rebuttal / CigareX / CigX</strong> investor and client dossier. March 2026.</span>
+      <span>Financial projections are indicative and based on current market data. Not a substitute for professional financial or legal advice.</span>
     </div>
   </footer>
 
   <script>
+    /* ===== TAB NAVIGATION ===== */
+    let methodologyLoaded = false;
+
+    function showTab(tab) {
+      // Switch active page
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const page = document.getElementById('page-' + tab);
+      if (page) page.classList.add('active');
+
+      // Switch active tab button
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      const btn = document.querySelector('[data-tab="' + tab + '"]');
+      if (btn) btn.classList.add('active');
+
+      // Show/hide sub-navs
+      document.querySelectorAll('.sub-nav').forEach(s => s.classList.remove('show'));
+      const subNav = document.getElementById('sub-nav-' + tab);
+      if (subNav) subNav.classList.add('show');
+
+      // Lazy-load methodology iframe on first visit
+      if (tab === 'methodology' && !methodologyLoaded) {
+        const frame = document.getElementById('methodology-frame');
+        if (frame) {
+          frame.src = 'methodology/index.html';
+          methodologyLoaded = true;
+        }
+      }
+
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showSubPage(prefix, id, btn) {
+      // Find the parent sub-nav
+      const subNav = btn.parentElement;
+      // Toggle active button
+      subNav.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      // Toggle active section within the current page
+      const page = btn.closest('.sub-nav').nextElementSibling;
+      // Find all proj-sections with matching prefix
+      document.querySelectorAll('#page-' + (prefix === 'proj' ? 'projects' : 'strategy') + ' .proj-section')
+        .forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(prefix + '-' + id);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 68, behavior: 'smooth' });
+    }
+
     const INR = "\u20b9";
     const revenueData = {
       labels: ["Mo.3", "Mo.6", "Mo.9", "Mo.12"],

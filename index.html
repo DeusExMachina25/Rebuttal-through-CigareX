@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rebuttal / CigareX Investor Dossier</title>
+  <meta name="description" content="Rebuttal | CigareX is an integrated waste management company converting cigarette butts into high-value 3D printing filament, supported by a compliance SaaS platform.">
+  <meta name="keywords" content="CigareX, Rebuttal, cigarette waste, recycling, 3D printing filament, cellulose acetate, EPR, ESG, WasteOS, sustainability">
+  <meta property="og:title" content="Rebuttal / CigareX Investor Dossier">
+  <meta property="og:description" content="Integrated cigarette butt & PET upcycling company converting littered waste into premium materials and SaaS compliance.">
+  <meta property="og:type" content="website">
   <style>
     :root {
       --ink: #111613;
@@ -945,6 +950,109 @@
       .section { padding: 42px 0; break-inside: avoid; }
       .card, .chart-panel, .compact-table, .doc-link { break-inside: avoid; }
     }
+
+    /* SCROLL CIGARETTE INDICATOR */
+    #scroll-cig-container {
+      position: fixed;
+      right: 24px;
+      top: 90px;
+      bottom: 30px;
+      width: 32px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    #scroll-cig-container:hover {
+      transform: scale(1.05);
+    }
+
+    #scroll-cig {
+      width: 14px;
+      height: 100%; 
+      max-height: calc(100vh - 140px);
+      display: flex;
+      flex-direction: column;
+      border-radius: 7px;
+      box-shadow: inset -2px 0 4px rgba(0,0,0,0.1), 0 2px 8px rgba(0,0,0,0.2);
+      overflow: visible;
+      position: relative;
+      z-index: 2;
+      margin-bottom: -3px; 
+    }
+
+    #cig-ash {
+      height: 6px;
+      background: #4a4a4a;
+      width: 100%;
+      border-radius: 7px 7px 0 0;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .ember {
+      position: absolute;
+      top: -2px;
+      width: 100%;
+      height: 6px;
+      background: #ff5e00;
+      border-radius: 50%;
+      box-shadow: 0 -2px 8px #ff5e00, 0 -4px 16px #ff2a00;
+      animation: pulse-glow 1.5s infinite alternate;
+    }
+
+    @keyframes pulse-glow {
+      0% { opacity: 0.8; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.1); box-shadow: 0 -2px 12px #ff5e00, 0 -4px 22px #ff2a00; }
+    }
+
+    #cig-paper {
+      flex-grow: 1;
+      background: #fcfcfc;
+      width: 100%;
+      border-left: 1px solid #fff;
+      border-right: 1px solid #d0d0d0;
+    }
+
+    #cig-filter {
+      height: 28px;
+      background: repeating-linear-gradient(0deg, #d49b32, #d49b32 2px, #c08b2d 2px, #c08b2d 4px);
+      width: 100%;
+      flex-shrink: 0;
+      border-radius: 0 0 7px 7px;
+    }
+
+    #ashtray {
+      width: 32px;
+      height: 12px;
+      background: linear-gradient(to bottom, #777, #333);
+      border-radius: 3px 3px 16px 16px;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.6), 0 4px 8px rgba(0,0,0,0.4);
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .stub {
+      width: 5px;
+      height: 10px;
+      background: repeating-linear-gradient(0deg, #d49b32, #d49b32 1px, #c08b2d 1px, #c08b2d 2px);
+      border-top: 2px solid #333;
+      border-radius: 1px;
+      position: absolute;
+      top: -4px;
+    }
+
+    @media print, (max-width: 980px) {
+      #scroll-cig-container { display: none !important; }
+    }
+    
   </style>
 </head>
 <body>
@@ -999,8 +1107,8 @@
 
     <div class="hero-strip" aria-label="Key dossier metrics">
       <div class="stat"><strong>&#8377;25.83L</strong><span>Full phased capex, Phase 3 conditional</span></div>
-      <div class="stat"><strong>&#8377;5.81L</strong><span>Month 12 base revenue, excluding filament upside</span></div>
-      <div class="stat"><strong>&#8377;56K</strong><span>Month 12 base monthly net after full opex</span></div>
+      <div class="stat"><strong>&#8377;6.81L</strong><span>Month 12 base revenue, excluding filament upside</span></div>
+      <div class="stat"><strong>&#8377;1.56L</strong><span>Month 12 base monthly net after full opex</span></div>
       <div class="stat"><strong>8 streams</strong><span>Physical, certificate, material, and SaaS revenue</span></div>
     </div>
 
@@ -1012,11 +1120,11 @@
         <p style="color:var(--muted);max-width:640px;margin-bottom:22px">Updated May 2026. All figures reflect current market pricing and revised vendor quotes. <strong>Rebuttal</strong> is the parent company. <strong>CigareX</strong> is the waste upcycling solution. <strong>CigX</strong> is the collection bin program.</p>
         <div class="grid cols-4">
           <div class="card" style="border-top:3px solid var(--green)">
-            <strong style="font-size:28px;letter-spacing:-0.03em;line-height:1">&#8377;36L</strong>
+            <strong style="font-size:28px;letter-spacing:-0.03em;line-height:1">&#8377;25.83L</strong>
             <p style="margin-top:6px;color:var(--muted);font-size:12px">Total Project Capex (Hybrid)</p>
           </div>
           <div class="card" style="border-top:3px solid var(--amber)">
-            <strong style="font-size:28px;letter-spacing:-0.03em;line-height:1">&#8377;3.5L</strong>
+            <strong style="font-size:28px;letter-spacing:-0.03em;line-height:1">&#8377;6.81L</strong>
             <p style="margin-top:6px;color:var(--muted);font-size:12px">Target Monthly Revenue (Mo. 12)</p>
           </div>
           <div class="card" style="border-top:3px solid var(--green)">
@@ -1036,7 +1144,7 @@
             <p style="margin-top:6px;color:var(--muted);font-size:12px">Break-Even Capacity (CB Unit)</p>
           </div>
           <div class="card" style="border-top:3px solid var(--cobalt)">
-            <strong style="font-size:28px;letter-spacing:-0.03em;line-height:1">3</strong>
+            <strong style="font-size:28px;letter-spacing:-0.03em;line-height:1">8</strong>
             <p style="margin-top:6px;color:var(--muted);font-size:12px">Revenue Streams Active at Scale</p>
           </div>
           <div class="card" style="border-top:3px solid var(--green)">
@@ -1226,8 +1334,8 @@
           <div class="grid">
             <div class="card">
               <h3>Month 12 base case</h3>
-              <p>Base revenue reaches &#8377;5.81L against &#8377;5.25L opex. Phase 3 adds a conditional &#8377;60K/month if filament validates.</p>
-              <div class="meta-row"><span class="tag green">&#8377;56K net</span><span class="tag amber">&#8377;1.16L with Phase 3</span></div>
+              <p>Base revenue reaches &#8377;6.81L against &#8377;5.25L opex. Phase 3 adds a conditional &#8377;60K/month if filament validates.</p>
+              <div class="meta-row"><span class="tag green">&#8377;1.56L net</span><span class="tag amber">&#8377;2.16L with Phase 3</span></div>
             </div>
             <div class="finance-note">
               <strong>Investor framing</strong>
@@ -1256,7 +1364,7 @@
               <tr><td>EPR certificates</td><td class="num">-</td><td class="num">&#8377;4K</td><td class="num">&#8377;8K</td><td class="num">&#8377;16K</td><td>&#8377;1-2/kg certificate value.</td></tr>
               <tr><td>WasteOS SaaS</td><td class="num">-</td><td class="num">-</td><td class="num">&#8377;10K</td><td class="num">&#8377;36K</td><td>18 paid clients at &#8377;2K/month.</td></tr>
               <tr><td>Compost byproduct</td><td class="num">&#8377;3K</td><td class="num">&#8377;5K</td><td class="num">&#8377;7K</td><td class="num">&#8377;9K</td><td>Tobacco residue byproduct.</td></tr>
-              <tr><td><strong>Base revenue</strong></td><td class="num"><strong>&#8377;73K</strong></td><td class="num"><strong>&#8377;1.96L</strong></td><td class="num"><strong>&#8377;2.93L</strong></td><td class="num"><strong>&#8377;5.81L</strong></td><td>Excludes Phase 3.</td></tr>
+              <tr><td><strong>Base revenue</strong></td><td class="num"><strong>&#8377;73K</strong></td><td class="num"><strong>&#8377;1.96L</strong></td><td class="num"><strong>&#8377;3.93L</strong></td><td class="num"><strong>&#8377;6.81L</strong></td><td>Excludes Phase 3.</td></tr>
               <tr><td>r-CA filament upside</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">&#8377;60K</td><td>20 spools/month at &#8377;3,000, conditional.</td></tr>
             </tbody>
           </table>
@@ -1436,29 +1544,6 @@
           <div class="card"><h3>Corporate sales cycles</h3><p>Start with mid-size corporate parks, F&B clusters, and facility managers where decisions move faster than large enterprise procurement.</p><div class="meta-row"><span class="tag amber">Medium</span></div></div>
           <div class="card"><h3>Commodity price compression</h3><p>Blend commodity material sales with BWG fees, EPR credits, and SaaS revenue so margin does not depend on rPET price alone.</p><div class="meta-row"><span class="tag amber">Medium</span></div></div>
           <div class="card"><h3>Founder bandwidth</h3><p>Keep SaaS beta light until the physical process is repeatable. First operational hire should reduce route and facility load.</p><div class="meta-row"><span class="tag amber">Medium</span></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="sources">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Dossier Source Library</p>
-            <h2>The collective file set, unified.</h2>
-          </div>
-          <p>These are linked directly so the dossier can serve investors, clients, and founder reference work without losing the source material.</p>
-        </div>
-
-        <div class="doc-grid">
-          <a class="doc-link" href="Rebuttal_CigareX_plan.html"><strong>Rebuttal CigareX Plan</strong><span>Primary base deck website</span></a>
-          <a class="doc-link" href="Additional%20documents/cigx_business_plan.html"><strong>CigX Business Plan</strong><span>Detailed operating model</span></a>
-          <a class="doc-link" href="Additional%20documents/cigx_pet_pipeline_schematic.html"><strong>PET Pipeline Schematic</strong><span>Process demo module</span></a>
-          <a class="doc-link" href="Additional%20documents/CigaretteWastePlasticPellets.pdf"><strong>CB Plastic Pellets</strong><span>PDF source report</span></a>
-          <a class="doc-link" href="Additional%20documents/CigaretteWasteCelluloseFibre.pdf"><strong>CB Cellulose Fibre</strong><span>PDF source report</span></a>
-          <a class="doc-link" href="Additional%20documents/PlasticWasteRecycling.pdf"><strong>Plastic Waste Recycling</strong><span>PDF source report</span></a>
-          <a class="doc-link" href="Additional%20documents/rPetBottleRecycling.pdf"><strong>rPET Bottle Recycling</strong><span>PDF source report</span></a>
-          <a class="doc-link" href="Additional%20documents/3d%20printing%20filament%20from%20cellulose%20acetate.pdf"><strong>Cellulose Acetate Filament</strong><span>PDF technical source</span></a>
         </div>
       </div>
     </section>
@@ -1679,8 +1764,8 @@
                 <tr><td>WasteOS SaaS (from Mo. 7)</td><td class="num">—</td><td class="num">—</td><td class="num">&#8377;10K</td><td class="num">&#8377;36K</td><td>5 beta → 18 paid @ &#8377;2K/mo</td></tr>
                 <tr><td>r-CA Filament (Mo. 10, conditional)</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">&#8377;60K</td><td>20 spools/mo @ &#8377;3,000</td></tr>
                 <tr><td>Compost by-product</td><td class="num">&#8377;3K</td><td class="num">&#8377;5K</td><td class="num">&#8377;7K</td><td class="num">&#8377;9K</td><td>Organic fertiliser</td></tr>
-                <tr><td><strong>Total Revenue</strong></td><td class="num"><strong>&#8377;73K</strong></td><td class="num"><strong>&#8377;1.96L</strong></td><td class="num"><strong>&#8377;2.93L</strong></td><td class="num"><strong>&#8377;6.41L</strong></td><td>Mo. 12 includes Phase 3</td></tr>
-                <tr><td><strong>Base Case (ex-Phase 3)</strong></td><td class="num"><strong>&#8377;73K</strong></td><td class="num"><strong>&#8377;1.96L</strong></td><td class="num"><strong>&#8377;2.93L</strong></td><td class="num"><strong>&#8377;5.81L</strong></td><td>Robust without filament</td></tr>
+                <tr><td><strong>Total Revenue</strong></td><td class="num"><strong>&#8377;73K</strong></td><td class="num"><strong>&#8377;1.96L</strong></td><td class="num"><strong>&#8377;3.93L</strong></td><td class="num"><strong>&#8377;7.41L</strong></td><td>Mo. 12 includes Phase 3</td></tr>
+                <tr><td><strong>Base Case (ex-Phase 3)</strong></td><td class="num"><strong>&#8377;73K</strong></td><td class="num"><strong>&#8377;1.96L</strong></td><td class="num"><strong>&#8377;3.93L</strong></td><td class="num"><strong>&#8377;6.81L</strong></td><td>Robust without filament</td></tr>
               </tbody>
             </table>
           </div>
@@ -1707,10 +1792,10 @@
             </div>
             <div>
               <div class="grid" style="gap:10px">
-                <div class="card" style="border-top:3px solid var(--amber)"><strong style="font-size:22px">&#8377;5.81L</strong><p style="margin-top:4px;color:var(--muted);font-size:12px">Mo. 12 Revenue (Base)</p></div>
+                <div class="card" style="border-top:3px solid var(--amber)"><strong style="font-size:22px">&#8377;6.81L</strong><p style="margin-top:4px;color:var(--muted);font-size:12px">Mo. 12 Revenue (Base)</p></div>
                 <div class="card" style="border-top:3px solid var(--coral)"><strong style="font-size:22px">&#8377;5.25L</strong><p style="margin-top:4px;color:var(--muted);font-size:12px">Mo. 12 Total Opex</p></div>
-                <div class="card" style="border-top:3px solid var(--green)"><strong style="font-size:22px">&#8377;56K</strong><p style="margin-top:4px;color:var(--muted);font-size:12px">Mo. 12 Net (Base Case)</p></div>
-                <div class="card" style="border-top:3px solid var(--green)"><strong style="font-size:22px">&#8377;1.16L</strong><p style="margin-top:4px;color:var(--muted);font-size:12px">Mo. 12 Net (With Phase 3)</p></div>
+                <div class="card" style="border-top:3px solid var(--green)"><strong style="font-size:22px">&#8377;1.56L</strong><p style="margin-top:4px;color:var(--muted);font-size:12px">Mo. 12 Net (Base Case)</p></div>
+                <div class="card" style="border-top:3px solid var(--green)"><strong style="font-size:22px">&#8377;2.16L</strong><p style="margin-top:4px;color:var(--muted);font-size:12px">Mo. 12 Net (With Phase 3)</p></div>
               </div>
             </div>
           </div>
@@ -1858,6 +1943,16 @@
     </div>
   </footer>
 
+  <!-- Scroll Cigarette Indicator -->
+  <div id="scroll-cig-container" aria-hidden="true">
+    <div id="scroll-cig">
+      <div id="cig-ash"><div class="ember"></div></div>
+      <div id="cig-paper"></div>
+      <div id="cig-filter"></div>
+    </div>
+    <div id="ashtray"></div>
+  </div>
+
   <script>
     /* ===== TAB NAVIGATION ===== */
     let methodologyLoaded = false;
@@ -1887,8 +1982,9 @@
         }
       }
 
-      // Scroll to top
+      // Scroll to top and update cigarette
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(updateScrollCig, 50); // slight delay to allow layout recalculation
     }
 
     function showSubPage(prefix, id, btn) {
@@ -2108,7 +2204,73 @@
     window.addEventListener("DOMContentLoaded", () => {
       drawCharts();
       updateWasteOS();
+      updateScrollCig();
     });
+
+    /* ===== SCROLL CIGARETTE INDICATOR ===== */
+    const scrollCigContainer = document.getElementById('scroll-cig-container');
+    const scrollCig = document.getElementById('scroll-cig');
+    const ashtray = document.getElementById('ashtray');
+
+    // 1. Render collected stubs from sessionStorage
+    const stubCount = parseInt(sessionStorage.getItem('cigStubs') || '0', 10);
+    if (ashtray) {
+      for (let i = 0; i < Math.min(stubCount, 15); i++) { // cap visuals at 15
+        const stub = document.createElement('div');
+        stub.className = 'stub';
+        // Randomize stub position/angle in the ashtray
+        const angle = (Math.random() * 80) - 40;
+        const xOffset = (Math.random() * 20) - 10;
+        const yOffset = Math.random() * 3;
+        stub.style.transform = `translate(${xOffset}px, ${yOffset}px) rotate(${angle}deg)`;
+        ashtray.appendChild(stub);
+      }
+    }
+
+    // 2. Click to "stub out" interaction
+    if (scrollCigContainer && scrollCig) {
+      let isStubbing = false;
+      scrollCigContainer.addEventListener('click', () => {
+        if (isStubbing) return;
+        isStubbing = true;
+        
+        // Visual stub out animation
+        scrollCig.style.transition = 'height 0.3s cubic-bezier(0.5, 0, 0.1, 1), opacity 0.3s ease';
+        scrollCig.style.height = '14px'; // Shrink down rapidly
+        scrollCig.style.opacity = '0';   // Fade out
+        
+        // Save count and reload
+        sessionStorage.setItem('cigStubs', stubCount + 1);
+        setTimeout(() => window.location.reload(), 350);
+      });
+    }
+
+    // 3. Dynamic height based on scroll
+    function updateScrollCig() {
+      if (!scrollCig || !scrollCigContainer) return;
+      if (scrollCig.style.opacity === '0') return; // Don't override if stubbing animation is running
+      
+      const scrollTotal = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPos = window.scrollY;
+      
+      if (scrollTotal <= 0) {
+        scrollCig.style.height = '100%';
+        return;
+      }
+      
+      const scrollPercent = Math.max(0, Math.min(1, scrollPos / scrollTotal));
+      const maxHeight = scrollCigContainer.clientHeight - 12; // subtract ashtray
+      const minHeight = 34; // filter (28) + ash (6)
+      const currentHeight = maxHeight - (scrollPercent * (maxHeight - minHeight));
+      
+      scrollCig.style.height = currentHeight + 'px';
+    }
+
+    window.addEventListener('scroll', () => {
+      requestAnimationFrame(updateScrollCig);
+    }, { passive: true });
+    window.addEventListener('resize', updateScrollCig);
+
   </script>
 </body>
 </html>
